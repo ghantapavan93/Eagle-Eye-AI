@@ -1193,7 +1193,7 @@ def tab_try(settings: Settings, provider) -> None:
         st.caption(f"Up to {PUBLIC_UPLOAD_MAX_MB} MB; the first {PUBLIC_UPLOAD_MAX_S} s are analysed. Upload only "
                    "footage you have the right to share. Your clip is visible only to you and is deleted within two hours.")
     with note_col:
-        vision = provider.enabled
+        vision = provider.enabled and provider.available()[0]
         st.markdown(f"""<div class="sc-card"><h4>What runs on this free host</h4><ul class="sc-list">
 <li><b>Detectors and body-pose tracking</b>, the risk rules and the alert logic: the same code as the recorded runs.</li>
 <li><b>{"A vision model via Hugging Face" if vision else "No vision model."}</b> {"It describes frames when risk rises." if vision else
@@ -1211,11 +1211,10 @@ def tab_try(settings: Settings, provider) -> None:
             target.write_bytes(upload.getbuffer())
         if st.button("▶ Analyze my clip", type="primary", key="try_go"):
             settings.max_seconds = PUBLIC_UPLOAD_MAX_S
-            if provider.enabled:
-                ok, msg = provider.available()
-                if not ok:
-                    st.warning(f"{msg}. Running with detectors and rules only.")
-                    provider = make_provider("none")
+            if provider.enabled and not provider.available()[0]:
+                # Visitors get no account details (credit, keys); the operator sees them in the sidebar.
+                st.info("The vision model is unavailable right now, so this run uses the detectors and rules alone.")
+                provider = make_provider("none")
             slot = job_slot()
             if not slot.acquire(blocking=False):
                 st.warning("Another visitor's clip is being analysed. Try again in a minute.")

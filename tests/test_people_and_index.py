@@ -118,3 +118,18 @@ def test_run_dir_never_points_at_runs_folder(tmp_path):
         assert run_dir_for(str(tmp_path / name), root=tmp_path) != tmp_path
     assert public_source("rtsp://admin:hunter2@10.0.0.5/stream1") == "rtsp://10.0.0.5/stream1"
     assert "hunter2" not in str(run_dir_for("rtsp://admin:hunter2@10.0.0.5/stream1"))
+
+
+def test_account_failure_pauses_the_provider(monkeypatch):
+    import time as _time
+
+    from eagleeye import vlm
+
+    provider = vlm.make_provider("hf", api_key="hf_test")
+    monkeypatch.setitem(vlm._account_failures, provider._account_key(), (_time.time() + 60, "the account has no inference credit"))
+    ok, message = provider.available()
+    assert not ok and "no inference credit" in message
+    report = provider.describe([], 0.25)
+    assert report.error and "paused" in report.error
+    monkeypatch.setitem(vlm._account_failures, provider._account_key(), (_time.time() - 1, "expired"))
+    assert provider.paused() is None

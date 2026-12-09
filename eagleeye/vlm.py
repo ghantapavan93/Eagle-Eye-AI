@@ -220,6 +220,16 @@ class OllamaProvider(Provider):
         return self._cached(images, prompt, call)
 
 
+# Account-level failures (no credit, bad or revoked key) will not fix
+# themselves within a run, so the provider stops calling for a while instead
+# of failing every frame for every visitor. Keyed by endpoint and key.
+ACCOUNT_FAILURE_CODES = {401, 402, 403}
+ACCOUNT_FAILURE_PAUSE_S = 600
+_account_failures: dict[tuple[str, str], tuple[float, str]] = {}
+_ACCOUNT_FAILURE_TEXT = {401: "the API key was rejected", 402: "the account has no inference credit",
+                         403: "the API key may not call this model"}
+
+
 class OpenAIProvider(Provider):
     name = "openai"
     key_env = "OPENAI_API_KEY"
@@ -237,9 +247,22 @@ class OpenAIProvider(Provider):
     def enabled(self) -> bool:
         return bool(self.api_key)
 
+    def _account_key(self) -> tuple[str, str]:
+        return (self.base_url or "openai", hashlib.sha1((self.api_key or "").encode()).hexdigest())
+
+    def paused(self) -> str | None:
+        """Why calls are paused after an account-level failure, or None."""
+        failure = _account_failures.get(self._account_key())
+        if failure and time.time() < failure[0]:
+            return failure[1]
+        return None
+
     def available(self) -> tuple[bool, str]:
         if not self.api_key:
             return False, f"Set {self.key_env} or paste a key in the sidebar"
+        reason = self.paused()
+        if reason:
+            return False, f"Vision model paused: {reason}"
         try:
             import openai  # noqa: F401  (the client for every OpenAI-compatible server)
         except ImportError:
@@ -262,16 +285,25 @@ class OpenAIProvider(Provider):
         return body
 
     def describe(self, frames: list[np.ndarray], spacing_s: float, context: str = "") -> SceneReport:
+        reason = self.paused()
+        if reason:
+            return SceneReport(model=self.model, error=f"Vision model paused: {reason}")
         images = [_encode(f) for f in frames]
         prompt = PROMPT.format(spacing=spacing_s, context=context)
 
         def call() -> str:
             # Imported and built inside the call so a missing package or bad
             # configuration becomes an error report, not a crashed run.
-            from openai import OpenAI
+            from openai import APIStatusError, OpenAI
 
             client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=90)
-            response = client.chat.completions.create(**self.request(prompt, images))
+            try:
+                response = client.chat.completions.create(**self.request(prompt, images))
+            except APIStatusError as exc:
+                if exc.status_code in ACCOUNT_FAILURE_CODES:
+                    _account_failures[self._account_key()] = (
+                        time.time() + ACCOUNT_FAILURE_PAUSE_S, _ACCOUNT_FAILURE_TEXT[exc.status_code])
+                raise
             return response.choices[0].message.content or "{}"
 
         return self._cached(images, prompt, call)
