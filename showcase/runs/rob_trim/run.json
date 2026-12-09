@@ -1,0 +1,1319 @@
+{
+ "source": "rob_trim.mp4",
+ "video": "rob_trim.mp4",
+ "created": "2026-12-08 21:25:16",
+ "settings": {
+  "base_interval_s": 0.25,
+  "idle_interval_s": 1.0,
+  "motion_threshold": 0.015,
+  "yolo_weights": "models/yolov8s.pt",
+  "pose_weights": "models/yolov8s-pose.pt",
+  "world_weights": "models/yolov8s-worldv2.pt",
+  "open_vocab_weapons": true,
+  "detection_confidence": 0.3,
+  "embeddings": true,
+  "vlm_provider": "ollama",
+  "vlm_model": "qwen3.5:4b",
+  "vlm_risk_gate": 25.0,
+  "vlm_heartbeat_s": 1.5,
+  "vlm_max_calls": 12,
+  "vlm_context_frames": 3,
+  "alert_threshold": 55.0,
+  "incident_gap_s": 2.0,
+  "live_max_seconds": 60.0,
+  "extra": {}
+ },
+ "provider": {
+  "name": "ollama",
+  "model": "qwen3.5:4b"
+ },
+ "info": {
+  "fps": 30.0,
+  "frame_count": 147,
+  "width": 1920,
+  "height": 1080,
+  "is_live": false
+ },
+ "stats": {
+  "duration_s": 4.9,
+  "frames_in_source": 147,
+  "frames_sampled": 13,
+  "vlm_calls": 0,
+  "frames_flagged": 0,
+  "incidents": 0,
+  "processing_s": 4.17,
+  "realtime_factor": 0.85,
+  "median_frame_to_decision_ms": 138.3,
+  "p95_frame_to_decision_ms": 211.3,
+  "review_reduction": 1.0,
+  "unique_people": 0,
+  "tracks": 0
+ },
+ "incidents": [],
+ "frames": [
+  {
+   "frame_index": 0,
+   "t": 0.0,
+   "motion": 1.0,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.935,
+     "box": [
+      736.0,
+      169.2,
+      1403.0,
+      919.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.827,
+     "box": [
+      136.1,
+      113.8,
+      643.0,
+      883.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.578,
+     "box": [
+      1129.8,
+      240.8,
+      1631.3,
+      718.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.371,
+     "box": [
+      1320.2,
+      108.1,
+      1420.8,
+      200.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.323,
+     "box": [
+      1155.3,
+      108.4,
+      1282.6,
+      171.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000000.jpg",
+   "latency_ms": {
+    "detect": 996.8,
+    "describe": 1.7,
+    "frame_to_decision": 1008.9
+   }
+  },
+  {
+   "frame_index": 8,
+   "t": 0.267,
+   "motion": 0.0269,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.922,
+     "box": [
+      735.9,
+      169.1,
+      1404.4,
+      919.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.837,
+     "box": [
+      136.2,
+      113.8,
+      643.2,
+      883.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.526,
+     "box": [
+      1066.7,
+      201.9,
+      1554.2,
+      598.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.36,
+     "box": [
+      1320.5,
+      108.0,
+      1420.8,
+      199.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000008.jpg",
+   "latency_ms": {
+    "detect": 86.2,
+    "describe": 1.9,
+    "frame_to_decision": 98.3
+   }
+  },
+  {
+   "frame_index": 16,
+   "t": 0.533,
+   "motion": 0.0265,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.917,
+     "box": [
+      736.4,
+      157.9,
+      1409.8,
+      920.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.84,
+     "box": [
+      134.7,
+      113.8,
+      643.7,
+      884.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.759,
+     "box": [
+      959.7,
+      150.9,
+      1448.3,
+      534.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.469,
+     "box": [
+      1320.1,
+      108.2,
+      1421.3,
+      201.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.387,
+     "box": [
+      1136.3,
+      108.5,
+      1281.7,
+      170.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.342,
+     "box": [
+      1473.0,
+      358.3,
+      1790.4,
+      851.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000016.jpg",
+   "latency_ms": {
+    "detect": 91.5,
+    "describe": 8.1,
+    "frame_to_decision": 111.4
+   }
+  },
+  {
+   "frame_index": 24,
+   "t": 0.8,
+   "motion": 0.0322,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.915,
+     "box": [
+      737.2,
+      129.0,
+      1404.9,
+      921.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.841,
+     "box": [
+      136.6,
+      113.6,
+      643.4,
+      884.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.689,
+     "box": [
+      802.4,
+      114.0,
+      1335.2,
+      438.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.425,
+     "box": [
+      1275.4,
+      108.3,
+      1420.8,
+      197.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.334,
+     "box": [
+      1127.5,
+      109.5,
+      1283.3,
+      171.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000024.jpg",
+   "latency_ms": {
+    "detect": 82.6,
+    "describe": 1.7,
+    "frame_to_decision": 93.3
+   }
+  },
+  {
+   "frame_index": 32,
+   "t": 1.067,
+   "motion": 0.047,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.913,
+     "box": [
+      734.8,
+      173.7,
+      1403.9,
+      919.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.847,
+     "box": [
+      137.5,
+      113.6,
+      643.0,
+      884.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.841,
+     "box": [
+      591.1,
+      110.0,
+      1191.8,
+      303.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.454,
+     "box": [
+      1319.9,
+      108.5,
+      1421.9,
+      202.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.376,
+     "box": [
+      1473.7,
+      366.5,
+      1790.5,
+      850.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.344,
+     "box": [
+      1587.6,
+      108.4,
+      1721.4,
+      210.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.311,
+     "box": [
+      1104.4,
+      108.2,
+      1283.0,
+      171.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000032.jpg",
+   "latency_ms": {
+    "detect": 79.7,
+    "describe": 1.5,
+    "frame_to_decision": 92.2
+   }
+  },
+  {
+   "frame_index": 40,
+   "t": 1.333,
+   "motion": 0.0235,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.899,
+     "box": [
+      735.3,
+      169.3,
+      1405.4,
+      917.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.829,
+     "box": [
+      137.3,
+      113.5,
+      642.6,
+      884.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.825,
+     "box": [
+      474.1,
+      110.8,
+      1057.1,
+      274.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.448,
+     "box": [
+      1141.3,
+      108.3,
+      1281.6,
+      169.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.391,
+     "box": [
+      1319.9,
+      108.2,
+      1421.7,
+      201.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.376,
+     "box": [
+      1474.5,
+      367.3,
+      1790.4,
+      851.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000040.jpg",
+   "latency_ms": {
+    "detect": 121.5,
+    "describe": 4.5,
+    "frame_to_decision": 138.3
+   }
+  },
+  {
+   "frame_index": 48,
+   "t": 1.6,
+   "motion": 0.469,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.892,
+     "box": [
+      994.3,
+      313.6,
+      1670.3,
+      963.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.856,
+     "box": [
+      394.7,
+      245.8,
+      903.0,
+      962.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.801,
+     "box": [
+      1375.6,
+      145.3,
+      1544.4,
+      309.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.757,
+     "box": [
+      1445.4,
+      122.7,
+      1683.4,
+      332.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.613,
+     "box": [
+      304.7,
+      109.1,
+      485.0,
+      207.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.585,
+     "box": [
+      128.1,
+      108.2,
+      259.5,
+      211.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.466,
+     "box": [
+      1188.2,
+      110.3,
+      1415.0,
+      272.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.313,
+     "box": [
+      590.6,
+      134.4,
+      1212.2,
+      426.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000048.jpg",
+   "latency_ms": {
+    "detect": 98.4,
+    "describe": 6.1,
+    "frame_to_decision": 148.9
+   }
+  },
+  {
+   "frame_index": 56,
+   "t": 1.867,
+   "motion": 0.3076,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.876,
+     "box": [
+      1159.5,
+      330.7,
+      1789.1,
+      961.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.827,
+     "box": [
+      309.1,
+      188.4,
+      1018.4,
+      966.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.774,
+     "box": [
+      570.3,
+      113.7,
+      1343.1,
+      556.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.638,
+     "box": [
+      1407.2,
+      110.8,
+      1765.2,
+      279.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000056.jpg",
+   "latency_ms": {
+    "detect": 114.7,
+    "describe": 2.5,
+    "frame_to_decision": 162.2
+   }
+  },
+  {
+   "frame_index": 64,
+   "t": 2.133,
+   "motion": 0.2423,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.862,
+     "box": [
+      249.8,
+      112.2,
+      1393.8,
+      590.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.731,
+     "box": [
+      168.2,
+      211.0,
+      1037.7,
+      969.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.699,
+     "box": [
+      1224.4,
+      318.0,
+      1789.2,
+      960.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.385,
+     "box": [
+      1592.7,
+      110.0,
+      1790.8,
+      231.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000064.jpg",
+   "latency_ms": {
+    "detect": 166.4,
+    "describe": 4.3,
+    "frame_to_decision": 211.3
+   }
+  },
+  {
+   "frame_index": 72,
+   "t": 2.4,
+   "motion": 0.0004,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.873,
+     "box": [
+      253.7,
+      112.9,
+      1394.3,
+      589.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.632,
+     "box": [
+      179.1,
+      218.9,
+      1028.4,
+      965.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.457,
+     "box": [
+      1592.4,
+      109.8,
+      1790.8,
+      232.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.448,
+     "box": [
+      1224.3,
+      320.8,
+      1789.7,
+      958.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000072.jpg",
+   "latency_ms": {
+    "detect": 123.6,
+    "describe": 2.6,
+    "frame_to_decision": 138.9
+   }
+  },
+  {
+   "frame_index": 102,
+   "t": 3.4,
+   "motion": 0.0499,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.709,
+     "box": [
+      176.8,
+      214.0,
+      1106.4,
+      965.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.689,
+     "box": [
+      259.2,
+      112.6,
+      1391.5,
+      567.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.437,
+     "box": [
+      1591.7,
+      109.8,
+      1789.9,
+      230.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.307,
+     "box": [
+      1054.8,
+      316.4,
+      1790.0,
+      962.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000102.jpg",
+   "latency_ms": {
+    "detect": 108.3,
+    "describe": 2.3,
+    "frame_to_decision": 178.0
+   }
+  },
+  {
+   "frame_index": 110,
+   "t": 3.667,
+   "motion": 0.0039,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.751,
+     "box": [
+      172.1,
+      213.6,
+      1128.2,
+      965.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.65,
+     "box": [
+      254.3,
+      111.8,
+      1400.8,
+      543.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.302,
+     "box": [
+      1124.4,
+      320.4,
+      1790.2,
+      959.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000110.jpg",
+   "latency_ms": {
+    "detect": 103.3,
+    "describe": 2.3,
+    "frame_to_decision": 120.7
+   }
+  },
+  {
+   "frame_index": 140,
+   "t": 4.667,
+   "motion": 0.4494,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.858,
+     "box": [
+      1269.7,
+      656.9,
+      1722.7,
+      968.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.788,
+     "box": [
+      1613.4,
+      469.2,
+      1783.4,
+      582.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.782,
+     "box": [
+      776.8,
+      505.2,
+      972.6,
+      655.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.761,
+     "box": [
+      1678.9,
+      366.9,
+      1790.2,
+      436.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.644,
+     "box": [
+      1333.5,
+      297.2,
+      1431.0,
+      344.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "truck",
+     "confidence": 0.549,
+     "box": [
+      1165.4,
+      448.3,
+      1335.0,
+      619.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.54,
+     "box": [
+      1272.1,
+      560.7,
+      1790.9,
+      869.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.524,
+     "box": [
+      246.4,
+      610.8,
+      362.1,
+      681.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "truck",
+     "confidence": 0.512,
+     "box": [
+      952.4,
+      491.0,
+      1152.3,
+      630.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "truck",
+     "confidence": 0.493,
+     "box": [
+      603.2,
+      534.6,
+      790.3,
+      693.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.491,
+     "box": [
+      1537.5,
+      310.1,
+      1637.6,
+      374.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.476,
+     "box": [
+      127.6,
+      863.1,
+      478.6,
+      971.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.472,
+     "box": [
+      602.5,
+      533.2,
+      791.4,
+      691.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.456,
+     "box": [
+      1631.1,
+      311.3,
+      1689.3,
+      347.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.384,
+     "box": [
+      1708.6,
+      324.1,
+      1775.1,
+      366.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\rob_trim\\frames\\f000140.jpg",
+   "latency_ms": {
+    "detect": 100.9,
+    "describe": 3.0,
+    "frame_to_decision": 116.5
+   }
+  }
+ ],
+ "gallery": [],
+ "people": [],
+ "run_dir": "runs/rob_trim"
+}

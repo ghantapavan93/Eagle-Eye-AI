@@ -1,0 +1,5 @@
+* text=auto
+Dockerfile text eol=lf
+*.mp4 binary
+*.jpg binary
+*.npy binary

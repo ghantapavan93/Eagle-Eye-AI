@@ -1,0 +1,13 @@
+{
+  "_note": "Video-level labels. Taken from the hackathon file names and checked against sampled frames; no frame-level timing labels yet. 'accept' lists the categories that count as a correct reading of the incident.",
+  "assualt_trim":       {"incident": true,  "accept": ["assault", "medical_down", "robbery_theft"]},
+  "assualt1_trim":      {"incident": true,  "accept": ["assault", "medical_down", "robbery_theft"]},
+  "assualt3_trim":      {"incident": true,  "accept": ["assault", "medical_down", "robbery_theft"]},
+  "chainsnatch_trim":   {"incident": true,  "accept": ["robbery_theft", "assault", "fleeing"]},
+  "gunshot_trim":       {"incident": true,  "accept": ["weapon", "medical_down", "assault", "fleeing"]},
+  "housekidnap_trim":   {"incident": true,  "accept": ["kidnapping", "assault"]},
+  "kidnap1":            {"incident": true,  "accept": ["kidnapping", "assault"]},
+  "rob_trim":           {"incident": true,  "accept": ["robbery_theft", "weapon", "assault"]},
+  "normal video":       {"incident": false, "accept": []},
+  "videoplayback (3)":  {"incident": false, "accept": []}
+}

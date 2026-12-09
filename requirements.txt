@@ -1,0 +1,19 @@
+ultralytics>=8.3
+opencv-python
+streamlit>=1.40
+plotly
+pandas
+numpy
+requests
+openai>=1.40
+sentence-transformers
+lap
+pytest
+# Open-model stack: person/scene embeddings, re-ID, vector index
+open_clip_torch>=2.26
+transformers>=4.49
+onnxruntime
+qdrant-client>=1.12
+imageio-ffmpeg>=0.5  # H.264 output for the face-pixelated showcase videos
+# YOLO-World needs OpenAI's CLIP tokenizer; ultralytics installs it on first use:
+# git+https://github.com/ultralytics/CLIP.git

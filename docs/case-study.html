@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eagle Eye AI v2</title>
+<meta name="claude:search" content="Project write-up for Eagle Eye AI v2, a CCTV incident detection and footage search system built only on open-weight models. Shows the detection pipeline as a route of stations, held-out and development results with counts, the open model stack and licences, and what was adopted from a related open project. A technical case study page with tables and a process diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical write-up judged by engineers, calm and exact
+   IDEA a control-room run sheet: one route from camera to decision, every stop named with its model
+   PICTURE the pipeline drawn as a bold route through six stations, the alert gate marked, search branching off
+   COLOUR white, ink #0b0b10, signal green #00a862 as the band behind the route, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT title and finding across the top, route full width beneath, then ruled sections; phone stacks the route vertically */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a4d57,#a9bcb1);--rule:light-dark(#dfe3e6,#1d3327);--green:#00a862;--mist:light-dark(#eafaf2,#0d2419);--card:light-dark(#ffffff,#0b1d14);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,56px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px;text-wrap:balance}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:var(--soft);margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin-top:28px;border-top:1px solid var(--rule);padding-top:18px}
+.figs b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.route{background:var(--green);color:#04140b}
+.route h2{color:#04140b}
+.route .sub{color:#063a20;margin-bottom:22px}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.stops::before{content:"";position:absolute;left:4%;right:4%;top:22px;height:6px;background:#04140b;border-radius:3px}
+.stop{position:relative;padding:0 10px}
+.dot{width:50px;height:50px;border-radius:50%;background:#fff;border:6px solid #04140b;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;color:#04140b;position:relative}
+.stop.gate .dot{background:#04140b;color:#fff}
+.stop h3{margin:14px 0 4px;color:#04140b}
+.stop .model{font-size:13px;font-weight:600;color:#04140b;background:rgba(255,255,255,.55);display:inline-block;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.stop p{font-size:14px;line-height:1.45;color:#052e19;margin:0}
+.route .note{margin-top:22px;font-size:14px;color:#063a20}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bars{display:grid;gap:16px;margin-top:6px}
+.bar .lab{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.bar .lab b{white-space:nowrap}
+.track{height:14px;background:var(--mist);border-radius:7px;overflow:hidden;margin-top:6px}
+.fill{height:100%;background:var(--green);border-radius:7px}
+.fill.red{background:var(--warn)}
+.small{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checks li{padding-left:28px;position:relative}
+.checks li::before{content:"";position:absolute;left:4px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.checks li.no::before{background:var(--warn)}
+.mist{background:var(--mist)}
+pre{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:0;font:15px/1.5 ui-monospace,Consolas,monospace}
+.copyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.copyrow pre{flex:1 1 280px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.stops{grid-template-columns:minmax(0,1fr);gap:18px}
+.stops::before{left:22px;right:auto;top:10px;bottom:10px;width:6px;height:auto}
+.stop{display:grid;grid-template-columns:50px minmax(0,1fr);gap:0 14px;padding:0}
+.stop .dot{grid-row:span 3}
+.stop h3{margin:4px 0 2px}
+}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);flex:none}}
+@media(prefers-reduced-motion:no-preference){.fill{animation:grow .9s ease-out both}@keyframes grow{from{width:0}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Eagle Eye AI v2</h1>
+  <p class="lede">CCTV intelligence for first responders, built only on open-weight models and run on one 6 GB laptop GPU. It flags incidents with the evidence frame and the reasons, and searches all footage for a person or a moment in plain words. On 100 held-out CCTV clips it never saw while being built, it catches 30 of 50 fights with one false alarm in 50; rules alone catch 2. On long, low-quality hackathon footage it catches 2 of 8, where search finds what alerting misses.</p>
+  <div class="figs">
+   <div><b>8</b><span>open models, no paid API</span></div>
+   <div><b>30/50</b><span>held-out fights caught, 1/50 false alarms</span></div>
+   <div><b>1,214</b><span>person crops searchable by words or photo</span></div>
+   <div><b>60</b><span>unit tests on rules, fusion, search, index, evaluation</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band route" aria-labelledby="route-h">
+ <div class="wrap">
+  <h2 id="route-h">From camera to decision, every stop named</h2>
+  <p class="sub">Cheap detectors run on every sampled frame. The vision model runs only when the rules see risk, and the rules decide.</p>
+  <ol class="stops" id="stops"></ol>
+  <p class="note">Each alert carries its basis: rules, rules + model, or model only. A model-only alert is capped below "high"; high and critical need detector evidence.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="res-h">
+ <div class="wrap grid2">
+  <div>
+   <h2 id="res-h">On unseen footage the vision model lifts fight detection from 4% to 60%</h2>
+   <p>Held out: a fixed sample of 50 fight and 50 non-fight two-second clips from the Surveillance Camera Fight Dataset (Aktı et al., 2019, MIT), with the code frozen before the run. Below them, the ten hackathon clips, which were looked at while building.</p>
+   <div class="bars" id="bars"></div>
+   <p class="small" style="margin-top:14px">Green: incidents caught. Red: false alarms on normal clips. Each bar is scaled to its own total.</p>
+  </div>
+  <div>
+   <h3 style="margin-bottom:12px">Checked by hand</h3>
+   <ul class="checks">
+    <li>"A woman in a pink saree" ranks the right person first among 1,214 crops from 10 videos.</li>
+    <li>Moment search for "a person lying on the ground" returns the victims in three incident clips first; alerting had scored two of those frames 0.</li>
+    <li>Held out: 18 of the 30 caught fights had rules and model agreeing; the other 12 were model-only alerts, capped below "high".</li>
+    <li>Rules alone raise no false alarm in 52 normal clips, including a crowded street and a campus plaza.</li>
+    <li class="no">In six misses the 4B model describes the act ("restraining a woman") but labels it "none" at 0.95 confidence.</li>
+    <li class="no">One robbery has no visible person: the thief is behind a windshield.</li>
+    <li class="no">qwen3-vl:4b was tried: 7× slower here and called a restraint "none". Not adopted.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band mist" aria-labelledby="stack-h">
+ <div class="wrap">
+  <h2 id="stack-h">Every model is open, and each one has a single job</h2>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Job</th><th>Model</th><th>Licence</th><th>Why</th></tr></thead>
+    <tbody id="stack"></tbody>
+   </table>
+  </div>
+  <p class="small" style="margin-top:12px">Ultralytics models are AGPL-3.0: fine for research; a closed product would swap in an Apache-licensed detector behind one module.</p>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="look-h">
+ <div class="wrap">
+  <h2 id="look-h">What we took from Lookout, and what we fixed on the way in</h2>
+  <p>Lookout (github.com/goalhunter/Lookout) is an open people-finder: FashionCLIP embeddings of person crops in Qdrant, searched by text or photo. It has no threat logic. We read it end to end and kept its best idea.</p>
+  <div class="scroll">
+   <table class="stack">
+    <thead><tr><th>Lookout</th><th>Problem</th><th>Eagle Eye v2</th></tr></thead>
+    <tbody id="look"></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band mist" aria-labelledby="trust-h">
+ <div class="wrap grid2">
+  <div>
+   <h2 id="trust-h">Built to be checked, not believed</h2>
+   <ul class="checks">
+    <li>Every rule gives a plain-English reason; fusion is written down in one function.</li>
+    <li>The prompt forbids guessing identity, race, ethnicity or age. No face recognition.</li>
+    <li>The evaluation replays saved runs with the model removed, exactly, to show what the model adds.</li>
+    <li>Two rule fixes made after reading a run are disclosed with tests; no threshold was moved to fit the clips.</li>
+    <li>Same-person grouping was calibrated on 2,281 track pairs; its error rate is published beside it.</li>
+   </ul>
+  </div>
+  <div>
+   <h2>Limits</h2>
+   <ul class="checks">
+    <li class="no">The held-out test is 100 short, fight-dense clips (about ±14 points on recall); long footage with a brief incident is harder.</li>
+    <li class="no">Zero-shot gun detection is weak on low-quality CCTV, so it counts for less.</li>
+    <li class="no">People counts are estimates: a person who bends over may appear as two.</li>
+    <li class="no">An alert is an aid for a trained responder, not a finding.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="run-h">
+ <div class="wrap">
+  <h2 id="run-h">Run it on a Windows laptop</h2>
+  <p>One script creates the environment, installs CUDA PyTorch when an NVIDIA GPU is present, pulls the local vision model if Ollama is installed, runs the tests and opens the app on its Start here tab.</p>
+  <div class="copyrow">
+   <pre id="cmd">.\setup.ps1</pre>
+   <button id="copy" type="button">Copy</button>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">A rebuild of Eagle Eye AI from GradInnoHack 2025 (Team VisionSentinel), measured against the original prototype's own claims.</div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const stops = [
+  ["1", "Watch", "OpenCV", "0.25 s while the scene moves, 1 s while still. Files, webcams, RTSP."],
+  ["2", "Detect", "YOLOv8-pose · YOLO-World", "Tracked people with 17 body points; vehicles, bags, knives; zero-shot guns."],
+  ["3", "Measure", "11 rules", "Falls from torso angle, strikes, hands up, standing over someone down, running, loitering."],
+  ["4", "Describe", "qwen3.5:4b", "Reads 3 frames only when risk rises. JSON out, clothing only, no identity."],
+  ["!", "Decide", "Written fusion", "High and critical need detector evidence; the model alone is capped. Each alert shows its basis.", true],
+  ["5", "Find", "SigLIP · OSNet · Qdrant", "Person by words or photo, any moment by words, one person across tracker ids."]
+];
+document.getElementById("stops").innerHTML = stops.map(([n, name, model, text, gate]) =>
+  `<li class="stop${gate ? " gate" : ""}"><div class="dot">${esc(n)}</div><h3>${esc(name)}</h3><span class="model">${esc(model)}</span><p>${esc(text)}</p></li>`).join("");
+
+const results = [
+  ["Held out · rules only", 2, 50, 0, 50],
+  ["Held out · open stack + qwen3.5:4b", 30, 50, 1, 50],
+  ["Hackathon clips · rules only", 0, 8, 0, 2],
+  ["Hackathon clips · open stack + qwen3.5:4b", 2, 8, 0, 2]
+];
+document.getElementById("bars").innerHTML = results.map(([name, caught, of, alarms, normal]) => `
+  <div class="bar">
+    <div class="lab"><span>${esc(name)}</span><b>${caught}/${of} caught · ${alarms}/${normal} false</b></div>
+    <div class="track" aria-hidden="true"><div class="fill" style="width:${caught / of * 100}%"></div></div>
+    <div class="track" aria-hidden="true" style="height:6px"><div class="fill red" style="width:${alarms / normal * 100}%"></div></div>
+  </div>`).join("");
+
+const stack = [
+  ["People and body points", "YOLOv8s-pose + ByteTrack", "AGPL-3.0", "Torso angle and wrist speed turn boxes into behaviour"],
+  ["Objects", "YOLOv8s (COCO)", "AGPL-3.0", "Vehicles, bags, knives, bats"],
+  ["Guns, machetes, crowbars", "YOLO-World v2", "AGPL-3.0", "COCO has no gun class; weighted below COCO objects"],
+  ["Scene description", "qwen3.5:4b via Ollama", "Apache-2.0", "Fits beside the detectors in 6 GB; JSON schema output"],
+  ["Person search, text and photo", "Marqo-FashionSigLIP", "Apache-2.0", "Clothing-tuned successor to Lookout's FashionCLIP"],
+  ["Moment search", "SigLIP 2 base", "Apache-2.0", "Plain-words search over every sampled frame"],
+  ["Same person across ids", "OSNet-x0.25 (MSMT17)", "MIT", "Trained to tell people apart; 0.9 MB on CPU"],
+  ["Witness words vs. model words", "all-MiniLM-L6-v2", "Apache-2.0", "Third vote in person search; alert matching"],
+  ["Vector index", "Qdrant, local mode", "Apache-2.0", "No server needed; the same API scales to one"]
+];
+document.getElementById("stack").innerHTML = stack.map(r =>
+  `<tr><td data-l="Job">${esc(r[0])}</td><td data-l="Model"><b>${esc(r[1])}</b></td><td data-l="Licence">${esc(r[2])}</td><td data-l="Why">${esc(r[3])}</td></tr>`).join("");
+
+const look = [
+  ["Point ids from a per-upload counter", "A second video overwrites the first", "Stable ids from video, frame and track; re-indexing replaces only that video"],
+  ["Re-embeds the whole crop folder on every upload", "Old crops re-added under new ids", "Each run keeps its vectors; only changed runs re-sync"],
+  ["Same person if boxes overlap or colours match anyone seen", "Two people in the same spot or similar clothes merge", "Re-ID similarity, and ids seen in one frame never merge"],
+  ["1 frame per second, no tracking", "Misses fast events", "0.25 s while moving, tracked ids, body points"],
+  ["Base64 images inside every vector", "Index bloats", "File paths only"],
+  ["Timestamp is upload time", "Cannot jump to the moment", "Seconds into the video for every crop and frame"]
+];
+document.getElementById("look").innerHTML = look.map(r =>
+  `<tr><td data-l="Lookout">${esc(r[0])}</td><td data-l="Problem">${esc(r[1])}</td><td data-l="v2">${esc(r[2])}</td></tr>`).join("");
+
+const copy = document.getElementById("copy");
+copy.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); copy.textContent = "Copied"; }
+  catch { copy.textContent = "Select and copy"; }
+  setTimeout(() => { copy.textContent = "Copy"; }, 1800);
+});
+}
+</script>
+</body>
+</html>

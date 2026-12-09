@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.cache
+runs
+data/uploads
+data/videos
+models/*.pt
+models/*.onnx
+weights
+docs/case-study.html
+showcase/runs/.qdrant
+showcase/runs/dispatch_log.jsonl

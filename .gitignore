@@ -1,0 +1,14 @@
+/runs/
+.cache/
+data/uploads/
+__pycache__/
+.venv/
+models/*.pt
+models/*.onnx
+data/videos/
+showcase/runs/.qdrant/
+showcase/runs/dispatch_log.jsonl
+showcase/runs/*/feedback.json
+weights/
+*.pyc
+.claude/

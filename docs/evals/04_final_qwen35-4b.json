@@ -1,0 +1,189 @@
+{
+ "rows": [
+  {
+   "video": "assualt_trim",
+   "expected": "incident",
+   "predicted": "incident",
+   "correct": true,
+   "category_ok": true,
+   "incidents": 1,
+   "categories": [
+    "assault",
+    "fleeing",
+    "medical_down"
+   ],
+   "first_incident_at_s": 3.133,
+   "frame_to_flag_ms": 75.0,
+   "vlm_calls": 3,
+   "review_reduction": 0.923,
+   "realtime_factor": 1.15
+  },
+  {
+   "video": "assualt1_trim",
+   "expected": "incident",
+   "predicted": "normal",
+   "correct": false,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 5,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.6
+  },
+  {
+   "video": "assualt3_trim",
+   "expected": "incident",
+   "predicted": "normal",
+   "correct": false,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 7,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.56
+  },
+  {
+   "video": "chainsnatch_trim",
+   "expected": "incident",
+   "predicted": "normal",
+   "correct": false,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 6,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.71
+  },
+  {
+   "video": "gunshot_trim",
+   "expected": "incident",
+   "predicted": "normal",
+   "correct": false,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 3,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.49
+  },
+  {
+   "video": "housekidnap_trim",
+   "expected": "incident",
+   "predicted": "normal",
+   "correct": false,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 5,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.61
+  },
+  {
+   "video": "kidnap1",
+   "expected": "incident",
+   "predicted": "incident",
+   "correct": true,
+   "category_ok": true,
+   "incidents": 1,
+   "categories": [
+    "assault",
+    "kidnapping",
+    "robbery_theft"
+   ],
+   "first_incident_at_s": 1.6,
+   "frame_to_flag_ms": 132.9,
+   "vlm_calls": 12,
+   "review_reduction": 0.946,
+   "realtime_factor": 1.36
+  },
+  {
+   "video": "rob_trim",
+   "expected": "incident",
+   "predicted": "normal",
+   "correct": false,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 0,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.85
+  },
+  {
+   "video": "normal video",
+   "expected": "normal",
+   "predicted": "normal",
+   "correct": true,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 12,
+   "review_reduction": 1.0,
+   "realtime_factor": 0.82
+  },
+  {
+   "video": "videoplayback (3)",
+   "expected": "normal",
+   "predicted": "normal",
+   "correct": true,
+   "category_ok": null,
+   "incidents": 0,
+   "categories": [],
+   "first_incident_at_s": null,
+   "frame_to_flag_ms": null,
+   "vlm_calls": 9,
+   "review_reduction": 1.0,
+   "realtime_factor": 1.62
+  }
+ ],
+ "summary": {
+  "videos": 10,
+  "precision": {
+   "value": 1.0,
+   "n": 2,
+   "of": 2
+  },
+  "recall": {
+   "value": 0.25,
+   "n": 2,
+   "of": 8
+  },
+  "false_alarm_rate": {
+   "value": 0.0,
+   "n": 0,
+   "of": 2
+  },
+  "category_accuracy": {
+   "value": 1.0,
+   "n": 2,
+   "of": 2
+  },
+  "median_frame_to_flag_ms": 132.9,
+  "mean_review_reduction": 0.987,
+  "confusion": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 6,
+   "tn": 2
+  }
+ },
+ "claims": {
+  "keyword_precision": "90%+",
+  "detection_and_flagging_latency": "3-5 s",
+  "human_workload_reduction": "~80%",
+  "videos_processed": "15"
+ }
+}

@@ -1,0 +1,2229 @@
+{
+ "source": "gunshot_trim.mp4",
+ "video": "gunshot_trim.mp4",
+ "created": "2026-12-08 21:24:34",
+ "settings": {
+  "base_interval_s": 0.25,
+  "idle_interval_s": 1.0,
+  "motion_threshold": 0.015,
+  "yolo_weights": "models/yolov8s.pt",
+  "pose_weights": "models/yolov8s-pose.pt",
+  "world_weights": "models/yolov8s-worldv2.pt",
+  "open_vocab_weapons": true,
+  "detection_confidence": 0.3,
+  "embeddings": true,
+  "vlm_provider": "ollama",
+  "vlm_model": "qwen3.5:4b",
+  "vlm_risk_gate": 25.0,
+  "vlm_heartbeat_s": 1.5,
+  "vlm_max_calls": 12,
+  "vlm_context_frames": 3,
+  "alert_threshold": 55.0,
+  "incident_gap_s": 2.0,
+  "live_max_seconds": 60.0,
+  "extra": {}
+ },
+ "provider": {
+  "name": "ollama",
+  "model": "qwen3.5:4b"
+ },
+ "info": {
+  "fps": 30.0,
+  "frame_count": 249,
+  "width": 1920,
+  "height": 1080,
+  "is_live": false
+ },
+ "stats": {
+  "duration_s": 8.3,
+  "frames_in_source": 249,
+  "frames_sampled": 15,
+  "vlm_calls": 3,
+  "frames_flagged": 0,
+  "incidents": 0,
+  "processing_s": 4.1,
+  "realtime_factor": 0.49,
+  "median_frame_to_decision_ms": 79.3,
+  "p95_frame_to_decision_ms": 124.8,
+  "review_reduction": 1.0,
+  "unique_people": 2,
+  "tracks": 2
+ },
+ "incidents": [],
+ "frames": [
+  {
+   "frame_index": 0,
+   "t": 0.0,
+   "motion": 1.0,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.802,
+     "box": [
+      846.4,
+      337.2,
+      998.3,
+      994.9
+     ],
+     "keypoints": [
+      [
+       958.892,
+       398.704,
+       0.494
+      ],
+      [
+       961.262,
+       384.955,
+       0.346
+      ],
+      [
+       949.418,
+       387.387,
+       0.254
+      ],
+      [
+       949.268,
+       394.529,
+       0.396
+      ],
+      [
+       930.87,
+       401.182,
+       0.366
+      ],
+      [
+       946.152,
+       486.271,
+       0.951
+      ],
+      [
+       921.94,
+       479.72,
+       0.873
+      ],
+      [
+       943.917,
+       607.641,
+       0.892
+      ],
+      [
+       922.102,
+       578.624,
+       0.66
+      ],
+      [
+       912.242,
+       681.915,
+       0.799
+      ],
+      [
+       893.623,
+       661.024,
+       0.574
+      ],
+      [
+       915.749,
+       685.462,
+       0.981
+      ],
+      [
+       902.335,
+       679.096,
+       0.967
+      ],
+      [
+       899.43,
+       815.405,
+       0.965
+      ],
+      [
+       901.64,
+       803.36,
+       0.934
+      ],
+      [
+       904.833,
+       940.676,
+       0.923
+      ],
+      [
+       915.842,
+       912.973,
+       0.879
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.547,
+     "box": [
+      1096.0,
+      132.1,
+      1241.9,
+      608.0
+     ],
+     "keypoints": [
+      [
+       1160.786,
+       174.245,
+       0.128
+      ],
+      [
+       1157.661,
+       166.232,
+       0.074
+      ],
+      [
+       1160.837,
+       166.674,
+       0.073
+      ],
+      [
+       1150.311,
+       170.33,
+       0.415
+      ],
+      [
+       1174.464,
+       170.347,
+       0.409
+      ],
+      [
+       1152.851,
+       222.377,
+       0.927
+      ],
+      [
+       1181.838,
+       221.645,
+       0.932
+      ],
+      [
+       1166.065,
+       284.115,
+       0.66
+      ],
+      [
+       1194.102,
+       290.872,
+       0.681
+      ],
+      [
+       1163.495,
+       331.521,
+       0.36
+      ],
+      [
+       1188.575,
+       346.441,
+       0.386
+      ],
+      [
+       1144.251,
+       365.453,
+       0.957
+      ],
+      [
+       1164.029,
+       364.016,
+       0.96
+      ],
+      [
+       1144.536,
+       466.184,
+       0.854
+      ],
+      [
+       1155.401,
+       464.983,
+       0.869
+      ],
+      [
+       1143.793,
+       559.378,
+       0.643
+      ],
+      [
+       1141.64,
+       558.407,
+       0.664
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.79,
+     "box": [
+      1288.4,
+      191.4,
+      1915.1,
+      920.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.721,
+     "box": [
+      357.2,
+      2.0,
+      613.1,
+      333.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.669,
+     "box": [
+      664.8,
+      1.2,
+      1056.8,
+      244.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.642,
+     "box": [
+      1289.0,
+      1.1,
+      1466.6,
+      162.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.311,
+     "box": [
+      1033.5,
+      0.4,
+      1298.1,
+      162.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": []
+   },
+   "report": {
+    "summary": "Two adults are tracked in the scene. Person #1 is an adult wearing a light-colored hooded jacket and dark pants, walking upright. Person #2 is an adult with long hair, wearing a dark top and dark pants, also walking upright. No harmful actions or threats are observed; both individuals appear to be moving normally.",
+    "people": [
+     {
+      "track_id": 1,
+      "description": "Adult wearing a light-colored hooded jacket and dark pants. Walking upright.",
+      "action": "walking"
+     },
+     {
+      "track_id": 2,
+      "description": "Adult with long hair, wearing a dark top and dark pants. Walking upright.",
+      "action": "walking"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Both tracked individuals are shown in consecutive frames moving normally without any aggressive or harmful behavior.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 31890.0,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000000.jpg",
+   "latency_ms": {
+    "detect": 1154.4,
+    "describe": 18.3,
+    "frame_to_decision": 1193.1
+   }
+  },
+  {
+   "frame_index": 8,
+   "t": 0.267,
+   "motion": 0.0124,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.859,
+     "box": [
+      846.7,
+      318.1,
+      1002.9,
+      993.9
+     ],
+     "keypoints": [
+      [
+       919.06,
+       389.836,
+       0.838
+      ],
+      [
+       931.78,
+       376.846,
+       0.842
+      ],
+      [
+       913.682,
+       373.773,
+       0.53
+      ],
+      [
+       948.29,
+       383.976,
+       0.798
+      ],
+      [
+       916.425,
+       373.344,
+       0.332
+      ],
+      [
+       918.454,
+       482.08,
+       0.973
+      ],
+      [
+       954.062,
+       441.77,
+       0.85
+      ],
+      [
+       884.129,
+       612.572,
+       0.909
+      ],
+      [
+       958.015,
+       514.958,
+       0.446
+      ],
+      [
+       878.924,
+       628.967,
+       0.822
+      ],
+      [
+       906.86,
+       583.35,
+       0.4
+      ],
+      [
+       920.739,
+       667.845,
+       0.964
+      ],
+      [
+       944.339,
+       651.143,
+       0.918
+      ],
+      [
+       905.418,
+       807.05,
+       0.957
+      ],
+      [
+       927.697,
+       794.66,
+       0.894
+      ],
+      [
+       906.771,
+       957.159,
+       0.909
+      ],
+      [
+       907.213,
+       917.108,
+       0.835
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.717,
+     "box": [
+      1083.7,
+      105.9,
+      1234.4,
+      597.6
+     ],
+     "keypoints": [
+      [
+       1160.361,
+       152.261,
+       0.152
+      ],
+      [
+       1156.636,
+       143.437,
+       0.055
+      ],
+      [
+       1159.073,
+       144.504,
+       0.121
+      ],
+      [
+       1138.859,
+       148.322,
+       0.365
+      ],
+      [
+       1168.053,
+       150.445,
+       0.695
+      ],
+      [
+       1122.663,
+       201.162,
+       0.937
+      ],
+      [
+       1177.091,
+       205.596,
+       0.965
+      ],
+      [
+       1111.003,
+       256.378,
+       0.601
+      ],
+      [
+       1197.883,
+       278.823,
+       0.818
+      ],
+      [
+       1121.537,
+       289.487,
+       0.338
+      ],
+      [
+       1210.269,
+       335.625,
+       0.549
+      ],
+      [
+       1118.576,
+       338.483,
+       0.965
+      ],
+      [
+       1153.736,
+       339.208,
+       0.977
+      ],
+      [
+       1121.086,
+       440.598,
+       0.9
+      ],
+      [
+       1140.467,
+       439.697,
+       0.937
+      ],
+      [
+       1123.231,
+       545.695,
+       0.763
+      ],
+      [
+       1130.353,
+       543.902,
+       0.822
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.787,
+     "box": [
+      1288.6,
+      193.9,
+      1914.0,
+      920.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.706,
+     "box": [
+      357.3,
+      1.9,
+      612.4,
+      332.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.679,
+     "box": [
+      647.1,
+      0.7,
+      1058.3,
+      242.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.652,
+     "box": [
+      1291.5,
+      1.1,
+      1467.1,
+      162.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.348,
+     "box": [
+      11.0,
+      37.6,
+      247.1,
+      458.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.331,
+     "box": [
+      1143.8,
+      2.3,
+      1299.6,
+      145.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000008.jpg",
+   "latency_ms": {
+    "detect": 92.0,
+    "describe": 2.5,
+    "frame_to_decision": 105.0
+   }
+  },
+  {
+   "frame_index": 38,
+   "t": 1.267,
+   "motion": 0.0418,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.877,
+     "box": [
+      881.0,
+      229.0,
+      1027.9,
+      858.1
+     ],
+     "keypoints": [
+      [
+       952.255,
+       268.379,
+       0.119
+      ],
+      [
+       948.72,
+       255.023,
+       0.075
+      ],
+      [
+       955.693,
+       256.508,
+       0.048
+      ],
+      [
+       930.465,
+       266.304,
+       0.628
+      ],
+      [
+       980.362,
+       267.184,
+       0.539
+      ],
+      [
+       907.918,
+       336.625,
+       0.972
+      ],
+      [
+       1010.633,
+       335.333,
+       0.977
+      ],
+      [
+       885.692,
+       433.214,
+       0.802
+      ],
+      [
+       1046.67,
+       422.33,
+       0.824
+      ],
+      [
+       928.228,
+       435.505,
+       0.438
+      ],
+      [
+       1002.624,
+       406.878,
+       0.485
+      ],
+      [
+       923.534,
+       508.231,
+       0.994
+      ],
+      [
+       987.308,
+       508.081,
+       0.995
+      ],
+      [
+       933.955,
+       630.578,
+       0.983
+      ],
+      [
+       956.239,
+       637.82,
+       0.984
+      ],
+      [
+       934.262,
+       756.245,
+       0.948
+      ],
+      [
+       937.139,
+       758.956,
+       0.949
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.889,
+     "box": [
+      1285.7,
+      201.0,
+      1915.9,
+      913.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.658,
+     "box": [
+      646.8,
+      2.0,
+      1011.4,
+      243.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.596,
+     "box": [
+      359.2,
+      0.9,
+      612.2,
+      330.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.557,
+     "box": [
+      1288.1,
+      1.2,
+      1466.5,
+      161.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.527,
+     "box": [
+      1032.1,
+      0.0,
+      1297.7,
+      159.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000038.jpg",
+   "latency_ms": {
+    "detect": 89.9,
+    "describe": 2.6,
+    "frame_to_decision": 107.2
+   }
+  },
+  {
+   "frame_index": 46,
+   "t": 1.533,
+   "motion": 0.0122,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.863,
+     "box": [
+      897.9,
+      185.5,
+      1030.6,
+      743.5
+     ],
+     "keypoints": [
+      [
+       941.034,
+       239.419,
+       0.123
+      ],
+      [
+       940.755,
+       228.607,
+       0.067
+      ],
+      [
+       943.453,
+       228.174,
+       0.059
+      ],
+      [
+       932.526,
+       233.171,
+       0.749
+      ],
+      [
+       978.139,
+       231.949,
+       0.701
+      ],
+      [
+       905.865,
+       299.787,
+       0.985
+      ],
+      [
+       1012.154,
+       298.078,
+       0.989
+      ],
+      [
+       890.94,
+       386.336,
+       0.782
+      ],
+      [
+       1038.917,
+       377.933,
+       0.852
+      ],
+      [
+       919.587,
+       410.644,
+       0.394
+      ],
+      [
+       1002.984,
+       391.084,
+       0.503
+      ],
+      [
+       919.304,
+       462.096,
+       0.994
+      ],
+      [
+       991.294,
+       461.056,
+       0.996
+      ],
+      [
+       926.824,
+       574.646,
+       0.986
+      ],
+      [
+       970.405,
+       576.578,
+       0.99
+      ],
+      [
+       929.335,
+       678.483,
+       0.964
+      ],
+      [
+       949.301,
+       685.66,
+       0.973
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.881,
+     "box": [
+      1287.8,
+      197.6,
+      1915.4,
+      906.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.731,
+     "box": [
+      358.4,
+      2.2,
+      613.8,
+      330.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.723,
+     "box": [
+      661.8,
+      1.8,
+      964.9,
+      243.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.456,
+     "box": [
+      1288.4,
+      1.1,
+      1465.4,
+      159.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": []
+   },
+   "report": {
+    "summary": "Two people are tracked in the scene. Person #1 is an adult wearing a light-colored hooded sweatshirt and dark pants. They are seen standing still, then turning to walk away from the camera towards the parked cars. Person #2 is an adult wearing a light-colored top and dark pants. They are seen standing near person #1, facing away from the camera.",
+    "people": [
+     {
+      "track_id": 1,
+      "description": "Adult in a light-colored hooded sweatshirt and dark pants.",
+      "action": "Standing still, then walking away."
+     },
+     {
+      "track_id": 2,
+      "description": "Adult in a light-colored top and dark pants.",
+      "action": "Standing still."
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows person #1 standing and person #2 standing nearby. Frame 2 shows person #1 turning their body. Frame 3 shows person #1 walking away from the camera.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 57350.4,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000046.jpg",
+   "latency_ms": {
+    "detect": 85.8,
+    "describe": 23.5,
+    "frame_to_decision": 124.8
+   }
+  },
+  {
+   "frame_index": 76,
+   "t": 2.533,
+   "motion": 0.0419,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.835,
+     "box": [
+      1288.7,
+      188.9,
+      1916.4,
+      923.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.648,
+     "box": [
+      359.2,
+      1.9,
+      612.3,
+      333.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.423,
+     "box": [
+      1285.2,
+      1.7,
+      1464.8,
+      157.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000076.jpg",
+   "latency_ms": {
+    "detect": 76.4,
+    "describe": 1.5,
+    "frame_to_decision": 86.6
+   }
+  },
+  {
+   "frame_index": 84,
+   "t": 2.8,
+   "motion": 0.0198,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.879,
+     "box": [
+      1288.4,
+      193.9,
+      1914.2,
+      921.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.767,
+     "box": [
+      358.5,
+      1.8,
+      608.3,
+      333.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.646,
+     "box": [
+      713.1,
+      0.6,
+      1058.1,
+      222.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.559,
+     "box": [
+      1286.2,
+      1.2,
+      1467.3,
+      158.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.456,
+     "box": [
+      1033.4,
+      0.9,
+      1295.7,
+      169.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000084.jpg",
+   "latency_ms": {
+    "detect": 87.6,
+    "describe": 1.6,
+    "frame_to_decision": 96.2
+   }
+  },
+  {
+   "frame_index": 92,
+   "t": 3.067,
+   "motion": 0.019,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.843,
+     "box": [
+      1287.4,
+      191.2,
+      1912.6,
+      915.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.472,
+     "box": [
+      359.1,
+      1.2,
+      574.3,
+      333.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.423,
+     "box": [
+      1289.9,
+      1.0,
+      1480.2,
+      158.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.388,
+     "box": [
+      717.8,
+      1.8,
+      1055.9,
+      223.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000092.jpg",
+   "latency_ms": {
+    "detect": 49.5,
+    "describe": 1.6,
+    "frame_to_decision": 60.3
+   }
+  },
+  {
+   "frame_index": 100,
+   "t": 3.333,
+   "motion": 0.0116,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.872,
+     "box": [
+      1288.1,
+      187.2,
+      1916.7,
+      916.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.635,
+     "box": [
+      11.5,
+      35.9,
+      247.9,
+      456.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.535,
+     "box": [
+      1287.6,
+      1.1,
+      1480.2,
+      158.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.459,
+     "box": [
+      689.9,
+      1.0,
+      1059.2,
+      226.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.366,
+     "box": [
+      1020.2,
+      1.8,
+      1158.4,
+      166.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.316,
+     "box": [
+      356.2,
+      1.5,
+      605.4,
+      338.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000100.jpg",
+   "latency_ms": {
+    "detect": 56.8,
+    "describe": 2.4,
+    "frame_to_decision": 67.5
+   }
+  },
+  {
+   "frame_index": 130,
+   "t": 4.333,
+   "motion": 0.0146,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.897,
+     "box": [
+      1289.0,
+      195.7,
+      1913.5,
+      915.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.566,
+     "box": [
+      1281.7,
+      1.0,
+      1490.2,
+      157.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.55,
+     "box": [
+      639.6,
+      0.8,
+      1059.5,
+      230.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.526,
+     "box": [
+      1032.8,
+      0.7,
+      1294.5,
+      167.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.448,
+     "box": [
+      1437.0,
+      1.2,
+      1607.8,
+      168.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.383,
+     "box": [
+      1556.5,
+      3.0,
+      1791.9,
+      177.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000130.jpg",
+   "latency_ms": {
+    "detect": 64.8,
+    "describe": 2.6,
+    "frame_to_decision": 75.8
+   }
+  },
+  {
+   "frame_index": 160,
+   "t": 5.333,
+   "motion": 0.0069,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.89,
+     "box": [
+      1287.2,
+      207.5,
+      1911.4,
+      912.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.765,
+     "box": [
+      1283.3,
+      1.0,
+      1466.5,
+      163.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.733,
+     "box": [
+      641.8,
+      0.8,
+      1058.4,
+      233.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.645,
+     "box": [
+      1032.9,
+      0.1,
+      1294.8,
+      170.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.515,
+     "box": [
+      1411.2,
+      0.8,
+      1628.6,
+      167.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.396,
+     "box": [
+      1027.8,
+      3.3,
+      1159.3,
+      169.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.314,
+     "box": [
+      361.6,
+      3.3,
+      621.0,
+      330.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.311,
+     "box": [
+      1647.0,
+      11.4,
+      1791.3,
+      176.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000160.jpg",
+   "latency_ms": {
+    "detect": 67.8,
+    "describe": 2.6,
+    "frame_to_decision": 79.3
+   }
+  },
+  {
+   "frame_index": 190,
+   "t": 6.333,
+   "motion": 0.0172,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.813,
+     "box": [
+      1287.5,
+      197.0,
+      1915.3,
+      903.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.746,
+     "box": [
+      360.9,
+      1.9,
+      619.9,
+      332.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.535,
+     "box": [
+      1282.6,
+      1.7,
+      1462.4,
+      165.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.43,
+     "box": [
+      662.6,
+      1.7,
+      1058.2,
+      230.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000190.jpg",
+   "latency_ms": {
+    "detect": 62.7,
+    "describe": 2.5,
+    "frame_to_decision": 74.5
+   }
+  },
+  {
+   "frame_index": 198,
+   "t": 6.6,
+   "motion": 0.0165,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.793,
+     "box": [
+      1288.0,
+      193.5,
+      1916.1,
+      915.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.502,
+     "box": [
+      1282.2,
+      2.0,
+      1464.6,
+      162.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000198.jpg",
+   "latency_ms": {
+    "detect": 58.1,
+    "describe": 2.3,
+    "frame_to_decision": 68.3
+   }
+  },
+  {
+   "frame_index": 206,
+   "t": 6.867,
+   "motion": 0.0135,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.622,
+     "box": [
+      1286.6,
+      198.3,
+      1918.7,
+      912.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.495,
+     "box": [
+      651.8,
+      0.9,
+      1053.5,
+      241.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.329,
+     "box": [
+      15.2,
+      45.0,
+      240.0,
+      458.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000206.jpg",
+   "latency_ms": {
+    "detect": 59.5,
+    "describe": 2.1,
+    "frame_to_decision": 69.7
+   }
+  },
+  {
+   "frame_index": 236,
+   "t": 7.867,
+   "motion": 0.0401,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.779,
+     "box": [
+      1287.9,
+      202.9,
+      1894.5,
+      916.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.779,
+     "box": [
+      18.2,
+      35.4,
+      249.1,
+      456.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.663,
+     "box": [
+      346.5,
+      1.1,
+      604.1,
+      342.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.367,
+     "box": [
+      1284.4,
+      1.9,
+      1467.9,
+      163.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000236.jpg",
+   "latency_ms": {
+    "detect": 68.9,
+    "describe": 2.0,
+    "frame_to_decision": 77.9
+   }
+  },
+  {
+   "frame_index": 244,
+   "t": 8.133,
+   "motion": 0.0235,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.446,
+     "box": [
+      1047.9,
+      3.7,
+      1184.6,
+      402.8
+     ],
+     "keypoints": [
+      [
+       1045.919,
+       45.098,
+       0.056
+      ],
+      [
+       1045.996,
+       36.815,
+       0.058
+      ],
+      [
+       1051.873,
+       36.744,
+       0.009
+      ],
+      [
+       1059.989,
+       23.731,
+       0.424
+      ],
+      [
+       1088.574,
+       21.829,
+       0.028
+      ],
+      [
+       1082.882,
+       43.799,
+       0.924
+      ],
+      [
+       1100.131,
+       38.877,
+       0.75
+      ],
+      [
+       1090.038,
+       107.755,
+       0.856
+      ],
+      [
+       1106.033,
+       100.815,
+       0.386
+      ],
+      [
+       1072.04,
+       139.314,
+       0.654
+      ],
+      [
+       1079.269,
+       127.38,
+       0.28
+      ],
+      [
+       1079.922,
+       174.709,
+       0.989
+      ],
+      [
+       1085.985,
+       171.521,
+       0.978
+      ],
+      [
+       1122.858,
+       273.577,
+       0.976
+      ],
+      [
+       1072.071,
+       271.869,
+       0.956
+      ],
+      [
+       1154.397,
+       360.691,
+       0.921
+      ],
+      [
+       1054.144,
+       358.512,
+       0.883
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.865,
+     "box": [
+      1289.0,
+      186.9,
+      1916.7,
+      916.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.603,
+     "box": [
+      356.7,
+      3.0,
+      606.0,
+      337.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.33,
+     "box": [
+      1287.0,
+      1.6,
+      1466.3,
+      160.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 70.0,
+    "categories": {
+     "medical_down": 70.0
+    },
+    "top_category": "medical_down",
+    "hits": [
+     {
+      "category": "medical_down",
+      "term": "fall",
+      "text": "In the third frame, this individual is captured mid-stride or falling, with legs splayed, suggesting a loss of balance or being pulled down",
+      "negated": false,
+      "hedged": false
+     },
+     {
+      "category": "medical_down",
+      "term": "fall",
+      "text": "Frame 3 shows the person in a dynamic pose with legs apart, consistent with running or falling",
+      "negated": false,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "A person in dark clothing is seen near parked cars. In the first frame, they are standing near a vehicle. By the second frame, they appear to be moving quickly across the open space between vehicles. In the third frame, this individual is captured mid-stride or falling, with legs splayed, suggesting a loss of balance or being pulled down.",
+    "people": [
+     {
+      "track_id": 1,
+      "description": "Adult wearing dark clothing (jacket and pants).",
+      "action": "Running/Falling"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.85,
+    "evidence": "Frame 1 shows the person standing near a car. Frame 2 shows rapid movement across the open area. Frame 3 shows the person in a dynamic pose with legs apart, consistent with running or falling.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 48753.2,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 18.9,
+   "corroborated": false,
+   "basis": "model only",
+   "flagged": false,
+   "image_path": "runs\\gunshot_trim\\frames\\f000244.jpg",
+   "latency_ms": {
+    "detect": 68.3,
+    "describe": 34.2,
+    "frame_to_decision": 115.8
+   }
+  }
+ ],
+ "gallery": [
+  {
+   "track_id": 1,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\gunshot_trim\\crops\\p1_f000000.jpg",
+   "description": "Adult wearing a light-colored hooded jacket and dark pants. Walking upright.",
+   "confidence": 0.802,
+   "area": 99905,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.7291666666666666
+     ],
+     [
+      "white",
+      0.2708333333333333
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.5611979166666666
+     ],
+     [
+      "black",
+      0.4388020833333333
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\gunshot_trim\\crops\\p2_f000000.jpg",
+   "description": "Adult with long hair, wearing a dark top and dark pants. Walking upright.",
+   "confidence": 0.547,
+   "area": 69434,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      1.0
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9895833333333334
+     ],
+     [
+      "white",
+      0.010416666666666666
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 1,
+   "t": 1.27,
+   "frame_index": 38,
+   "path": "runs\\gunshot_trim\\crops\\p1_f000038.jpg",
+   "description": "",
+   "confidence": 0.877,
+   "area": 92415,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9427083333333334
+     ],
+     [
+      "white",
+      0.045572916666666664
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.6731770833333334
+     ],
+     [
+      "black",
+      0.3268229166666667
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 1,
+   "t": 1.53,
+   "frame_index": 46,
+   "path": "runs\\gunshot_trim\\crops\\p1_f000046.jpg",
+   "description": "Adult in a light-colored hooded sweatshirt and dark pants.",
+   "confidence": 0.863,
+   "area": 74047,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      1.0
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.51171875
+     ],
+     [
+      "black",
+      0.48828125
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 8.13,
+   "frame_index": 244,
+   "path": "runs\\gunshot_trim\\crops\\p2_f000244.jpg",
+   "description": "",
+   "confidence": 0.446,
+   "area": 54557,
+   "colors": {
+    "upper": [
+     [
+      "black",
+      0.5572916666666666
+     ],
+     [
+      "grey",
+      0.4427083333333333
+     ]
+    ],
+    "lower": [
+     [
+      "black",
+      0.70703125
+     ],
+     [
+      "grey",
+      0.29296875
+     ]
+    ]
+   },
+   "person_id": 2
+  }
+ ],
+ "people": [
+  {
+   "id": 1,
+   "track_ids": [
+    1
+   ],
+   "first_t": 0.0,
+   "last_t": 1.53,
+   "best_crop": "runs\\gunshot_trim\\crops\\p1_f000000.jpg",
+   "crops": 3
+  },
+  {
+   "id": 2,
+   "track_ids": [
+    2
+   ],
+   "first_t": 0.0,
+   "last_t": 8.13,
+   "best_crop": "runs\\gunshot_trim\\crops\\p2_f000000.jpg",
+   "crops": 2
+  }
+ ],
+ "run_dir": "runs/gunshot_trim"
+}

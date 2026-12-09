@@ -1,0 +1,4828 @@
+{
+ "source": "assualt3_trim.mp4",
+ "video": "assualt3_trim.mp4",
+ "created": "2026-12-08 21:24:14",
+ "settings": {
+  "base_interval_s": 0.25,
+  "idle_interval_s": 1.0,
+  "motion_threshold": 0.015,
+  "yolo_weights": "models/yolov8s.pt",
+  "pose_weights": "models/yolov8s-pose.pt",
+  "world_weights": "models/yolov8s-worldv2.pt",
+  "open_vocab_weapons": true,
+  "detection_confidence": 0.3,
+  "embeddings": true,
+  "vlm_provider": "ollama",
+  "vlm_model": "qwen3.5:4b",
+  "vlm_risk_gate": 25.0,
+  "vlm_heartbeat_s": 1.5,
+  "vlm_max_calls": 12,
+  "vlm_context_frames": 3,
+  "alert_threshold": 55.0,
+  "incident_gap_s": 2.0,
+  "live_max_seconds": 60.0,
+  "extra": {}
+ },
+ "provider": {
+  "name": "ollama",
+  "model": "qwen3.5:4b"
+ },
+ "info": {
+  "fps": 30.0,
+  "frame_count": 215,
+  "width": 1920,
+  "height": 1080,
+  "is_live": false
+ },
+ "stats": {
+  "duration_s": 7.17,
+  "frames_in_source": 215,
+  "frames_sampled": 11,
+  "vlm_calls": 7,
+  "frames_flagged": 0,
+  "incidents": 0,
+  "processing_s": 4.01,
+  "realtime_factor": 0.56,
+  "median_frame_to_decision_ms": 131.4,
+  "p95_frame_to_decision_ms": 146.0,
+  "review_reduction": 1.0,
+  "unique_people": 4,
+  "tracks": 5
+ },
+ "incidents": [],
+ "frames": [
+  {
+   "frame_index": 0,
+   "t": 0.0,
+   "motion": 1.0,
+   "people": 4,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.882,
+     "box": [
+      1069.6,
+      493.5,
+      1224.4,
+      917.0
+     ],
+     "keypoints": [
+      [
+       1134.326,
+       538.083,
+       0.067
+      ],
+      [
+       1134.317,
+       531.095,
+       0.081
+      ],
+      [
+       1140.234,
+       529.084,
+       0.013
+      ],
+      [
+       1132.824,
+       539.4,
+       0.874
+      ],
+      [
+       1178.402,
+       533.93,
+       0.245
+      ],
+      [
+       1120.142,
+       597.05,
+       0.995
+      ],
+      [
+       1197.614,
+       586.829,
+       0.969
+      ],
+      [
+       1097.569,
+       669.723,
+       0.987
+      ],
+      [
+       1209.824,
+       647.739,
+       0.774
+      ],
+      [
+       1085.112,
+       732.171,
+       0.918
+      ],
+      [
+       1185.61,
+       699.424,
+       0.539
+      ],
+      [
+       1126.414,
+       718.047,
+       0.998
+      ],
+      [
+       1175.608,
+       713.517,
+       0.995
+      ],
+      [
+       1130.173,
+       800.76,
+       0.994
+      ],
+      [
+       1147.362,
+       798.197,
+       0.98
+      ],
+      [
+       1144.12,
+       880.211,
+       0.974
+      ],
+      [
+       1139.052,
+       877.161,
+       0.938
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.871,
+     "box": [
+      1297.6,
+      426.8,
+      1472.3,
+      852.5
+     ],
+     "keypoints": [
+      [
+       1388.552,
+       470.392,
+       0.03
+      ],
+      [
+       1386.406,
+       461.886,
+       0.02
+      ],
+      [
+       1392.632,
+       462.43,
+       0.014
+      ],
+      [
+       1372.78,
+       467.429,
+       0.764
+      ],
+      [
+       1416.382,
+       470.671,
+       0.579
+      ],
+      [
+       1346.828,
+       522.921,
+       0.993
+      ],
+      [
+       1436.666,
+       527.996,
+       0.985
+      ],
+      [
+       1315.589,
+       593.288,
+       0.973
+      ],
+      [
+       1454.6,
+       593.979,
+       0.917
+      ],
+      [
+       1318.175,
+       645.961,
+       0.848
+      ],
+      [
+       1451.698,
+       630.035,
+       0.703
+      ],
+      [
+       1353.929,
+       655.733,
+       0.998
+      ],
+      [
+       1414.873,
+       657.574,
+       0.997
+      ],
+      [
+       1340.328,
+       735.484,
+       0.991
+      ],
+      [
+       1408.083,
+       741.004,
+       0.986
+      ],
+      [
+       1330.613,
+       811.301,
+       0.964
+      ],
+      [
+       1396.036,
+       821.018,
+       0.951
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.672,
+     "box": [
+      812.2,
+      318.5,
+      918.0,
+      586.3
+     ],
+     "keypoints": [
+      [
+       870.414,
+       351.078,
+       0.729
+      ],
+      [
+       873.751,
+       345.516,
+       0.496
+      ],
+      [
+       865.54,
+       345.934,
+       0.651
+      ],
+      [
+       878.395,
+       348.054,
+       0.309
+      ],
+      [
+       856.046,
+       348.821,
+       0.578
+      ],
+      [
+       888.55,
+       374.878,
+       0.968
+      ],
+      [
+       843.303,
+       379.163,
+       0.985
+      ],
+      [
+       902.137,
+       404.909,
+       0.903
+      ],
+      [
+       829.84,
+       417.414,
+       0.969
+      ],
+      [
+       905.744,
+       423.856,
+       0.875
+      ],
+      [
+       823.248,
+       452.563,
+       0.947
+      ],
+      [
+       888.582,
+       448.369,
+       0.989
+      ],
+      [
+       859.962,
+       451.093,
+       0.994
+      ],
+      [
+       893.113,
+       504.407,
+       0.978
+      ],
+      [
+       867.498,
+       506.927,
+       0.987
+      ],
+      [
+       884.69,
+       552.065,
+       0.948
+      ],
+      [
+       864.036,
+       555.409,
+       0.965
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 4,
+     "label": "person",
+     "confidence": 0.416,
+     "box": [
+      1549.3,
+      360.6,
+      1719.6,
+      1002.8
+     ],
+     "keypoints": [
+      [
+       1660.337,
+       422.984,
+       0.021
+      ],
+      [
+       1648.946,
+       406.37,
+       0.023
+      ],
+      [
+       1664.659,
+       406.652,
+       0.009
+      ],
+      [
+       1609.425,
+       413.088,
+       0.557
+      ],
+      [
+       1684.367,
+       414.606,
+       0.288
+      ],
+      [
+       1577.166,
+       493.211,
+       0.882
+      ],
+      [
+       1711.507,
+       498.972,
+       0.68
+      ],
+      [
+       1552.677,
+       592.716,
+       0.461
+      ],
+      [
+       1736.604,
+       601.563,
+       0.15
+      ],
+      [
+       1557.878,
+       671.897,
+       0.099
+      ],
+      [
+       1707.344,
+       704.76,
+       0.029
+      ],
+      [
+       1594.379,
+       728.775,
+       0.896
+      ],
+      [
+       1687.287,
+       730.918,
+       0.837
+      ],
+      [
+       1587.611,
+       890.596,
+       0.697
+      ],
+      [
+       1690.434,
+       894.719,
+       0.572
+      ],
+      [
+       1598.616,
+       1008.336,
+       0.469
+      ],
+      [
+       1687.114,
+       1016.365,
+       0.368
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.899,
+     "box": [
+      1100.8,
+      257.2,
+      1504.4,
+      518.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.408,
+     "box": [
+      941.1,
+      215.8,
+      1130.4,
+      346.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 25.0,
+   "signals": [
+    {
+     "name": "contact_with_motion",
+     "weight": 25.0,
+     "reason": "Persons #2 and #4 in close contact while moving",
+     "track_ids": [
+      2,
+      4
+     ]
+    }
+   ],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": [
+     {
+      "category": "medical_down",
+      "term": "fall",
+      "text": "No aggressive gestures, falls, or rapid motions indicating harm are observed across the frames",
+      "negated": true,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "Multiple people are present in the scene. One person (#3) is walking away from the camera on a sidewalk near fruit stands. Another person (#2) is walking towards the right side of the frame, carrying a bag. A third person (#1) is standing or moving slowly near the center. A fourth person (#4) is partially visible on the far right edge. There is also a car parked nearby.",
+    "people": [
+     {
+      "track_id": 3,
+      "description": "Adult wearing a bright green long-sleeved top and dark pants. Hair appears short or covered by a hood. No obvious carried items visible.",
+      "action": "Walking away from the camera along the sidewalk."
+     },
+     {
+      "track_id": 2,
+      "description": "Adult wearing a purple or maroon long-sleeved top and light-colored pants. Carrying a dark bag over their shoulder. Hair appears short.",
+      "action": "Walking towards the right side of the frame."
+     },
+     {
+      "track_id": 1,
+      "description": "Adult wearing a horizontally striped shirt (white and dark stripes) and dark pants. No obvious carried items visible.",
+      "action": "Standing or moving slowly near the center; posture suggests slight leaning or interaction with someone nearby."
+     },
+     {
+      "track_id": 4,
+      "description": "Adult wearing a dark top and light-colored pants. Only partially visible on the far right edge of the frame.",
+      "action": "Standing or moving slowly near the right edge; limited visibility prevents full assessment."
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "All individuals are engaged in ordinary movement (walking, standing). No aggressive gestures, falls, or rapid motions indicating harm are observed across the frames.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 7014.7,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 25.0,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000000.jpg",
+   "latency_ms": {
+    "detect": 882.7,
+    "describe": 9.7,
+    "frame_to_decision": 924.2
+   }
+  },
+  {
+   "frame_index": 8,
+   "t": 0.267,
+   "motion": 0.01,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.879,
+     "box": [
+      1068.5,
+      484.6,
+      1219.8,
+      899.1
+     ],
+     "keypoints": [
+      [
+       1134.989,
+       525.432,
+       0.076
+      ],
+      [
+       1136.478,
+       518.664,
+       0.125
+      ],
+      [
+       1141.205,
+       516.559,
+       0.012
+      ],
+      [
+       1138.977,
+       526.378,
+       0.931
+      ],
+      [
+       1177.445,
+       521.706,
+       0.169
+      ],
+      [
+       1126.78,
+       582.198,
+       0.996
+      ],
+      [
+       1198.711,
+       573.453,
+       0.955
+      ],
+      [
+       1104.538,
+       655.285,
+       0.984
+      ],
+      [
+       1203.866,
+       631.14,
+       0.514
+      ],
+      [
+       1082.018,
+       723.258,
+       0.871
+      ],
+      [
+       1167.676,
+       670.762,
+       0.254
+      ],
+      [
+       1125.772,
+       707.19,
+       0.998
+      ],
+      [
+       1173.147,
+       702.16,
+       0.992
+      ],
+      [
+       1106.85,
+       787.349,
+       0.992
+      ],
+      [
+       1142.537,
+       787.546,
+       0.965
+      ],
+      [
+       1128.537,
+       856.398,
+       0.974
+      ],
+      [
+       1146.12,
+       859.828,
+       0.921
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.878,
+     "box": [
+      1308.0,
+      430.5,
+      1481.3,
+      852.3
+     ],
+     "keypoints": [
+      [
+       1385.276,
+       475.138,
+       0.038
+      ],
+      [
+       1386.759,
+       467.138,
+       0.043
+      ],
+      [
+       1393.525,
+       466.032,
+       0.006
+      ],
+      [
+       1390.394,
+       471.61,
+       0.881
+      ],
+      [
+       1433.576,
+       470.677,
+       0.192
+      ],
+      [
+       1372.605,
+       523.926,
+       0.994
+      ],
+      [
+       1456.703,
+       525.971,
+       0.976
+      ],
+      [
+       1345.389,
+       595.859,
+       0.989
+      ],
+      [
+       1470.237,
+       592.892,
+       0.875
+      ],
+      [
+       1323.968,
+       657.168,
+       0.937
+      ],
+      [
+       1444.068,
+       630.711,
+       0.68
+      ],
+      [
+       1368.356,
+       659.358,
+       0.998
+      ],
+      [
+       1426.064,
+       659.662,
+       0.996
+      ],
+      [
+       1345.434,
+       734.868,
+       0.993
+      ],
+      [
+       1412.258,
+       743.08,
+       0.982
+      ],
+      [
+       1339.424,
+       805.337,
+       0.966
+      ],
+      [
+       1407.55,
+       822.374,
+       0.932
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.7,
+     "box": [
+      840.4,
+      337.3,
+      954.3,
+      626.6
+     ],
+     "keypoints": [
+      [
+       899.175,
+       369.092,
+       0.453
+      ],
+      [
+       900.481,
+       363.791,
+       0.237
+      ],
+      [
+       895.274,
+       364.258,
+       0.356
+      ],
+      [
+       900.914,
+       368.746,
+       0.205
+      ],
+      [
+       886.383,
+       369.16,
+       0.404
+      ],
+      [
+       913.638,
+       400.221,
+       0.945
+      ],
+      [
+       873.679,
+       401.643,
+       0.964
+      ],
+      [
+       930.979,
+       433.324,
+       0.859
+      ],
+      [
+       864.708,
+       441.023,
+       0.928
+      ],
+      [
+       934.877,
+       450.366,
+       0.802
+      ],
+      [
+       873.723,
+       472.694,
+       0.881
+      ],
+      [
+       916.031,
+       477.106,
+       0.987
+      ],
+      [
+       888.008,
+       477.812,
+       0.991
+      ],
+      [
+       923.035,
+       538.45,
+       0.974
+      ],
+      [
+       882.971,
+       537.212,
+       0.982
+      ],
+      [
+       928.866,
+       596.157,
+       0.934
+      ],
+      [
+       877.792,
+       592.579,
+       0.948
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.876,
+     "box": [
+      1097.4,
+      256.8,
+      1502.3,
+      519.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.397,
+     "box": [
+      938.9,
+      219.2,
+      1132.8,
+      377.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.326,
+     "box": [
+      838.4,
+      166.8,
+      922.0,
+      233.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000008.jpg",
+   "latency_ms": {
+    "detect": 91.5,
+    "describe": 1.9,
+    "frame_to_decision": 100.9
+   }
+  },
+  {
+   "frame_index": 38,
+   "t": 1.267,
+   "motion": 0.0276,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.872,
+     "box": [
+      1322.2,
+      421.3,
+      1499.0,
+      852.2
+     ],
+     "keypoints": [
+      [
+       1405.92,
+       467.391,
+       0.125
+      ],
+      [
+       1408.117,
+       459.59,
+       0.163
+      ],
+      [
+       1412.089,
+       458.659,
+       0.022
+      ],
+      [
+       1419.382,
+       464.057,
+       0.908
+      ],
+      [
+       1449.785,
+       461.26,
+       0.186
+      ],
+      [
+       1416.067,
+       517.07,
+       0.992
+      ],
+      [
+       1476.036,
+       510.845,
+       0.956
+      ],
+      [
+       1393.27,
+       588.75,
+       0.959
+      ],
+      [
+       1487.587,
+       573.39,
+       0.575
+      ],
+      [
+       1367.195,
+       643.579,
+       0.769
+      ],
+      [
+       1467.052,
+       609.632,
+       0.302
+      ],
+      [
+       1408.427,
+       647.102,
+       0.993
+      ],
+      [
+       1448.539,
+       641.82,
+       0.984
+      ],
+      [
+       1385.859,
+       734.083,
+       0.968
+      ],
+      [
+       1424.203,
+       733.268,
+       0.923
+      ],
+      [
+       1379.151,
+       816.24,
+       0.889
+      ],
+      [
+       1407.827,
+       819.45,
+       0.8
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.921,
+     "box": [
+      1101.7,
+      253.8,
+      1502.3,
+      517.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.481,
+     "box": [
+      938.6,
+      213.4,
+      1135.4,
+      365.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000038.jpg",
+   "latency_ms": {
+    "detect": 96.9,
+    "describe": 2.1,
+    "frame_to_decision": 111.7
+   }
+  },
+  {
+   "frame_index": 46,
+   "t": 1.533,
+   "motion": 0.0103,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.864,
+     "box": [
+      1329.0,
+      425.1,
+      1504.3,
+      852.7
+     ],
+     "keypoints": [
+      [
+       1413.637,
+       468.794,
+       0.161
+      ],
+      [
+       1416.639,
+       461.16,
+       0.282
+      ],
+      [
+       1419.21,
+       459.814,
+       0.016
+      ],
+      [
+       1427.852,
+       468.79,
+       0.963
+      ],
+      [
+       1459.864,
+       465.277,
+       0.101
+      ],
+      [
+       1419.755,
+       526.278,
+       0.997
+      ],
+      [
+       1486.034,
+       519.426,
+       0.946
+      ],
+      [
+       1391.613,
+       596.654,
+       0.989
+      ],
+      [
+       1487.882,
+       584.179,
+       0.412
+      ],
+      [
+       1364.352,
+       649.238,
+       0.915
+      ],
+      [
+       1454.784,
+       627.203,
+       0.224
+      ],
+      [
+       1405.012,
+       655.095,
+       0.998
+      ],
+      [
+       1452.184,
+       650.651,
+       0.989
+      ],
+      [
+       1386.98,
+       736.989,
+       0.993
+      ],
+      [
+       1442.507,
+       735.656,
+       0.96
+      ],
+      [
+       1380.105,
+       821.467,
+       0.974
+      ],
+      [
+       1442.71,
+       820.338,
+       0.908
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.794,
+     "box": [
+      866.6,
+      463.2,
+      987.4,
+      771.2
+     ],
+     "keypoints": [
+      [
+       897.597,
+       526.232,
+       0.238
+      ],
+      [
+       899.074,
+       518.114,
+       0.356
+      ],
+      [
+       901.161,
+       517.464,
+       0.033
+      ],
+      [
+       912.092,
+       521.669,
+       0.905
+      ],
+      [
+       938.279,
+       517.927,
+       0.082
+      ],
+      [
+       921.077,
+       575.23,
+       0.985
+      ],
+      [
+       964.422,
+       564.858,
+       0.854
+      ],
+      [
+       912.323,
+       660.297,
+       0.964
+      ],
+      [
+       967.661,
+       643.695,
+       0.314
+      ],
+      [
+       892.093,
+       716.831,
+       0.828
+      ],
+      [
+       945.577,
+       699.555,
+       0.195
+      ],
+      [
+       923.453,
+       710.315,
+       0.945
+      ],
+      [
+       953.733,
+       704.514,
+       0.809
+      ],
+      [
+       912.745,
+       803.142,
+       0.652
+      ],
+      [
+       940.661,
+       797.202,
+       0.301
+      ],
+      [
+       919.005,
+       861.091,
+       0.254
+      ],
+      [
+       940.149,
+       850.217,
+       0.103
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.909,
+     "box": [
+      1101.7,
+      253.7,
+      1502.2,
+      516.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.448,
+     "box": [
+      939.4,
+      214.4,
+      1133.7,
+      367.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.322,
+     "box": [
+      874.2,
+      178.8,
+      1019.4,
+      278.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": []
+   },
+   "report": {
+    "summary": "A person in a striped shirt and khaki pants walks past a fruit stand. Another person in dark clothing stands near a parked car. A third person in a green top is visible further back.",
+    "people": [
+     {
+      "track_id": 1,
+      "description": "Adult wearing a black and white striped shirt and khaki pants. Carrying no items.",
+      "action": "Walking"
+     },
+     {
+      "track_id": 2,
+      "description": "Adult wearing dark clothing (possibly a jacket or coat).",
+      "action": "Standing"
+     },
+     {
+      "track_id": 3,
+      "description": "Adult wearing a bright green top and blue jeans.",
+      "action": "Walking"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows three people: #3 in green/blue walking away from the camera; #1 in stripes/khaki pants walking towards the right; and #2 in dark clothing standing near a car. Frame 2 shows #1 has moved closer to the foreground, while #2 remains stationary. Frame 3 shows #3 is now closer to the center of the frame, having walked past the fruit stand.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 5258.5,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000046.jpg",
+   "latency_ms": {
+    "detect": 90.5,
+    "describe": 22.0,
+    "frame_to_decision": 138.1
+   }
+  },
+  {
+   "frame_index": 76,
+   "t": 2.533,
+   "motion": 0.0185,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.864,
+     "box": [
+      1330.9,
+      417.0,
+      1506.2,
+      845.4
+     ],
+     "keypoints": [
+      [
+       1419.429,
+       460.726,
+       0.267
+      ],
+      [
+       1422.487,
+       452.744,
+       0.301
+      ],
+      [
+       1419.72,
+       452.282,
+       0.036
+      ],
+      [
+       1439.165,
+       459.159,
+       0.697
+      ],
+      [
+       1445.85,
+       454.464,
+       0.04
+      ],
+      [
+       1453.026,
+       516.694,
+       0.983
+      ],
+      [
+       1460.139,
+       493.862,
+       0.878
+      ],
+      [
+       1434.004,
+       589.428,
+       0.97
+      ],
+      [
+       1425.793,
+       533.412,
+       0.485
+      ],
+      [
+       1397.971,
+       591.164,
+       0.911
+      ],
+      [
+       1383.968,
+       526.228,
+       0.441
+      ],
+      [
+       1435.375,
+       639.199,
+       0.997
+      ],
+      [
+       1446.725,
+       626.952,
+       0.99
+      ],
+      [
+       1412.75,
+       727.23,
+       0.996
+      ],
+      [
+       1453.353,
+       710.112,
+       0.984
+      ],
+      [
+       1393.429,
+       807.228,
+       0.986
+      ],
+      [
+       1459.352,
+       777.796,
+       0.963
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.529,
+     "box": [
+      842.1,
+      439.6,
+      981.0,
+      791.6
+     ],
+     "keypoints": [
+      [
+       879.485,
+       463.564,
+       0.866
+      ],
+      [
+       885.245,
+       455.597,
+       0.799
+      ],
+      [
+       874.2,
+       457.08,
+       0.674
+      ],
+      [
+       903.54,
+       453.964,
+       0.578
+      ],
+      [
+       870.091,
+       457.295,
+       0.304
+      ],
+      [
+       924.085,
+       482.794,
+       0.972
+      ],
+      [
+       864.676,
+       487.102,
+       0.963
+      ],
+      [
+       935.296,
+       517.692,
+       0.919
+      ],
+      [
+       836.015,
+       524.347,
+       0.878
+      ],
+      [
+       908.585,
+       498.828,
+       0.879
+      ],
+      [
+       853.919,
+       500.524,
+       0.844
+      ],
+      [
+       921.431,
+       594.021,
+       0.982
+      ],
+      [
+       883.697,
+       596.556,
+       0.98
+      ],
+      [
+       925.36,
+       688.228,
+       0.96
+      ],
+      [
+       909.969,
+       692.445,
+       0.958
+      ],
+      [
+       886.28,
+       766.356,
+       0.885
+      ],
+      [
+       880.402,
+       770.9,
+       0.884
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.918,
+     "box": [
+      1101.3,
+      254.1,
+      1501.5,
+      517.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.499,
+     "box": [
+      942.0,
+      214.4,
+      1134.6,
+      364.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000076.jpg",
+   "latency_ms": {
+    "detect": 88.7,
+    "describe": 2.6,
+    "frame_to_decision": 101.9
+   }
+  },
+  {
+   "frame_index": 84,
+   "t": 2.8,
+   "motion": 0.0151,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.848,
+     "box": [
+      1331.7,
+      412.6,
+      1507.3,
+      842.9
+     ],
+     "keypoints": [
+      [
+       1405.737,
+       456.009,
+       0.191
+      ],
+      [
+       1407.786,
+       447.553,
+       0.246
+      ],
+      [
+       1406.193,
+       447.549,
+       0.022
+      ],
+      [
+       1424.413,
+       451.694,
+       0.695
+      ],
+      [
+       1435.038,
+       448.268,
+       0.028
+      ],
+      [
+       1444.954,
+       505.833,
+       0.976
+      ],
+      [
+       1452.533,
+       488.517,
+       0.801
+      ],
+      [
+       1439.253,
+       581.15,
+       0.953
+      ],
+      [
+       1430.429,
+       538.277,
+       0.306
+      ],
+      [
+       1403.345,
+       592.111,
+       0.853
+      ],
+      [
+       1388.261,
+       535.258,
+       0.265
+      ],
+      [
+       1434.862,
+       633.589,
+       0.994
+      ],
+      [
+       1446.433,
+       624.182,
+       0.98
+      ],
+      [
+       1414.339,
+       725.072,
+       0.991
+      ],
+      [
+       1450.48,
+       713.27,
+       0.966
+      ],
+      [
+       1394.831,
+       809.683,
+       0.972
+      ],
+      [
+       1455.545,
+       788.883,
+       0.926
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.757,
+     "box": [
+      841.1,
+      447.9,
+      977.6,
+      783.6
+     ],
+     "keypoints": [
+      [
+       828.236,
+       487.788,
+       0.67
+      ],
+      [
+       828.534,
+       479.221,
+       0.784
+      ],
+      [
+       824.588,
+       483.236,
+       0.223
+      ],
+      [
+       841.142,
+       466.848,
+       0.859
+      ],
+      [
+       832.673,
+       476.679,
+       0.083
+      ],
+      [
+       875.579,
+       473.864,
+       0.991
+      ],
+      [
+       852.514,
+       496.3,
+       0.873
+      ],
+      [
+       896.325,
+       503.17,
+       0.978
+      ],
+      [
+       841.815,
+       546.697,
+       0.334
+      ],
+      [
+       866.834,
+       510.967,
+       0.927
+      ],
+      [
+       811.942,
+       568.846,
+       0.317
+      ],
+      [
+       937.957,
+       560.806,
+       0.995
+      ],
+      [
+       919.949,
+       571.921,
+       0.975
+      ],
+      [
+       932.052,
+       640.133,
+       0.991
+      ],
+      [
+       890.224,
+       652.087,
+       0.95
+      ],
+      [
+       966.61,
+       718.269,
+       0.977
+      ],
+      [
+       894.702,
+       724.819,
+       0.92
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 8,
+     "label": "person",
+     "confidence": 0.733,
+     "box": [
+      543.3,
+      446.0,
+      739.9,
+      795.0
+     ],
+     "keypoints": [
+      [
+       643.293,
+       494.89,
+       0.432
+      ],
+      [
+       642.259,
+       486.212,
+       0.172
+      ],
+      [
+       637.808,
+       485.96,
+       0.366
+      ],
+      [
+       628.753,
+       489.866,
+       0.197
+      ],
+      [
+       632.296,
+       488.19,
+       0.583
+      ],
+      [
+       621.769,
+       536.668,
+       0.885
+      ],
+      [
+       636.098,
+       536.83,
+       0.939
+      ],
+      [
+       649.098,
+       593.613,
+       0.394
+      ],
+      [
+       666.198,
+       597.098,
+       0.689
+      ],
+      [
+       663.147,
+       576.391,
+       0.247
+      ],
+      [
+       667.948,
+       579.217,
+       0.465
+      ],
+      [
+       625.255,
+       671.887,
+       0.908
+      ],
+      [
+       636.937,
+       673.017,
+       0.939
+      ],
+      [
+       630.018,
+       775.537,
+       0.742
+      ],
+      [
+       654.054,
+       776.878,
+       0.834
+      ],
+      [
+       630.807,
+       862.279,
+       0.497
+      ],
+      [
+       653.375,
+       865.834,
+       0.596
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.919,
+     "box": [
+      1102.0,
+      254.1,
+      1502.2,
+      517.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.429,
+     "box": [
+      940.2,
+      220.1,
+      1134.1,
+      373.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000084.jpg",
+   "latency_ms": {
+    "detect": 88.4,
+    "describe": 2.7,
+    "frame_to_decision": 116.4
+   }
+  },
+  {
+   "frame_index": 92,
+   "t": 3.067,
+   "motion": 0.0044,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.853,
+     "box": [
+      1331.2,
+      410.0,
+      1507.4,
+      843.1
+     ],
+     "keypoints": [
+      [
+       1404.671,
+       456.474,
+       0.181
+      ],
+      [
+       1406.465,
+       447.809,
+       0.233
+      ],
+      [
+       1404.961,
+       447.873,
+       0.02
+      ],
+      [
+       1422.799,
+       452.244,
+       0.692
+      ],
+      [
+       1435.537,
+       448.634,
+       0.028
+      ],
+      [
+       1443.152,
+       507.662,
+       0.974
+      ],
+      [
+       1455.443,
+       489.388,
+       0.794
+      ],
+      [
+       1438.865,
+       585.337,
+       0.942
+      ],
+      [
+       1435.112,
+       538.832,
+       0.269
+      ],
+      [
+       1406.976,
+       603.148,
+       0.816
+      ],
+      [
+       1391.108,
+       537.169,
+       0.225
+      ],
+      [
+       1434.707,
+       635.699,
+       0.994
+      ],
+      [
+       1449.692,
+       626.094,
+       0.979
+      ],
+      [
+       1415.792,
+       727.307,
+       0.991
+      ],
+      [
+       1454.742,
+       715.554,
+       0.968
+      ],
+      [
+       1394.796,
+       810.626,
+       0.976
+      ],
+      [
+       1458.465,
+       789.954,
+       0.937
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.751,
+     "box": [
+      835.1,
+      446.2,
+      960.5,
+      743.2
+     ],
+     "keypoints": [
+      [
+       833.903,
+       485.711,
+       0.413
+      ],
+      [
+       831.282,
+       478.105,
+       0.43
+      ],
+      [
+       831.783,
+       480.513,
+       0.105
+      ],
+      [
+       836.184,
+       465.282,
+       0.699
+      ],
+      [
+       846.953,
+       468.882,
+       0.113
+      ],
+      [
+       868.123,
+       471.502,
+       0.987
+      ],
+      [
+       871.729,
+       479.487,
+       0.91
+      ],
+      [
+       881.662,
+       508.752,
+       0.974
+      ],
+      [
+       888.561,
+       526.389,
+       0.586
+      ],
+      [
+       871.24,
+       523.433,
+       0.923
+      ],
+      [
+       873.619,
+       538.109,
+       0.547
+      ],
+      [
+       936.05,
+       537.192,
+       0.995
+      ],
+      [
+       942.37,
+       541.136,
+       0.987
+      ],
+      [
+       881.889,
+       602.067,
+       0.993
+      ],
+      [
+       910.49,
+       606.76,
+       0.979
+      ],
+      [
+       864.898,
+       671.536,
+       0.981
+      ],
+      [
+       917.997,
+       671.872,
+       0.957
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 8,
+     "label": "person",
+     "confidence": 0.764,
+     "box": [
+      526.9,
+      447.0,
+      726.5,
+      804.2
+     ],
+     "keypoints": [
+      [
+       654.206,
+       491.876,
+       0.602
+      ],
+      [
+       648.191,
+       480.182,
+       0.141
+      ],
+      [
+       646.998,
+       481.794,
+       0.672
+      ],
+      [
+       611.453,
+       483.516,
+       0.134
+      ],
+      [
+       625.549,
+       487.809,
+       0.881
+      ],
+      [
+       582.754,
+       537.132,
+       0.857
+      ],
+      [
+       632.052,
+       549.282,
+       0.982
+      ],
+      [
+       603.716,
+       614.168,
+       0.177
+      ],
+      [
+       659.019,
+       634.971,
+       0.898
+      ],
+      [
+       658.536,
+       592.04,
+       0.126
+      ],
+      [
+       673.064,
+       607.707,
+       0.703
+      ],
+      [
+       592.135,
+       690.334,
+       0.835
+      ],
+      [
+       627.964,
+       696.623,
+       0.951
+      ],
+      [
+       584.567,
+       810.747,
+       0.531
+      ],
+      [
+       627.107,
+       817.386,
+       0.832
+      ],
+      [
+       591.109,
+       907.256,
+       0.298
+      ],
+      [
+       619.739,
+       920.591,
+       0.555
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.915,
+     "box": [
+      1101.9,
+      254.3,
+      1501.7,
+      517.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.398,
+     "box": [
+      941.3,
+      219.8,
+      1134.7,
+      372.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 75.0,
+    "categories": {
+     "robbery_theft": 75.0
+    },
+    "top_category": "robbery_theft",
+    "hits": [
+     {
+      "category": "robbery_theft",
+      "term": "grab",
+      "text": "A person in a striped shirt grabs the arm of another person and pulls them away from a fruit stand",
+      "negated": false,
+      "hedged": false
+     },
+     {
+      "category": "robbery_theft",
+      "term": "grab",
+      "text": "In Frame 2, person #8 reaches out and grabs the arm of person #3",
+      "negated": false,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "A person in a striped shirt grabs the arm of another person and pulls them away from a fruit stand.",
+    "people": [
+     {
+      "track_id": 2,
+      "description": "Adult wearing a dark top and light-colored pants. Standing on the sidewalk near a blue car.",
+      "action": "standing"
+     },
+     {
+      "track_id": 3,
+      "description": "Adult wearing a white t-shirt and dark shorts. Initially standing near the fruit stand, then being pulled away by another person.",
+      "action": "being pulled"
+     },
+     {
+      "track_id": 8,
+      "description": "Adult wearing a black-and-white striped shirt and brown pants. Standing at the fruit stand, then grabbing the arm of person #3 and pulling them away.",
+      "action": "grabbing"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows person #8 standing at the fruit stand while person #3 stands nearby. In Frame 2, person #8 reaches out and grabs the arm of person #3. By Frame 3, person #8 has pulled person #3 away from the stand.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 5180.0,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 20.2,
+   "corroborated": false,
+   "basis": "model only",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000092.jpg",
+   "latency_ms": {
+    "detect": 90.9,
+    "describe": 23.4,
+    "frame_to_decision": 143.3
+   }
+  },
+  {
+   "frame_index": 122,
+   "t": 4.067,
+   "motion": 0.0115,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.869,
+     "box": [
+      1330.3,
+      408.9,
+      1507.8,
+      846.3
+     ],
+     "keypoints": [
+      [
+       1413.759,
+       462.58,
+       0.434
+      ],
+      [
+       1417.456,
+       453.646,
+       0.498
+      ],
+      [
+       1412.599,
+       453.961,
+       0.063
+      ],
+      [
+       1436.438,
+       456.883,
+       0.819
+      ],
+      [
+       1440.525,
+       454.045,
+       0.048
+      ],
+      [
+       1450.468,
+       510.797,
+       0.989
+      ],
+      [
+       1466.329,
+       489.935,
+       0.911
+      ],
+      [
+       1438.044,
+       586.914,
+       0.961
+      ],
+      [
+       1434.754,
+       523.173,
+       0.433
+      ],
+      [
+       1411.993,
+       601.174,
+       0.863
+      ],
+      [
+       1385.308,
+       507.662,
+       0.354
+      ],
+      [
+       1437.946,
+       639.708,
+       0.996
+      ],
+      [
+       1456.3,
+       629.877,
+       0.989
+      ],
+      [
+       1411.867,
+       730.377,
+       0.994
+      ],
+      [
+       1461.631,
+       717.685,
+       0.981
+      ],
+      [
+       1390.432,
+       812.721,
+       0.982
+      ],
+      [
+       1465.729,
+       791.272,
+       0.959
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.806,
+     "box": [
+      844.4,
+      472.2,
+      971.2,
+      764.2
+     ],
+     "keypoints": [
+      [
+       856.88,
+       531.034,
+       0.425
+      ],
+      [
+       853.621,
+       521.713,
+       0.454
+      ],
+      [
+       850.571,
+       526.716,
+       0.153
+      ],
+      [
+       857.201,
+       504.858,
+       0.562
+      ],
+      [
+       851.138,
+       515.761,
+       0.108
+      ],
+      [
+       896.13,
+       499.982,
+       0.98
+      ],
+      [
+       869.16,
+       516.056,
+       0.875
+      ],
+      [
+       920.675,
+       562.504,
+       0.974
+      ],
+      [
+       874.301,
+       582.765,
+       0.63
+      ],
+      [
+       908.188,
+       596.948,
+       0.938
+      ],
+      [
+       878.478,
+       593.273,
+       0.623
+      ],
+      [
+       968.203,
+       518.253,
+       0.996
+      ],
+      [
+       945.731,
+       526.829,
+       0.988
+      ],
+      [
+       949.234,
+       624.792,
+       0.996
+      ],
+      [
+       914.887,
+       633.756,
+       0.987
+      ],
+      [
+       963.006,
+       719.994,
+       0.986
+      ],
+      [
+       901.708,
+       723.084,
+       0.968
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 8,
+     "label": "person",
+     "confidence": 0.77,
+     "box": [
+      537.1,
+      440.8,
+      741.7,
+      809.2
+     ],
+     "keypoints": [
+      [
+       675.083,
+       497.669,
+       0.265
+      ],
+      [
+       664.961,
+       486.959,
+       0.037
+      ],
+      [
+       672.018,
+       489.007,
+       0.266
+      ],
+      [
+       622.098,
+       493.623,
+       0.115
+      ],
+      [
+       660.274,
+       498.102,
+       0.796
+      ],
+      [
+       597.072,
+       550.502,
+       0.903
+      ],
+      [
+       659.053,
+       559.943,
+       0.98
+      ],
+      [
+       598.174,
+       626.395,
+       0.408
+      ],
+      [
+       676.717,
+       646.322,
+       0.927
+      ],
+      [
+       645.814,
+       654.412,
+       0.258
+      ],
+      [
+       706.105,
+       684.424,
+       0.765
+      ],
+      [
+       606.1,
+       690.714,
+       0.924
+      ],
+      [
+       653.8,
+       696.582,
+       0.972
+      ],
+      [
+       614.898,
+       788.836,
+       0.669
+      ],
+      [
+       688.917,
+       791.177,
+       0.87
+      ],
+      [
+       597.03,
+       878.848,
+       0.375
+      ],
+      [
+       701.048,
+       881.969,
+       0.589
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.909,
+     "box": [
+      1102.4,
+      253.5,
+      1501.1,
+      515.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.318,
+     "box": [
+      939.2,
+      222.2,
+      1132.5,
+      397.8
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 40.5,
+   "signals": [
+    {
+     "name": "person_down",
+     "weight": 30.0,
+     "reason": "Person #3 went from upright to down (torso is horizontal)",
+     "track_ids": [
+      3
+     ]
+    },
+    {
+     "name": "standing_over_down_person",
+     "weight": 15.0,
+     "reason": "Person #8 is standing over #3 on the ground",
+     "track_ids": [
+      8,
+      3
+     ]
+    }
+   ],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": [
+     {
+      "category": "robbery_theft",
+      "term": "grab",
+      "text": "There is no evidence of grabbing, pushing, falling, running off, or being pulled",
+      "negated": true,
+      "hedged": false
+     },
+     {
+      "category": "medical_down",
+      "term": "fall",
+      "text": "There is no evidence of grabbing, pushing, falling, running off, or being pulled",
+      "negated": true,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "Three adults are visible on a sidewalk next to a fruit stand and parked cars. One adult is near the fruit stand, another is in the middle of the frame, and a third is walking away from the camera on the right.",
+    "people": [
+     {
+      "track_id": 2,
+      "description": "An adult wearing a dark top and light-colored pants or shorts. They are carrying a bag over their shoulder and appear to be walking away from the camera.",
+      "action": "walking"
+     },
+     {
+      "track_id": 3,
+      "description": "An adult wearing a dark top and light-colored pants. They are standing near the fruit stand, possibly interacting with items on display.",
+      "action": "standing"
+     },
+     {
+      "track_id": 8,
+      "description": "An adult wearing a striped shirt and dark pants. They are standing behind the fruit stand, facing away from the camera.",
+      "action": "standing"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "The frames show three individuals in a public setting (sidewalk/fruit stand). There is no evidence of grabbing, pushing, falling, running off, or being pulled. The actions are consistent with ordinary walking and standing.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 5513.3,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 40.5,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000122.jpg",
+   "latency_ms": {
+    "detect": 88.3,
+    "describe": 26.8,
+    "frame_to_decision": 146.0
+   }
+  },
+  {
+   "frame_index": 152,
+   "t": 5.067,
+   "motion": 0.0102,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.863,
+     "box": [
+      1328.1,
+      411.5,
+      1504.2,
+      848.3
+     ],
+     "keypoints": [
+      [
+       1405.476,
+       462.233,
+       0.329
+      ],
+      [
+       1407.77,
+       453.549,
+       0.423
+      ],
+      [
+       1405.158,
+       453.463,
+       0.04
+      ],
+      [
+       1424.79,
+       457.088,
+       0.817
+      ],
+      [
+       1434.91,
+       452.894,
+       0.038
+      ],
+      [
+       1443.619,
+       512.848,
+       0.985
+      ],
+      [
+       1455.114,
+       491.383,
+       0.841
+      ],
+      [
+       1430.842,
+       596.233,
+       0.949
+      ],
+      [
+       1433.452,
+       544.221,
+       0.226
+      ],
+      [
+       1397.696,
+       647.473,
+       0.809
+      ],
+      [
+       1394.529,
+       576.341,
+       0.177
+      ],
+      [
+       1428.547,
+       639.62,
+       0.995
+      ],
+      [
+       1442.528,
+       628.279,
+       0.978
+      ],
+      [
+       1409.363,
+       732.092,
+       0.992
+      ],
+      [
+       1443.763,
+       717.432,
+       0.964
+      ],
+      [
+       1391.752,
+       816.982,
+       0.977
+      ],
+      [
+       1450.098,
+       791.883,
+       0.935
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.818,
+     "box": [
+      859.7,
+      481.4,
+      971.2,
+      722.9
+     ],
+     "keypoints": [
+      [
+       867.223,
+       564.697,
+       0.504
+      ],
+      [
+       867.524,
+       557.993,
+       0.523
+      ],
+      [
+       863.537,
+       559.46,
+       0.235
+      ],
+      [
+       876.262,
+       538.149,
+       0.578
+      ],
+      [
+       865.095,
+       540.717,
+       0.145
+      ],
+      [
+       910.41,
+       524.119,
+       0.964
+      ],
+      [
+       877.803,
+       526.656,
+       0.88
+      ],
+      [
+       928.125,
+       574.606,
+       0.932
+      ],
+      [
+       877.54,
+       576.885,
+       0.62
+      ],
+      [
+       916.293,
+       628.008,
+       0.862
+      ],
+      [
+       868.212,
+       626.005,
+       0.586
+      ],
+      [
+       979.107,
+       515.992,
+       0.987
+      ],
+      [
+       955.108,
+       518.198,
+       0.974
+      ],
+      [
+       958.961,
+       593.398,
+       0.984
+      ],
+      [
+       929.224,
+       593.734,
+       0.967
+      ],
+      [
+       979.727,
+       663.043,
+       0.965
+      ],
+      [
+       936.865,
+       657.707,
+       0.941
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 8,
+     "label": "person",
+     "confidence": 0.824,
+     "box": [
+      616.6,
+      459.3,
+      798.0,
+      788.9
+     ],
+     "keypoints": [
+      [
+       763.823,
+       513.273,
+       0.17
+      ],
+      [
+       756.324,
+       503.303,
+       0.043
+      ],
+      [
+       760.822,
+       505.55,
+       0.208
+      ],
+      [
+       721.004,
+       503.759,
+       0.359
+      ],
+      [
+       752.783,
+       510.23,
+       0.894
+      ],
+      [
+       690.192,
+       550.987,
+       0.938
+      ],
+      [
+       759.417,
+       562.711,
+       0.984
+      ],
+      [
+       671.97,
+       619.456,
+       0.563
+      ],
+      [
+       772.977,
+       640.23,
+       0.927
+      ],
+      [
+       688.638,
+       678.913,
+       0.289
+      ],
+      [
+       786.168,
+       705.146,
+       0.69
+      ],
+      [
+       697.26,
+       691.995,
+       0.869
+      ],
+      [
+       744.372,
+       697.762,
+       0.935
+      ],
+      [
+       699.049,
+       796.895,
+       0.33
+      ],
+      [
+       750.087,
+       801.9,
+       0.534
+      ],
+      [
+       705.002,
+       864.069,
+       0.088
+      ],
+      [
+       747.575,
+       871.31,
+       0.15
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.916,
+     "box": [
+      1100.9,
+      251.6,
+      1501.6,
+      514.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.471,
+     "box": [
+      941.3,
+      214.6,
+      1129.0,
+      359.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.316,
+     "box": [
+      838.8,
+      168.8,
+      919.7,
+      232.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 40.5,
+   "signals": [
+    {
+     "name": "person_down",
+     "weight": 30.0,
+     "reason": "Person #3 went from upright to down (torso is horizontal)",
+     "track_ids": [
+      3
+     ]
+    },
+    {
+     "name": "standing_over_down_person",
+     "weight": 15.0,
+     "reason": "Person #8 is standing over #3 on the ground",
+     "track_ids": [
+      8,
+      3
+     ]
+    }
+   ],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": [
+     {
+      "category": "robbery_theft",
+      "term": "grab",
+      "text": "does not exhibit aggressive motion like grabbing or pushing",
+      "negated": true,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "A person in a striped shirt and dark pants is seen near a fruit stand. Another adult in light-colored clothing is nearby. A third person in dark clothing stands on the sidewalk. In the background, two cars are parked.",
+    "people": [
+     {
+      "track_id": 2,
+      "description": "An adult wearing a dark top and dark pants with light shoes. They are standing still on the paved area.",
+      "action": "none"
+     },
+     {
+      "track_id": 3,
+      "description": "An adult wearing a light-colored (possibly white or beige) long-sleeved garment and light pants. Their posture changes slightly between frames, appearing to lean forward or interact with the person in stripes.",
+      "action": "none"
+     },
+     {
+      "track_id": 8,
+      "description": "An adult wearing a black-and-white horizontal striped shirt and dark pants. They are standing near the fruit display.",
+      "action": "none"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "The person in stripes (#8) remains stationary next to the fruit stand across all frames. The person in light clothing (#3) shifts their weight and leans forward slightly but does not exhibit aggressive motion like grabbing or pushing. Person #2 is static. No harmful actions are observed.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 5835.4,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 40.5,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000152.jpg",
+   "latency_ms": {
+    "detect": 84.6,
+    "describe": 19.6,
+    "frame_to_decision": 128.6
+   }
+  },
+  {
+   "frame_index": 182,
+   "t": 6.067,
+   "motion": 0.0172,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.814,
+     "box": [
+      1306.4,
+      423.6,
+      1477.1,
+      847.0
+     ],
+     "keypoints": [
+      [
+       1365.453,
+       474.288,
+       0.302
+      ],
+      [
+       1367.734,
+       466.899,
+       0.376
+      ],
+      [
+       1367.38,
+       467.032,
+       0.042
+      ],
+      [
+       1385.923,
+       467.653,
+       0.725
+      ],
+      [
+       1393.754,
+       465.689,
+       0.03
+      ],
+      [
+       1412.288,
+       516.562,
+       0.974
+      ],
+      [
+       1404.793,
+       499.209,
+       0.844
+      ],
+      [
+       1412.244,
+       601.055,
+       0.944
+      ],
+      [
+       1375.533,
+       535.371,
+       0.4
+      ],
+      [
+       1381.962,
+       646.088,
+       0.835
+      ],
+      [
+       1330.18,
+       529.856,
+       0.335
+      ],
+      [
+       1402.391,
+       644.379,
+       0.993
+      ],
+      [
+       1401.709,
+       636.624,
+       0.98
+      ],
+      [
+       1391.456,
+       732.509,
+       0.988
+      ],
+      [
+       1393.658,
+       725.364,
+       0.966
+      ],
+      [
+       1378.553,
+       818.33,
+       0.966
+      ],
+      [
+       1387.694,
+       808.096,
+       0.927
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.806,
+     "box": [
+      878.3,
+      473.4,
+      990.6,
+      704.4
+     ],
+     "keypoints": [
+      [
+       875.95,
+       520.997,
+       0.36
+      ],
+      [
+       873.675,
+       515.355,
+       0.425
+      ],
+      [
+       873.977,
+       516.025,
+       0.086
+      ],
+      [
+       878.73,
+       503.254,
+       0.653
+      ],
+      [
+       888.308,
+       501.806,
+       0.078
+      ],
+      [
+       911.662,
+       497.079,
+       0.975
+      ],
+      [
+       914.443,
+       494.046,
+       0.773
+      ],
+      [
+       930.998,
+       531.849,
+       0.965
+      ],
+      [
+       939.958,
+       527.897,
+       0.352
+      ],
+      [
+       929.09,
+       555.829,
+       0.907
+      ],
+      [
+       930.919,
+       551.286,
+       0.373
+      ],
+      [
+       999.337,
+       507.546,
+       0.986
+      ],
+      [
+       999.164,
+       508.626,
+       0.944
+      ],
+      [
+       985.079,
+       590.306,
+       0.976
+      ],
+      [
+       980.296,
+       588.664,
+       0.905
+      ],
+      [
+       1004.88,
+       657.926,
+       0.929
+      ],
+      [
+       994.089,
+       646.949,
+       0.817
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 8,
+     "label": "person",
+     "confidence": 0.767,
+     "box": [
+      687.7,
+      463.0,
+      859.9,
+      778.0
+     ],
+     "keypoints": [
+      [
+       808.854,
+       511.25,
+       0.177
+      ],
+      [
+       802.658,
+       501.529,
+       0.046
+      ],
+      [
+       806.094,
+       502.34,
+       0.154
+      ],
+      [
+       773.808,
+       505.156,
+       0.301
+      ],
+      [
+       804.08,
+       506.442,
+       0.82
+      ],
+      [
+       744.958,
+       558.085,
+       0.96
+      ],
+      [
+       816.09,
+       562.031,
+       0.983
+      ],
+      [
+       728.475,
+       625.293,
+       0.798
+      ],
+      [
+       844.767,
+       631.917,
+       0.934
+      ],
+      [
+       730.937,
+       681.151,
+       0.562
+      ],
+      [
+       846.795,
+       690.56,
+       0.757
+      ],
+      [
+       755.96,
+       693.136,
+       0.946
+      ],
+      [
+       804.719,
+       695.925,
+       0.962
+      ],
+      [
+       757.671,
+       788.167,
+       0.579
+      ],
+      [
+       814.026,
+       790.489,
+       0.664
+      ],
+      [
+       753.719,
+       853.661,
+       0.203
+      ],
+      [
+       813.817,
+       855.705,
+       0.24
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.93,
+     "box": [
+      1100.2,
+      252.8,
+      1502.6,
+      520.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.408,
+     "box": [
+      943.2,
+      216.1,
+      1132.9,
+      348.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.348,
+     "box": [
+      836.3,
+      169.4,
+      918.2,
+      232.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 40.5,
+   "signals": [
+    {
+     "name": "person_down",
+     "weight": 30.0,
+     "reason": "Person #3 went from upright to down (torso is horizontal)",
+     "track_ids": [
+      3
+     ]
+    },
+    {
+     "name": "standing_over_down_person",
+     "weight": 15.0,
+     "reason": "Person #8 is standing over #3 on the ground",
+     "track_ids": [
+      8,
+      3
+     ]
+    }
+   ],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": [
+     {
+      "category": "robbery_theft",
+      "term": "grab",
+      "text": "No aggressive motion (grabbing, pushing, running) is observed",
+      "negated": true,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "A person in a striped shirt appears to be interacting with another individual near the fruit stand.",
+    "people": [
+     {
+      "track_id": 2,
+      "description": "Adult wearing a dark jacket and light-colored pants. Standing still.",
+      "action": "none"
+     },
+     {
+      "track_id": 3,
+      "description": "Adult wearing a white top and dark bottoms. Appears to be crouching or bending over near the fruit stand.",
+      "action": "none"
+     },
+     {
+      "track_id": 8,
+      "description": "Adult wearing a horizontally striped shirt (black and white) and dark pants. Standing near the fruit stand.",
+      "action": "none"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows person #8 standing upright. In Frame 2, person #8 appears to be leaning forward or interacting with person #3, who is bent over. By Frame 3, person #8 is back in a more upright position while person #3 remains crouched/bent over. No aggressive motion (grabbing, pushing, running) is observed.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 5287.7,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 40.5,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000182.jpg",
+   "latency_ms": {
+    "detect": 83.5,
+    "describe": 20.8,
+    "frame_to_decision": 131.4
+   }
+  },
+  {
+   "frame_index": 190,
+   "t": 6.333,
+   "motion": 0.0035,
+   "people": 3,
+   "detections": [
+    {
+     "track_id": 2,
+     "label": "person",
+     "confidence": 0.863,
+     "box": [
+      1288.5,
+      427.6,
+      1456.4,
+      844.8
+     ],
+     "keypoints": [
+      [
+       1348.609,
+       470.689,
+       0.343
+      ],
+      [
+       1352.37,
+       463.72,
+       0.384
+      ],
+      [
+       1350.672,
+       463.404,
+       0.067
+      ],
+      [
+       1370.594,
+       464.659,
+       0.672
+      ],
+      [
+       1375.112,
+       462.27,
+       0.048
+      ],
+      [
+       1392.395,
+       509.334,
+       0.964
+      ],
+      [
+       1383.399,
+       496.044,
+       0.845
+      ],
+      [
+       1385.261,
+       578.167,
+       0.908
+      ],
+      [
+       1350.501,
+       533.112,
+       0.404
+      ],
+      [
+       1345.484,
+       596.36,
+       0.767
+      ],
+      [
+       1300.917,
+       527.614,
+       0.329
+      ],
+      [
+       1385.352,
+       633.738,
+       0.989
+      ],
+      [
+       1382.604,
+       627.105,
+       0.974
+      ],
+      [
+       1369.697,
+       723.555,
+       0.982
+      ],
+      [
+       1374.422,
+       717.299,
+       0.958
+      ],
+      [
+       1375.82,
+       809.028,
+       0.955
+      ],
+      [
+       1384.876,
+       800.174,
+       0.917
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 3,
+     "label": "person",
+     "confidence": 0.425,
+     "box": [
+      896.7,
+      472.9,
+      1012.0,
+      700.4
+     ],
+     "keypoints": [
+      [
+       902.778,
+       520.419,
+       0.521
+      ],
+      [
+       900.879,
+       511.482,
+       0.546
+      ],
+      [
+       893.631,
+       515.991,
+       0.258
+      ],
+      [
+       904.524,
+       498.34,
+       0.631
+      ],
+      [
+       887.331,
+       508.689,
+       0.184
+      ],
+      [
+       942.415,
+       495.771,
+       0.97
+      ],
+      [
+       905.554,
+       508.853,
+       0.867
+      ],
+      [
+       976.303,
+       536.471,
+       0.94
+      ],
+      [
+       912.291,
+       555.004,
+       0.555
+      ],
+      [
+       965.644,
+       563.265,
+       0.863
+      ],
+      [
+       911.719,
+       565.758,
+       0.518
+      ],
+      [
+       1017.612,
+       503.311,
+       0.983
+      ],
+      [
+       991.786,
+       511.385,
+       0.962
+      ],
+      [
+       1018.136,
+       584.671,
+       0.973
+      ],
+      [
+       1001.257,
+       590.401,
+       0.934
+      ],
+      [
+       1022.925,
+       657.97,
+       0.927
+      ],
+      [
+       1010.251,
+       654.973,
+       0.862
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 8,
+     "label": "person",
+     "confidence": 0.815,
+     "box": [
+      718.0,
+      462.9,
+      890.6,
+      781.8
+     ],
+     "keypoints": [
+      [
+       821.966,
+       505.514,
+       0.63
+      ],
+      [
+       824.878,
+       497.098,
+       0.454
+      ],
+      [
+       815.518,
+       497.289,
+       0.498
+      ],
+      [
+       821.459,
+       502.892,
+       0.317
+      ],
+      [
+       799.504,
+       503.354,
+       0.413
+      ],
+      [
+       831.467,
+       557.174,
+       0.964
+      ],
+      [
+       771.204,
+       558.724,
+       0.927
+      ],
+      [
+       847.151,
+       626.254,
+       0.892
+      ],
+      [
+       755.516,
+       627.07,
+       0.711
+      ],
+      [
+       859.423,
+       692.342,
+       0.764
+      ],
+      [
+       751.848,
+       674.403,
+       0.569
+      ],
+      [
+       815.401,
+       693.433,
+       0.957
+      ],
+      [
+       774.726,
+       695.002,
+       0.931
+      ],
+      [
+       825.325,
+       788.898,
+       0.728
+      ],
+      [
+       773.269,
+       792.78,
+       0.606
+      ],
+      [
+       828.416,
+       855.959,
+       0.339
+      ],
+      [
+       768.192,
+       861.859,
+       0.245
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.922,
+     "box": [
+      1100.0,
+      254.1,
+      1502.9,
+      526.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.392,
+     "box": [
+      943.4,
+      216.1,
+      1133.7,
+      349.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.38,
+     "box": [
+      837.0,
+      169.5,
+      918.9,
+      233.1
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 40.5,
+   "signals": [
+    {
+     "name": "person_down",
+     "weight": 30.0,
+     "reason": "Person #3 went from upright to down (torso is horizontal)",
+     "track_ids": [
+      3
+     ]
+    },
+    {
+     "name": "standing_over_down_person",
+     "weight": 15.0,
+     "reason": "Person #8 is standing over #3 on the ground",
+     "track_ids": [
+      8,
+      3
+     ]
+    }
+   ],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": [
+     {
+      "category": "assault",
+      "term": "struggle",
+      "text": "shows no signs of struggle or distress",
+      "negated": true,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "Three adults are tracked on a sidewalk next to a fruit stand and parked cars. One adult in a dark jacket stands still. Another adult in a striped shirt stands near the fruit stand. A third adult, initially seated or crouching, is seen standing up and moving slightly between frames.",
+    "people": [
+     {
+      "track_id": 2,
+      "description": "An adult wearing a dark jacket and light-colored pants. They are standing still with their back to the camera.",
+      "action": "none"
+     },
+     {
+      "track_id": 3,
+      "description": "An adult who appears to be wearing a dark top and light-colored bottoms. They are initially in a seated or crouched position near the fruit stand, then stand up and shift their weight.",
+      "action": "none"
+     },
+     {
+      "track_id": 8,
+      "description": "An adult wearing a horizontally striped shirt (white and dark stripes) and dark pants. They are standing still near the fruit stand.",
+      "action": "none"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "The person labeled #2 remains stationary throughout the frames. The person labeled #8 is also stationary. The person labeled #3 changes posture from a lower position to standing but shows no signs of struggle or distress.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 6029.1,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 40.5,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\assualt3_trim\\frames\\f000190.jpg",
+   "latency_ms": {
+    "detect": 84.6,
+    "describe": 25.5,
+    "frame_to_decision": 140.6
+   }
+  }
+ ],
+ "gallery": [
+  {
+   "track_id": 1,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\assualt3_trim\\crops\\p1_f000000.jpg",
+   "description": "Adult wearing a horizontally striped shirt (white and dark stripes) and dark pants. No obvious carried items visible.",
+   "confidence": 0.882,
+   "area": 65558,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9166666666666666
+     ],
+     [
+      "blue",
+      0.07421875
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.5690104166666666
+     ],
+     [
+      "yellow",
+      0.24479166666666666
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000000.jpg",
+   "description": "Adult wearing a purple or maroon long-sleeved top and light-colored pants. Carrying a dark bag over their shoulder. Hair appears short.",
+   "confidence": 0.871,
+   "area": 74370,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.6861979166666666
+     ],
+     [
+      "purple",
+      0.18359375
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9401041666666666
+     ],
+     [
+      "green",
+      0.059895833333333336
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000000.jpg",
+   "description": "Adult wearing a bright green long-sleeved top and dark pants. Hair appears short or covered by a hood. No obvious carried items visible.",
+   "confidence": 0.672,
+   "area": 28333,
+   "colors": {
+    "upper": [
+     [
+      "green",
+      0.7109375
+     ],
+     [
+      "grey",
+      0.2890625
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.99609375
+     ],
+     [
+      "green",
+      0.00390625
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 4,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\assualt3_trim\\crops\\p4_f000000.jpg",
+   "description": "Adult wearing a dark top and light-colored pants. Only partially visible on the far right edge of the frame.",
+   "confidence": 0.416,
+   "area": 109367,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.75390625
+     ],
+     [
+      "black",
+      0.24609375
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.8776041666666666
+     ],
+     [
+      "black",
+      0.11848958333333333
+     ]
+    ]
+   },
+   "person_id": 4
+  },
+  {
+   "track_id": 2,
+   "t": 1.27,
+   "frame_index": 38,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000038.jpg",
+   "description": "",
+   "confidence": 0.872,
+   "area": 76183,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.6627604166666666
+     ],
+     [
+      "purple",
+      0.19401041666666666
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9518229166666666
+     ],
+     [
+      "green",
+      0.04296875
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 2,
+   "t": 1.53,
+   "frame_index": 46,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000046.jpg",
+   "description": "Adult wearing dark clothing (possibly a jacket or coat).",
+   "confidence": 0.864,
+   "area": 74958,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.6302083333333334
+     ],
+     [
+      "purple",
+      0.2669270833333333
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9765625
+     ],
+     [
+      "green",
+      0.0234375
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 1.53,
+   "frame_index": 46,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000046.jpg",
+   "description": "Adult wearing a bright green top and blue jeans.",
+   "confidence": 0.794,
+   "area": 37206,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.953125
+     ],
+     [
+      "blue",
+      0.044270833333333336
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.8307291666666666
+     ],
+     [
+      "brown",
+      0.06901041666666667
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 2,
+   "t": 2.8,
+   "frame_index": 84,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000084.jpg",
+   "description": "",
+   "confidence": 0.848,
+   "area": 75561,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.5729166666666666
+     ],
+     [
+      "purple",
+      0.23177083333333334
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9440104166666666
+     ],
+     [
+      "green",
+      0.04296875
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 2.8,
+   "frame_index": 84,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000084.jpg",
+   "description": "",
+   "confidence": 0.757,
+   "area": 45823,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.6731770833333334
+     ],
+     [
+      "blue",
+      0.171875
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.5598958333333334
+     ],
+     [
+      "blue",
+      0.23177083333333334
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 8,
+   "t": 2.8,
+   "frame_index": 84,
+   "path": "runs\\assualt3_trim\\crops\\p8_f000084.jpg",
+   "description": "",
+   "confidence": 0.733,
+   "area": 68613,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.7747395833333334
+     ],
+     [
+      "blue",
+      0.12109375
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.84375
+     ],
+     [
+      "black",
+      0.06640625
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 3.07,
+   "frame_index": 92,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000092.jpg",
+   "description": "Adult wearing a dark top and light-colored pants. Standing on the sidewalk near a blue car.",
+   "confidence": 0.853,
+   "area": 76312,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.5442708333333334
+     ],
+     [
+      "blue",
+      0.20052083333333334
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9609375
+     ],
+     [
+      "green",
+      0.026041666666666668
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 3.07,
+   "frame_index": 92,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000092.jpg",
+   "description": "Adult wearing a white t-shirt and dark shorts. Initially standing near the fruit stand, then being pulled away by another person.",
+   "confidence": 0.751,
+   "area": 37244,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.734375
+     ],
+     [
+      "green",
+      0.20052083333333334
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.7591145833333334
+     ],
+     [
+      "brown",
+      0.15625
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 8,
+   "t": 3.07,
+   "frame_index": 92,
+   "path": "runs\\assualt3_trim\\crops\\p8_f000092.jpg",
+   "description": "Adult wearing a black-and-white striped shirt and brown pants. Standing at the fruit stand, then grabbing the arm of person #3 and pulling them away.",
+   "confidence": 0.764,
+   "area": 71297,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.8138020833333334
+     ],
+     [
+      "blue",
+      0.10286458333333333
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.7643229166666666
+     ],
+     [
+      "black",
+      0.1015625
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 4.07,
+   "frame_index": 122,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000122.jpg",
+   "description": "An adult wearing a dark top and light-colored pants or shorts. They are carrying a bag over their shoulder and appear to be walking away from the camera.",
+   "confidence": 0.869,
+   "area": 77638,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.5807291666666666
+     ],
+     [
+      "purple",
+      0.19140625
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9140625
+     ],
+     [
+      "green",
+      0.08203125
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 4.07,
+   "frame_index": 122,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000122.jpg",
+   "description": "An adult wearing a dark top and light-colored pants. They are standing near the fruit stand, possibly interacting with items on display.",
+   "confidence": 0.806,
+   "area": 37026,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9791666666666666
+     ],
+     [
+      "blue",
+      0.018229166666666668
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9453125
+     ],
+     [
+      "green",
+      0.020833333333333332
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 8,
+   "t": 4.07,
+   "frame_index": 122,
+   "path": "runs\\assualt3_trim\\crops\\p8_f000122.jpg",
+   "description": "An adult wearing a striped shirt and dark pants. They are standing behind the fruit stand, facing away from the camera.",
+   "confidence": 0.77,
+   "area": 75375,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9088541666666666
+     ],
+     [
+      "red",
+      0.06770833333333333
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.8424479166666666
+     ],
+     [
+      "green",
+      0.044270833333333336
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 5.07,
+   "frame_index": 152,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000152.jpg",
+   "description": "An adult wearing a dark top and dark pants with light shoes. They are standing still on the paved area.",
+   "confidence": 0.863,
+   "area": 76920,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.6354166666666666
+     ],
+     [
+      "purple",
+      0.23046875
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.92578125
+     ],
+     [
+      "green",
+      0.06510416666666667
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 5.07,
+   "frame_index": 152,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000152.jpg",
+   "description": "An adult wearing a light-colored (possibly white or beige) long-sleeved garment and light pants. Their posture changes slightly between frames, appearing to lean forward or interact with the person in stripes.",
+   "confidence": 0.818,
+   "area": 26927,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9817708333333334
+     ],
+     [
+      "blue",
+      0.006510416666666667
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.7734375
+     ],
+     [
+      "brown",
+      0.09765625
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 8,
+   "t": 5.07,
+   "frame_index": 152,
+   "path": "runs\\assualt3_trim\\crops\\p8_f000152.jpg",
+   "description": "An adult wearing a black-and-white horizontal striped shirt and dark pants. They are standing near the fruit display.",
+   "confidence": 0.824,
+   "area": 59789,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9075520833333334
+     ],
+     [
+      "brown",
+      0.06510416666666667
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.6692708333333334
+     ],
+     [
+      "black",
+      0.22916666666666666
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 6.07,
+   "frame_index": 182,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000182.jpg",
+   "description": "Adult wearing a dark jacket and light-colored pants. Standing still.",
+   "confidence": 0.814,
+   "area": 72274,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.5690104166666666
+     ],
+     [
+      "purple",
+      0.27734375
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.984375
+     ],
+     [
+      "blue",
+      0.01171875
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 6.07,
+   "frame_index": 182,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000182.jpg",
+   "description": "Adult wearing a white top and dark bottoms. Appears to be crouching or bending over near the fruit stand.",
+   "confidence": 0.806,
+   "area": 25941,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9908854166666666
+     ],
+     [
+      "red",
+      0.009114583333333334
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      1.0
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 8,
+   "t": 6.07,
+   "frame_index": 182,
+   "path": "runs\\assualt3_trim\\crops\\p8_f000182.jpg",
+   "description": "Adult wearing a horizontally striped shirt (black and white) and dark pants. Standing near the fruit stand.",
+   "confidence": 0.767,
+   "area": 54243,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.8919270833333334
+     ],
+     [
+      "green",
+      0.057291666666666664
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.7122395833333334
+     ],
+     [
+      "brown",
+      0.09375
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 2,
+   "t": 6.33,
+   "frame_index": 190,
+   "path": "runs\\assualt3_trim\\crops\\p2_f000190.jpg",
+   "description": "An adult wearing a dark jacket and light-colored pants. They are standing still with their back to the camera.",
+   "confidence": 0.863,
+   "area": 70048,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.7369791666666666
+     ],
+     [
+      "purple",
+      0.22526041666666666
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9765625
+     ],
+     [
+      "green",
+      0.022135416666666668
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 3,
+   "t": 6.33,
+   "frame_index": 190,
+   "path": "runs\\assualt3_trim\\crops\\p3_f000190.jpg",
+   "description": "An adult who appears to be wearing a dark top and light-colored bottoms. They are initially in a seated or crouched position near the fruit stand, then stand up and shift their weight.",
+   "confidence": 0.425,
+   "area": 26231,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9830729166666666
+     ],
+     [
+      "brown",
+      0.010416666666666666
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9622395833333334
+     ],
+     [
+      "blue",
+      0.036458333333333336
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 8,
+   "t": 6.33,
+   "frame_index": 190,
+   "path": "runs\\assualt3_trim\\crops\\p8_f000190.jpg",
+   "description": "An adult wearing a horizontally striped shirt (white and dark stripes) and dark pants. They are standing still near the fruit stand.",
+   "confidence": 0.815,
+   "area": 55042,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9505208333333334
+     ],
+     [
+      "green",
+      0.045572916666666664
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.7903645833333334
+     ],
+     [
+      "yellow",
+      0.10026041666666667
+     ]
+    ]
+   },
+   "person_id": 1
+  }
+ ],
+ "people": [
+  {
+   "id": 1,
+   "track_ids": [
+    1,
+    8
+   ],
+   "first_t": 0.0,
+   "last_t": 6.33,
+   "best_crop": "runs\\assualt3_trim\\crops\\p8_f000122.jpg",
+   "crops": 7
+  },
+  {
+   "id": 2,
+   "track_ids": [
+    2
+   ],
+   "first_t": 0.0,
+   "last_t": 6.33,
+   "best_crop": "runs\\assualt3_trim\\crops\\p2_f000122.jpg",
+   "crops": 9
+  },
+  {
+   "id": 3,
+   "track_ids": [
+    3
+   ],
+   "first_t": 0.0,
+   "last_t": 6.33,
+   "best_crop": "runs\\assualt3_trim\\crops\\p3_f000084.jpg",
+   "crops": 8
+  },
+  {
+   "id": 4,
+   "track_ids": [
+    4
+   ],
+   "first_t": 0.0,
+   "last_t": 0.0,
+   "best_crop": "runs\\assualt3_trim\\crops\\p4_f000000.jpg",
+   "crops": 1
+  }
+ ],
+ "run_dir": "runs/assualt3_trim"
+}

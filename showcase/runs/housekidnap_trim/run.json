@@ -1,0 +1,3750 @@
+{
+ "source": "housekidnap_trim.mp4",
+ "video": "housekidnap_trim.mp4",
+ "created": "2026-12-08 21:24:45",
+ "settings": {
+  "base_interval_s": 0.25,
+  "idle_interval_s": 1.0,
+  "motion_threshold": 0.015,
+  "yolo_weights": "models/yolov8s.pt",
+  "pose_weights": "models/yolov8s-pose.pt",
+  "world_weights": "models/yolov8s-worldv2.pt",
+  "open_vocab_weapons": true,
+  "detection_confidence": 0.3,
+  "embeddings": true,
+  "vlm_provider": "ollama",
+  "vlm_model": "qwen3.5:4b",
+  "vlm_risk_gate": 25.0,
+  "vlm_heartbeat_s": 1.5,
+  "vlm_max_calls": 12,
+  "vlm_context_frames": 3,
+  "alert_threshold": 55.0,
+  "incident_gap_s": 2.0,
+  "live_max_seconds": 60.0,
+  "extra": {}
+ },
+ "provider": {
+  "name": "ollama",
+  "model": "qwen3.5:4b"
+ },
+ "info": {
+  "fps": 30.0,
+  "frame_count": 293,
+  "width": 1920,
+  "height": 1080,
+  "is_live": false
+ },
+ "stats": {
+  "duration_s": 9.77,
+  "frames_in_source": 293,
+  "frames_sampled": 27,
+  "vlm_calls": 5,
+  "frames_flagged": 0,
+  "incidents": 0,
+  "processing_s": 5.97,
+  "realtime_factor": 0.61,
+  "median_frame_to_decision_ms": 92.6,
+  "p95_frame_to_decision_ms": 118.2,
+  "review_reduction": 1.0,
+  "unique_people": 4,
+  "tracks": 5
+ },
+ "incidents": [],
+ "frames": [
+  {
+   "frame_index": 0,
+   "t": 0.0,
+   "motion": 1.0,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.922,
+     "box": [
+      1307.5,
+      107.7,
+      1726.8,
+      967.6
+     ],
+     "keypoints": [
+      [
+       1510.062,
+       257.968,
+       0.925
+      ],
+      [
+       1556.06,
+       207.691,
+       0.96
+      ],
+      [
+       1505.499,
+       221.439,
+       0.374
+      ],
+      [
+       1683.601,
+       224.827,
+       0.875
+      ],
+      [
+       1539.859,
+       246.722,
+       0.007
+      ],
+      [
+       1603.295,
+       494.526,
+       0.75
+      ],
+      [
+       1654.723,
+       502.14,
+       0.34
+      ],
+      [
+       1425.277,
+       887.461,
+       0.422
+      ],
+      [
+       1466.219,
+       857.105,
+       0.064
+      ],
+      [
+       1383.241,
+       959.168,
+       0.449
+      ],
+      [
+       1399.586,
+       929.514,
+       0.095
+      ],
+      [
+       1557.414,
+       993.309,
+       0.039
+      ],
+      [
+       1602.215,
+       988.574,
+       0.02
+      ],
+      [
+       1380.264,
+       855.316,
+       0.02
+      ],
+      [
+       1522.846,
+       896.129,
+       0.01
+      ],
+      [
+       1435.849,
+       924.627,
+       0.014
+      ],
+      [
+       1357.671,
+       855.948,
+       0.009
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.791,
+     "box": [
+      1108.4,
+      591.0,
+      1429.8,
+      849.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": []
+   },
+   "report": {
+    "summary": "A single adult female is visible on the right side of the frame, standing still and facing left towards a parked car. No harmful motion or interaction is observed.",
+    "people": [
+     {
+      "track_id": 1,
+      "description": "An adult female with light-colored hair pulled back, wearing glasses and a dark top. She is standing still.",
+      "action": "standing"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "The person labeled #1 is stationary in the frame, facing away from the camera and towards a vehicle. There is no motion detected between frames.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 20420.4,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000000.jpg",
+   "latency_ms": {
+    "detect": 862.9,
+    "describe": 7.5,
+    "frame_to_decision": 885.9
+   }
+  },
+  {
+   "frame_index": 8,
+   "t": 0.267,
+   "motion": 0.0731,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.868,
+     "box": [
+      1264.9,
+      114.7,
+      1683.0,
+      968.0
+     ],
+     "keypoints": [
+      [
+       1515.523,
+       286.364,
+       0.899
+      ],
+      [
+       1552.525,
+       233.711,
+       0.948
+      ],
+      [
+       1516.595,
+       246.124,
+       0.182
+      ],
+      [
+       1680.079,
+       250.133,
+       0.875
+      ],
+      [
+       1570.94,
+       270.074,
+       0.003
+      ],
+      [
+       1604.758,
+       534.94,
+       0.813
+      ],
+      [
+       1663.925,
+       518.805,
+       0.329
+      ],
+      [
+       1299.559,
+       915.16,
+       0.705
+      ],
+      [
+       1387.951,
+       865.622,
+       0.073
+      ],
+      [
+       1247.826,
+       881.237,
+       0.815
+      ],
+      [
+       1273.141,
+       841.599,
+       0.192
+      ],
+      [
+       1501.685,
+       995.027,
+       0.062
+      ],
+      [
+       1547.598,
+       975.747,
+       0.022
+      ],
+      [
+       1262.077,
+       836.089,
+       0.04
+      ],
+      [
+       1377.872,
+       853.903,
+       0.012
+      ],
+      [
+       1299.617,
+       897.175,
+       0.017
+      ],
+      [
+       1253.306,
+       878.592,
+       0.008
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "truck",
+     "confidence": 0.394,
+     "box": [
+      195.6,
+      107.5,
+      1501.2,
+      842.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 8.0,
+   "signals": [
+    {
+     "name": "person_at_vehicle",
+     "weight": 8.0,
+     "reason": "Person #1 at a truck door/window",
+     "track_ids": []
+    }
+   ],
+   "threat": null,
+   "report": null,
+   "fused_score": 8.0,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000008.jpg",
+   "latency_ms": {
+    "detect": 88.7,
+    "describe": 5.0,
+    "frame_to_decision": 103.0
+   }
+  },
+  {
+   "frame_index": 16,
+   "t": 0.533,
+   "motion": 0.1212,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.859,
+     "box": [
+      1105.6,
+      591.0,
+      1430.7,
+      842.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000016.jpg",
+   "latency_ms": {
+    "detect": 85.1,
+    "describe": 1.1,
+    "frame_to_decision": 95.2
+   }
+  },
+  {
+   "frame_index": 24,
+   "t": 0.8,
+   "motion": 0.0349,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.85,
+     "box": [
+      1105.3,
+      590.5,
+      1430.8,
+      842.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000024.jpg",
+   "latency_ms": {
+    "detect": 85.5,
+    "describe": 1.0,
+    "frame_to_decision": 93.3
+   }
+  },
+  {
+   "frame_index": 32,
+   "t": 1.067,
+   "motion": 0.0006,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.763,
+     "box": [
+      1074.0,
+      590.4,
+      1430.9,
+      842.2
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000032.jpg",
+   "latency_ms": {
+    "detect": 80.8,
+    "describe": 1.5,
+    "frame_to_decision": 95.0
+   }
+  },
+  {
+   "frame_index": 62,
+   "t": 2.067,
+   "motion": 0.0508,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.902,
+     "box": [
+      1388.9,
+      113.7,
+      1797.4,
+      965.6
+     ],
+     "keypoints": [
+      [
+       1679.466,
+       247.557,
+       0.924
+      ],
+      [
+       1687.998,
+       204.353,
+       0.727
+      ],
+      [
+       1623.696,
+       241.528,
+       0.966
+      ],
+      [
+       1722.221,
+       232.627,
+       0.218
+      ],
+      [
+       1582.227,
+       324.45,
+       0.879
+      ],
+      [
+       1735.694,
+       477.442,
+       0.259
+      ],
+      [
+       1605.269,
+       544.153,
+       0.954
+      ],
+      [
+       1703.736,
+       786.955,
+       0.006
+      ],
+      [
+       1516.003,
+       881.797,
+       0.696
+      ],
+      [
+       1730.424,
+       736.19,
+       0.007
+      ],
+      [
+       1701.798,
+       774.422,
+       0.47
+      ],
+      [
+       1725.595,
+       946.051,
+       0.015
+      ],
+      [
+       1638.716,
+       972.179,
+       0.128
+      ],
+      [
+       1723.738,
+       917.298,
+       0.004
+      ],
+      [
+       1731.911,
+       916.175,
+       0.042
+      ],
+      [
+       1673.821,
+       939.656,
+       0.005
+      ],
+      [
+       1502.416,
+       901.299,
+       0.024
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.731,
+     "box": [
+      1107.8,
+      590.2,
+      1429.7,
+      841.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": []
+   },
+   "report": {
+    "summary": "A person stands on the right side of the frame, partially cut off by the edge. They are wearing a light-colored top and glasses. Their body is angled towards the center of the scene.",
+    "people": [
+     {
+      "track_id": 1,
+      "description": "An adult with long hair, wearing glasses and a light-colored long-sleeved garment.",
+      "action": "standing"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows the person standing on the right edge. Frame 2 is nearly identical, showing no significant movement. Frame 3 confirms the person's position and appearance (glasses, light top) with a bounding box labeled '#1 person'. There is no aggressive motion or interaction.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 31825.5,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000062.jpg",
+   "latency_ms": {
+    "detect": 75.3,
+    "describe": 20.0,
+    "frame_to_decision": 115.2
+   }
+  },
+  {
+   "frame_index": 70,
+   "t": 2.333,
+   "motion": 0.0256,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.869,
+     "box": [
+      1411.4,
+      110.6,
+      1811.5,
+      967.7
+     ],
+     "keypoints": [
+      [
+       1655.713,
+       254.896,
+       0.45
+      ],
+      [
+       1668.098,
+       196.09,
+       0.22
+      ],
+      [
+       1637.071,
+       221.789,
+       0.394
+      ],
+      [
+       1703.947,
+       193.635,
+       0.17
+      ],
+      [
+       1634.067,
+       245.357,
+       0.324
+      ],
+      [
+       1657.485,
+       524.91,
+       0.313
+      ],
+      [
+       1657.861,
+       556.603,
+       0.678
+      ],
+      [
+       1550.228,
+       882.756,
+       0.013
+      ],
+      [
+       1543.789,
+       899.675,
+       0.138
+      ],
+      [
+       1673.166,
+       779.23,
+       0.013
+      ],
+      [
+       1698.015,
+       782.439,
+       0.093
+      ],
+      [
+       1633.335,
+       977.989,
+       0.008
+      ],
+      [
+       1662.92,
+       997.799,
+       0.02
+      ],
+      [
+       1669.257,
+       840.796,
+       0.004
+      ],
+      [
+       1685.721,
+       869.429,
+       0.012
+      ],
+      [
+       1493.454,
+       893.867,
+       0.005
+      ],
+      [
+       1603.968,
+       820.881,
+       0.01
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.674,
+     "box": [
+      1046.9,
+      584.0,
+      1430.0,
+      842.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000070.jpg",
+   "latency_ms": {
+    "detect": 78.4,
+    "describe": 1.3,
+    "frame_to_decision": 91.4
+   }
+  },
+  {
+   "frame_index": 78,
+   "t": 2.6,
+   "motion": 0.0223,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.876,
+     "box": [
+      1429.0,
+      110.5,
+      1816.9,
+      968.2
+     ],
+     "keypoints": [
+      [
+       1617.244,
+       229.769,
+       0.768
+      ],
+      [
+       1648.806,
+       170.19,
+       0.71
+      ],
+      [
+       1609.259,
+       194.66,
+       0.475
+      ],
+      [
+       1742.287,
+       169.147,
+       0.371
+      ],
+      [
+       1628.089,
+       212.662,
+       0.038
+      ],
+      [
+       1688.762,
+       490.266,
+       0.232
+      ],
+      [
+       1676.662,
+       512.294,
+       0.393
+      ],
+      [
+       1565.467,
+       887.341,
+       0.019
+      ],
+      [
+       1558.933,
+       872.259,
+       0.072
+      ],
+      [
+       1633.552,
+       822.243,
+       0.032
+      ],
+      [
+       1642.005,
+       823.947,
+       0.077
+      ],
+      [
+       1625.576,
+       976.513,
+       0.007
+      ],
+      [
+       1637.198,
+       987.803,
+       0.013
+      ],
+      [
+       1607.833,
+       852.815,
+       0.006
+      ],
+      [
+       1611.977,
+       905.886,
+       0.011
+      ],
+      [
+       1534.301,
+       925.797,
+       0.007
+      ],
+      [
+       1542.829,
+       838.697,
+       0.012
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.594,
+     "box": [
+      1098.3,
+      587.3,
+      1429.8,
+      841.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000078.jpg",
+   "latency_ms": {
+    "detect": 81.9,
+    "describe": 1.8,
+    "frame_to_decision": 97.4
+   }
+  },
+  {
+   "frame_index": 86,
+   "t": 2.867,
+   "motion": 0.0304,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.636,
+     "box": [
+      1445.0,
+      112.8,
+      1818.7,
+      968.7
+     ],
+     "keypoints": [
+      [
+       1613.212,
+       257.228,
+       0.725
+      ],
+      [
+       1642.216,
+       203.227,
+       0.55
+      ],
+      [
+       1606.897,
+       224.164,
+       0.44
+      ],
+      [
+       1734.559,
+       194.975,
+       0.198
+      ],
+      [
+       1622.244,
+       229.522,
+       0.043
+      ],
+      [
+       1734.486,
+       487.253,
+       0.206
+      ],
+      [
+       1655.131,
+       503.786,
+       0.605
+      ],
+      [
+       1654.13,
+       877.28,
+       0.023
+      ],
+      [
+       1583.635,
+       854.112,
+       0.24
+      ],
+      [
+       1601.474,
+       902.18,
+       0.028
+      ],
+      [
+       1574.53,
+       884.178,
+       0.174
+      ],
+      [
+       1683.636,
+       995.543,
+       0.01
+      ],
+      [
+       1647.345,
+       999.887,
+       0.029
+      ],
+      [
+       1639.783,
+       903.869,
+       0.003
+      ],
+      [
+       1606.623,
+       947.265,
+       0.009
+      ],
+      [
+       1524.542,
+       987.558,
+       0.003
+      ],
+      [
+       1560.4,
+       899.212,
+       0.006
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 6,
+     "label": "person",
+     "confidence": 0.869,
+     "box": [
+      1026.0,
+      582.8,
+      1179.1,
+      945.3
+     ],
+     "keypoints": [
+      [
+       1092.742,
+       623.647,
+       0.072
+      ],
+      [
+       1095.006,
+       616.366,
+       0.07
+      ],
+      [
+       1097.281,
+       615.128,
+       0.018
+      ],
+      [
+       1095.77,
+       624.261,
+       0.841
+      ],
+      [
+       1128.758,
+       622.467,
+       0.312
+      ],
+      [
+       1074.547,
+       677.056,
+       0.991
+      ],
+      [
+       1152.162,
+       675.651,
+       0.97
+      ],
+      [
+       1050.449,
+       740.527,
+       0.969
+      ],
+      [
+       1173.908,
+       728.951,
+       0.781
+      ],
+      [
+       1042.075,
+       791.854,
+       0.842
+      ],
+      [
+       1152.81,
+       755.592,
+       0.513
+      ],
+      [
+       1083.504,
+       794.717,
+       0.995
+      ],
+      [
+       1135.2,
+       794.344,
+       0.99
+      ],
+      [
+       1080.14,
+       872.574,
+       0.977
+      ],
+      [
+       1130.855,
+       877.424,
+       0.95
+      ],
+      [
+       1075.375,
+       934.605,
+       0.907
+      ],
+      [
+       1120.771,
+       944.499,
+       0.84
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.505,
+     "box": [
+      1120.3,
+      589.1,
+      1429.1,
+      843.0
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 8.0,
+   "signals": [
+    {
+     "name": "person_at_vehicle",
+     "weight": 8.0,
+     "reason": "Person #6 at a car door/window",
+     "track_ids": []
+    }
+   ],
+   "threat": null,
+   "report": null,
+   "fused_score": 8.0,
+   "corroborated": false,
+   "basis": "signals",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000086.jpg",
+   "latency_ms": {
+    "detect": 73.2,
+    "describe": 1.3,
+    "frame_to_decision": 89.6
+   }
+  },
+  {
+   "frame_index": 94,
+   "t": 3.133,
+   "motion": 0.0374,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 1,
+     "label": "person",
+     "confidence": 0.785,
+     "box": [
+      1468.5,
+      110.7,
+      1827.2,
+      969.6
+     ],
+     "keypoints": [
+      [
+       1614.45,
+       311.361,
+       0.769
+      ],
+      [
+       1642.843,
+       260.21,
+       0.665
+      ],
+      [
+       1607.999,
+       280.217,
+       0.514
+      ],
+      [
+       1737.215,
+       254.998,
+       0.249
+      ],
+      [
+       1622.781,
+       289.946,
+       0.035
+      ],
+      [
+       1748.331,
+       522.812,
+       0.132
+      ],
+      [
+       1658.566,
+       543.9,
+       0.522
+      ],
+      [
+       1701.723,
+       875.149,
+       0.014
+      ],
+      [
+       1612.407,
+       860.29,
+       0.201
+      ],
+      [
+       1658.702,
+       934.795,
+       0.019
+      ],
+      [
+       1588.931,
+       936.68,
+       0.14
+      ],
+      [
+       1691.401,
+       985.679,
+       0.009
+      ],
+      [
+       1647.197,
+       992.485,
+       0.029
+      ],
+      [
+       1653.264,
+       914.782,
+       0.004
+      ],
+      [
+       1603.789,
+       964.656,
+       0.014
+      ],
+      [
+       1578.781,
+       990.093,
+       0.005
+      ],
+      [
+       1604.926,
+       922.188,
+       0.013
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 6,
+     "label": "person",
+     "confidence": 0.853,
+     "box": [
+      1071.8,
+      563.3,
+      1242.2,
+      963.1
+     ],
+     "keypoints": [
+      [
+       1128.968,
+       609.351,
+       0.056
+      ],
+      [
+       1128.563,
+       598.983,
+       0.021
+      ],
+      [
+       1134.928,
+       599.726,
+       0.033
+      ],
+      [
+       1123.598,
+       602.224,
+       0.628
+      ],
+      [
+       1169.941,
+       605.042,
+       0.718
+      ],
+      [
+       1097.551,
+       668.286,
+       0.968
+      ],
+      [
+       1197.86,
+       669.054,
+       0.987
+      ],
+      [
+       1066.448,
+       752.971,
+       0.849
+      ],
+      [
+       1238.872,
+       750.616,
+       0.965
+      ],
+      [
+       1104.637,
+       776.334,
+       0.593
+      ],
+      [
+       1280.034,
+       779.824,
+       0.829
+      ],
+      [
+       1105.264,
+       858.916,
+       0.94
+      ],
+      [
+       1173.841,
+       859.322,
+       0.967
+      ],
+      [
+       1087.955,
+       991.679,
+       0.315
+      ],
+      [
+       1190.427,
+       991.301,
+       0.482
+      ],
+      [
+       1078.639,
+       1061.25,
+       0.047
+      ],
+      [
+       1189.546,
+       1061.974,
+       0.077
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.726,
+     "box": [
+      1195.4,
+      599.2,
+      1428.2,
+      843.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000094.jpg",
+   "latency_ms": {
+    "detect": 53.1,
+    "describe": 1.8,
+    "frame_to_decision": 70.3
+   }
+  },
+  {
+   "frame_index": 102,
+   "t": 3.4,
+   "motion": 0.0853,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 6,
+     "label": "person",
+     "confidence": 0.825,
+     "box": [
+      1200.1,
+      521.7,
+      1398.8,
+      968.0
+     ],
+     "keypoints": [
+      [
+       1357.72,
+       581.656,
+       0.278
+      ],
+      [
+       1331.794,
+       565.198,
+       0.024
+      ],
+      [
+       1350.439,
+       567.056,
+       0.403
+      ],
+      [
+       1256.086,
+       568.544,
+       0.082
+      ],
+      [
+       1306.281,
+       581.385,
+       0.939
+      ],
+      [
+       1178.374,
+       674.859,
+       0.841
+      ],
+      [
+       1322.234,
+       684.246,
+       0.989
+      ],
+      [
+       1153.633,
+       823.66,
+       0.362
+      ],
+      [
+       1460.414,
+       806.844,
+       0.971
+      ],
+      [
+       1193.066,
+       926.638,
+       0.194
+      ],
+      [
+       1564.189,
+       835.077,
+       0.878
+      ],
+      [
+       1162.307,
+       940.073,
+       0.404
+      ],
+      [
+       1248.584,
+       949.707,
+       0.715
+      ],
+      [
+       1225.712,
+       973.211,
+       0.023
+      ],
+      [
+       1327.722,
+       988.872,
+       0.085
+      ],
+      [
+       1160.265,
+       975.822,
+       0.004
+      ],
+      [
+       1270.866,
+       971.994,
+       0.009
+      ]
+     ],
+     "source": "pose"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000102.jpg",
+   "latency_ms": {
+    "detect": 84.6,
+    "describe": 1.8,
+    "frame_to_decision": 94.6
+   }
+  },
+  {
+   "frame_index": 110,
+   "t": 3.667,
+   "motion": 0.0963,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.687,
+     "box": [
+      1100.3,
+      588.6,
+      1429.5,
+      839.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000110.jpg",
+   "latency_ms": {
+    "detect": 60.5,
+    "describe": 1.8,
+    "frame_to_decision": 70.7
+   }
+  },
+  {
+   "frame_index": 118,
+   "t": 3.933,
+   "motion": 0.0749,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.615,
+     "box": [
+      1108.1,
+      587.3,
+      1373.5,
+      814.9
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000118.jpg",
+   "latency_ms": {
+    "detect": 63.4,
+    "describe": 1.4,
+    "frame_to_decision": 72.7
+   }
+  },
+  {
+   "frame_index": 126,
+   "t": 4.2,
+   "motion": 0.1044,
+   "people": 0,
+   "detections": [],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000126.jpg",
+   "latency_ms": {
+    "detect": 61.7,
+    "describe": 1.5,
+    "frame_to_decision": 72.5
+   }
+  },
+  {
+   "frame_index": 134,
+   "t": 4.467,
+   "motion": 0.1169,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.612,
+     "box": [
+      943.5,
+      350.1,
+      1629.3,
+      966.9
+     ],
+     "keypoints": [
+      [
+       1300.069,
+       492.656,
+       0.489
+      ],
+      [
+       1302.358,
+       470.953,
+       0.138
+      ],
+      [
+       1285.179,
+       451.511,
+       0.519
+      ],
+      [
+       1245.74,
+       514.873,
+       0.074
+      ],
+      [
+       1213.717,
+       472.587,
+       0.735
+      ],
+      [
+       1098.251,
+       650.92,
+       0.655
+      ],
+      [
+       1252.186,
+       639.837,
+       0.617
+      ],
+      [
+       1321.732,
+       917.414,
+       0.206
+      ],
+      [
+       1461.422,
+       936.366,
+       0.189
+      ],
+      [
+       1435.402,
+       898.617,
+       0.162
+      ],
+      [
+       1446.901,
+       924.379,
+       0.168
+      ],
+      [
+       1078.031,
+       874.998,
+       0.05
+      ],
+      [
+       1191.956,
+       884.988,
+       0.039
+      ],
+      [
+       1175.002,
+       684.513,
+       0.036
+      ],
+      [
+       1390.766,
+       719.601,
+       0.031
+      ],
+      [
+       1346.123,
+       795.482,
+       0.029
+      ],
+      [
+       1331.421,
+       731.721,
+       0.025
+      ]
+     ],
+     "source": "pose"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 94.5,
+    "categories": {
+     "robbery_theft": 75.0,
+     "assault": 80.0,
+     "medical_down": 70.0
+    },
+    "top_category": "assault",
+    "hits": [
+     {
+      "category": "robbery_theft",
+      "term": "grab",
+      "text": "A person in a light-colored top and dark pants is seen moving rapidly across the frame from right to left, appearing to grab or push an object before exiting the view",
+      "negated": false,
+      "hedged": false
+     },
+     {
+      "category": "assault",
+      "term": "struggle",
+      "text": "The motion blur suggests rapid movement rather than a violent struggle or fall",
+      "negated": false,
+      "hedged": false
+     },
+     {
+      "category": "assault",
+      "term": "violent",
+      "text": "The motion blur suggests rapid movement rather than a violent struggle or fall",
+      "negated": false,
+      "hedged": false
+     },
+     {
+      "category": "medical_down",
+      "term": "fall",
+      "text": "The motion blur suggests rapid movement rather than a violent struggle or fall",
+      "negated": false,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "A person in a light-colored top and dark pants is seen moving rapidly across the frame from right to left, appearing to grab or push an object before exiting the view.",
+    "people": [
+     {
+      "track_id": 9,
+      "description": "Adult wearing a light-colored long-sleeved top and dark pants. No distinct hair features visible due to motion blur and lighting.",
+      "action": "moving rapidly across frame"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.85,
+    "evidence": "Frame 3 shows a person (ID #9) in a light-colored top and dark pants moving quickly from right to left. The motion blur suggests rapid movement rather than a violent struggle or fall.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 24790.5,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 25.5,
+   "corroborated": false,
+   "basis": "model only",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000134.jpg",
+   "latency_ms": {
+    "detect": 68.8,
+    "describe": 20.7,
+    "frame_to_decision": 107.0
+   }
+  },
+  {
+   "frame_index": 142,
+   "t": 4.733,
+   "motion": 0.0653,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.857,
+     "box": [
+      842.3,
+      317.5,
+      1565.9,
+      969.5
+     ],
+     "keypoints": [
+      [
+       1202.51,
+       427.665,
+       0.979
+      ],
+      [
+       1255.289,
+       405.401,
+       0.974
+      ],
+      [
+       1173.861,
+       402.667,
+       0.944
+      ],
+      [
+       1335.572,
+       466.255,
+       0.903
+      ],
+      [
+       1138.802,
+       457.881,
+       0.563
+      ],
+      [
+       1412.049,
+       660.638,
+       0.938
+      ],
+      [
+       1024.121,
+       663.784,
+       0.949
+      ],
+      [
+       1414.149,
+       971.149,
+       0.372
+      ],
+      [
+       918.069,
+       923.554,
+       0.438
+      ],
+      [
+       1190.49,
+       900.153,
+       0.312
+      ],
+      [
+       888.955,
+       674.786,
+       0.356
+      ],
+      [
+       1273.05,
+       1018.647,
+       0.105
+      ],
+      [
+       1016.482,
+       1011.505,
+       0.122
+      ],
+      [
+       1295.658,
+       849.101,
+       0.022
+      ],
+      [
+       1012.634,
+       853.856,
+       0.027
+      ],
+      [
+       1175.553,
+       922.913,
+       0.011
+      ],
+      [
+       1021.885,
+       883.942,
+       0.013
+      ]
+     ],
+     "source": "pose"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000142.jpg",
+   "latency_ms": {
+    "detect": 53.3,
+    "describe": 1.3,
+    "frame_to_decision": 63.3
+   }
+  },
+  {
+   "frame_index": 150,
+   "t": 5.0,
+   "motion": 0.1006,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.376,
+     "box": [
+      754.9,
+      290.2,
+      1498.4,
+      965.0
+     ],
+     "keypoints": [
+      [
+       1093.006,
+       449.308,
+       0.11
+      ],
+      [
+       1093.175,
+       423.49,
+       0.05
+      ],
+      [
+       1116.708,
+       426.245,
+       0.042
+      ],
+      [
+       1098.359,
+       462.839,
+       0.153
+      ],
+      [
+       1154.047,
+       459.552,
+       0.095
+      ],
+      [
+       1050.727,
+       672.381,
+       0.568
+      ],
+      [
+       1134.382,
+       677.242,
+       0.494
+      ],
+      [
+       1134.334,
+       862.851,
+       0.293
+      ],
+      [
+       1130.466,
+       872.026,
+       0.227
+      ],
+      [
+       1228.301,
+       900.656,
+       0.267
+      ],
+      [
+       1199.299,
+       934.177,
+       0.198
+      ],
+      [
+       965.662,
+       791.778,
+       0.135
+      ],
+      [
+       1046.027,
+       802.81,
+       0.106
+      ],
+      [
+       1104.034,
+       711.976,
+       0.06
+      ],
+      [
+       1084.254,
+       760.89,
+       0.053
+      ],
+      [
+       1124.716,
+       734.506,
+       0.031
+      ],
+      [
+       1097.58,
+       717.522,
+       0.028
+      ]
+     ],
+     "source": "pose"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000150.jpg",
+   "latency_ms": {
+    "detect": 65.7,
+    "describe": 1.7,
+    "frame_to_decision": 87.3
+   }
+  },
+  {
+   "frame_index": 158,
+   "t": 5.267,
+   "motion": 0.069,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.757,
+     "box": [
+      783.3,
+      385.5,
+      1426.8,
+      969.1
+     ],
+     "keypoints": [
+      [
+       1004.41,
+       570.229,
+       0.97
+      ],
+      [
+       1046.793,
+       544.636,
+       0.955
+      ],
+      [
+       981.656,
+       531.257,
+       0.942
+      ],
+      [
+       1089.281,
+       575.214,
+       0.746
+      ],
+      [
+       934.787,
+       538.76,
+       0.656
+      ],
+      [
+       1110.767,
+       744.32,
+       0.953
+      ],
+      [
+       889.501,
+       712.467,
+       0.78
+      ],
+      [
+       1286.33,
+       966.975,
+       0.548
+      ],
+      [
+       974.515,
+       932.014,
+       0.204
+      ],
+      [
+       1144.401,
+       792.722,
+       0.517
+      ],
+      [
+       1122.821,
+       835.808,
+       0.252
+      ],
+      [
+       1067.143,
+       1000.099,
+       0.131
+      ],
+      [
+       930.695,
+       992.569,
+       0.073
+      ],
+      [
+       1246.668,
+       880.066,
+       0.047
+      ],
+      [
+       1153.401,
+       872.87,
+       0.031
+      ],
+      [
+       1181.169,
+       896.899,
+       0.029
+      ],
+      [
+       1144.219,
+       830.788,
+       0.022
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.621,
+     "box": [
+      1201.4,
+      604.3,
+      1432.3,
+      843.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000158.jpg",
+   "latency_ms": {
+    "detect": 82.7,
+    "describe": 2.1,
+    "frame_to_decision": 96.6
+   }
+  },
+  {
+   "frame_index": 166,
+   "t": 5.533,
+   "motion": 0.0387,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.725,
+     "box": [
+      797.7,
+      452.8,
+      1368.0,
+      969.1
+     ],
+     "keypoints": [
+      [
+       995.231,
+       619.161,
+       0.969
+      ],
+      [
+       1044.847,
+       597.586,
+       0.964
+      ],
+      [
+       978.124,
+       578.121,
+       0.933
+      ],
+      [
+       1104.387,
+       630.293,
+       0.797
+      ],
+      [
+       940.173,
+       579.001,
+       0.53
+      ],
+      [
+       1154.784,
+       773.331,
+       0.922
+      ],
+      [
+       868.632,
+       714.644,
+       0.805
+      ],
+      [
+       1276.763,
+       956.038,
+       0.514
+      ],
+      [
+       872.724,
+       875.596,
+       0.345
+      ],
+      [
+       1136.791,
+       847.971,
+       0.516
+      ],
+      [
+       1001.17,
+       905.069,
+       0.362
+      ],
+      [
+       1103.585,
+       979.31,
+       0.162
+      ],
+      [
+       921.168,
+       957.398,
+       0.133
+      ],
+      [
+       1191.812,
+       905.511,
+       0.042
+      ],
+      [
+       979.711,
+       888.706,
+       0.037
+      ],
+      [
+       1192.898,
+       910.058,
+       0.023
+      ],
+      [
+       1069.077,
+       880.745,
+       0.021
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.788,
+     "box": [
+      1202.2,
+      608.4,
+      1430.0,
+      845.4
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000166.jpg",
+   "latency_ms": {
+    "detect": 67.5,
+    "describe": 2.2,
+    "frame_to_decision": 87.1
+   }
+  },
+  {
+   "frame_index": 174,
+   "t": 5.8,
+   "motion": 0.0531,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.533,
+     "box": [
+      841.8,
+      458.2,
+      1406.0,
+      968.4
+     ],
+     "keypoints": [
+      [
+       1023.228,
+       577.833,
+       0.502
+      ],
+      [
+       1049.603,
+       558.666,
+       0.348
+      ],
+      [
+       1036.279,
+       552.596,
+       0.253
+      ],
+      [
+       1087.841,
+       578.165,
+       0.592
+      ],
+      [
+       1078.949,
+       552.918,
+       0.302
+      ],
+      [
+       947.131,
+       667.744,
+       0.755
+      ],
+      [
+       1166.626,
+       698.172,
+       0.864
+      ],
+      [
+       871.279,
+       795.945,
+       0.318
+      ],
+      [
+       1268.659,
+       886.543,
+       0.484
+      ],
+      [
+       924.357,
+       827.965,
+       0.268
+      ],
+      [
+       1228.011,
+       841.422,
+       0.376
+      ],
+      [
+       970.221,
+       909.726,
+       0.182
+      ],
+      [
+       1122.017,
+       932.718,
+       0.222
+      ],
+      [
+       986.04,
+       909.661,
+       0.035
+      ],
+      [
+       1200.556,
+       963.574,
+       0.048
+      ],
+      [
+       1006.891,
+       940.864,
+       0.01
+      ],
+      [
+       1151.122,
+       915.376,
+       0.014
+      ]
+     ],
+     "source": "pose"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000174.jpg",
+   "latency_ms": {
+    "detect": 69.1,
+    "describe": 1.4,
+    "frame_to_decision": 77.5
+   }
+  },
+  {
+   "frame_index": 182,
+   "t": 6.067,
+   "motion": 0.0849,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.511,
+     "box": [
+      806.1,
+      434.2,
+      1381.8,
+      966.9
+     ],
+     "keypoints": [
+      [
+       1055.646,
+       519.239,
+       0.571
+      ],
+      [
+       1075.809,
+       502.767,
+       0.538
+      ],
+      [
+       1055.435,
+       500.561,
+       0.268
+      ],
+      [
+       1111.703,
+       516.363,
+       0.636
+      ],
+      [
+       1064.995,
+       507.932,
+       0.19
+      ],
+      [
+       1121.901,
+       595.507,
+       0.898
+      ],
+      [
+       1054.216,
+       611.011,
+       0.814
+      ],
+      [
+       1179.078,
+       598.932,
+       0.727
+      ],
+      [
+       1016.681,
+       689.397,
+       0.505
+      ],
+      [
+       1184.237,
+       473.134,
+       0.594
+      ],
+      [
+       990.977,
+       767.26,
+       0.349
+      ],
+      [
+       1113.548,
+       829.819,
+       0.776
+      ],
+      [
+       1074.796,
+       836.255,
+       0.716
+      ],
+      [
+       1119.749,
+       968.657,
+       0.24
+      ],
+      [
+       1085.463,
+       991.039,
+       0.183
+      ],
+      [
+       1120.627,
+       989.974,
+       0.058
+      ],
+      [
+       1079.979,
+       957.691,
+       0.048
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.506,
+     "box": [
+      1205.1,
+      597.6,
+      1429.6,
+      845.3
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 70.0,
+    "categories": {
+     "medical_down": 70.0
+    },
+    "top_category": "medical_down",
+    "hits": [
+     {
+      "category": "medical_down",
+      "term": "fall",
+      "text": "In the second frame, there is significant motion blur, suggesting a rapid movement or fall",
+      "negated": false,
+      "hedged": false
+     }
+    ]
+   },
+   "report": {
+    "summary": "A person identified as #9 is seen near the front door at night. In the first frame, they are standing and facing the camera. In the second frame, there is significant motion blur, suggesting a rapid movement or fall. By the third frame, the person has moved slightly away from the center of the porch area.",
+    "people": [
+     {
+      "track_id": 9,
+      "description": "An adult with light-colored hair and glasses. They are wearing a light-colored long-sleeved top or jacket over dark pants. No specific carried items are clearly visible.",
+      "action": "The person appears to be standing still in the first frame. In the second frame, they exhibit rapid motion, possibly falling or turning quickly. By the third frame, they have repositioned themselves slightly on the porch."
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows a relatively static person standing on the porch. Frame 2 shows significant motion blur within the bounding box, indicating a sudden change in position or action. Frame 3 shows the person has moved slightly but is still upright and stationary.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 25413.6,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 18.9,
+   "corroborated": false,
+   "basis": "model only",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000182.jpg",
+   "latency_ms": {
+    "detect": 89.8,
+    "describe": 16.0,
+    "frame_to_decision": 122.9
+   }
+  },
+  {
+   "frame_index": 190,
+   "t": 6.333,
+   "motion": 0.0712,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 9,
+     "label": "person",
+     "confidence": 0.671,
+     "box": [
+      701.7,
+      483.4,
+      1205.1,
+      968.0
+     ],
+     "keypoints": [
+      [
+       901.149,
+       564.743,
+       0.034
+      ],
+      [
+       889.851,
+       554.768,
+       0.008
+      ],
+      [
+       898.3,
+       555.934,
+       0.036
+      ],
+      [
+       848.702,
+       573.371,
+       0.184
+      ],
+      [
+       902.09,
+       573.681,
+       0.75
+      ],
+      [
+       828.508,
+       645.592,
+       0.847
+      ],
+      [
+       919.03,
+       641.58,
+       0.947
+      ],
+      [
+       826.706,
+       677.041,
+       0.377
+      ],
+      [
+       958.386,
+       655.621,
+       0.799
+      ],
+      [
+       862.528,
+       611.043,
+       0.176
+      ],
+      [
+       939.584,
+       568.087,
+       0.472
+      ],
+      [
+       850.964,
+       807.886,
+       0.853
+      ],
+      [
+       915.791,
+       808.372,
+       0.918
+      ],
+      [
+       848.507,
+       921.373,
+       0.311
+      ],
+      [
+       943.497,
+       920.646,
+       0.48
+      ],
+      [
+       837.932,
+       995.25,
+       0.068
+      ],
+      [
+       952.828,
+       995.248,
+       0.106
+      ]
+     ],
+     "source": "pose"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000190.jpg",
+   "latency_ms": {
+    "detect": 89.0,
+    "describe": 2.0,
+    "frame_to_decision": 100.9
+   }
+  },
+  {
+   "frame_index": 198,
+   "t": 6.6,
+   "motion": 0.0408,
+   "people": 0,
+   "detections": [
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.678,
+     "box": [
+      1126.7,
+      592.9,
+      1429.1,
+      848.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000198.jpg",
+   "latency_ms": {
+    "detect": 80.5,
+    "describe": 1.6,
+    "frame_to_decision": 92.2
+   }
+  },
+  {
+   "frame_index": 206,
+   "t": 6.867,
+   "motion": 0.0265,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 12,
+     "label": "person",
+     "confidence": 0.79,
+     "box": [
+      1003.0,
+      570.3,
+      1166.4,
+      950.8
+     ],
+     "keypoints": [
+      [
+       1098.92,
+       609.264,
+       0.092
+      ],
+      [
+       1098.623,
+       600.324,
+       0.047
+      ],
+      [
+       1097.005,
+       600.35,
+       0.065
+      ],
+      [
+       1082.32,
+       607.806,
+       0.52
+      ],
+      [
+       1108.877,
+       608.333,
+       0.65
+      ],
+      [
+       1048.22,
+       662.099,
+       0.962
+      ],
+      [
+       1127.08,
+       662.21,
+       0.964
+      ],
+      [
+       1021.937,
+       716.335,
+       0.538
+      ],
+      [
+       1139.514,
+       716.692,
+       0.574
+      ],
+      [
+       1048.347,
+       740.673,
+       0.193
+      ],
+      [
+       1117.992,
+       747.85,
+       0.217
+      ],
+      [
+       1054.944,
+       777.083,
+       0.983
+      ],
+      [
+       1108.618,
+       777.418,
+       0.983
+      ],
+      [
+       1068.224,
+       854.224,
+       0.961
+      ],
+      [
+       1113.626,
+       853.122,
+       0.963
+      ],
+      [
+       1079.357,
+       919.87,
+       0.931
+      ],
+      [
+       1111.128,
+       917.172,
+       0.933
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.828,
+     "box": [
+      1143.6,
+      593.6,
+      1429.6,
+      846.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000206.jpg",
+   "latency_ms": {
+    "detect": 76.6,
+    "describe": 3.5,
+    "frame_to_decision": 92.6
+   }
+  },
+  {
+   "frame_index": 214,
+   "t": 7.133,
+   "motion": 0.0131,
+   "people": 2,
+   "detections": [
+    {
+     "track_id": 12,
+     "label": "person",
+     "confidence": 0.829,
+     "box": [
+      1004.3,
+      581.9,
+      1149.2,
+      920.1
+     ],
+     "keypoints": [
+      [
+       1069.516,
+       609.99,
+       0.064
+      ],
+      [
+       1067.342,
+       602.508,
+       0.039
+      ],
+      [
+       1067.568,
+       602.59,
+       0.04
+      ],
+      [
+       1055.197,
+       609.107,
+       0.492
+      ],
+      [
+       1081.146,
+       607.621,
+       0.509
+      ],
+      [
+       1038.066,
+       650.467,
+       0.96
+      ],
+      [
+       1103.025,
+       645.251,
+       0.953
+      ],
+      [
+       1022.903,
+       690.277,
+       0.638
+      ],
+      [
+       1122.679,
+       683.777,
+       0.587
+      ],
+      [
+       1046.049,
+       706.237,
+       0.272
+      ],
+      [
+       1108.447,
+       708.66,
+       0.259
+      ],
+      [
+       1053.4,
+       742.693,
+       0.989
+      ],
+      [
+       1096.764,
+       740.64,
+       0.989
+      ],
+      [
+       1066.902,
+       816.914,
+       0.979
+      ],
+      [
+       1098.289,
+       811.578,
+       0.979
+      ],
+      [
+       1072.896,
+       885.7,
+       0.963
+      ],
+      [
+       1091.501,
+       875.069,
+       0.962
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": 13,
+     "label": "person",
+     "confidence": 0.358,
+     "box": [
+      709.8,
+      518.1,
+      850.3,
+      877.6
+     ],
+     "keypoints": [
+      [
+       764.306,
+       553.458,
+       0.527
+      ],
+      [
+       767.188,
+       547.241,
+       0.376
+      ],
+      [
+       761.101,
+       547.052,
+       0.357
+      ],
+      [
+       771.334,
+       554.184,
+       0.389
+      ],
+      [
+       761.491,
+       553.507,
+       0.349
+      ],
+      [
+       777.699,
+       600.292,
+       0.931
+      ],
+      [
+       761.279,
+       598.483,
+       0.932
+      ],
+      [
+       798.452,
+       654.687,
+       0.646
+      ],
+      [
+       754.171,
+       651.615,
+       0.656
+      ],
+      [
+       792.679,
+       695.424,
+       0.452
+      ],
+      [
+       743.849,
+       695.06,
+       0.476
+      ],
+      [
+       773.671,
+       705.852,
+       0.962
+      ],
+      [
+       765.327,
+       705.09,
+       0.965
+      ],
+      [
+       767.995,
+       783.847,
+       0.933
+      ],
+      [
+       772.788,
+       782.941,
+       0.94
+      ],
+      [
+       774.715,
+       855.669,
+       0.886
+      ],
+      [
+       778.623,
+       854.751,
+       0.895
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.851,
+     "box": [
+      1119.1,
+      591.5,
+      1429.8,
+      847.6
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000214.jpg",
+   "latency_ms": {
+    "detect": 62.0,
+    "describe": 3.6,
+    "frame_to_decision": 78.7
+   }
+  },
+  {
+   "frame_index": 244,
+   "t": 8.133,
+   "motion": 0.0099,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 13,
+     "label": "person",
+     "confidence": 0.464,
+     "box": [
+      714.2,
+      517.0,
+      854.6,
+      876.6
+     ],
+     "keypoints": [
+      [
+       762.856,
+       554.582,
+       0.781
+      ],
+      [
+       768.797,
+       548.124,
+       0.727
+      ],
+      [
+       757.746,
+       547.899,
+       0.593
+      ],
+      [
+       779.961,
+       553.602,
+       0.58
+      ],
+      [
+       750.018,
+       554.035,
+       0.308
+      ],
+      [
+       798.519,
+       598.603,
+       0.971
+      ],
+      [
+       738.855,
+       600.554,
+       0.934
+      ],
+      [
+       826.755,
+       647.621,
+       0.896
+      ],
+      [
+       727.838,
+       656.173,
+       0.687
+      ],
+      [
+       819.352,
+       686.5,
+       0.8
+      ],
+      [
+       718.016,
+       706.726,
+       0.595
+      ],
+      [
+       790.943,
+       707.599,
+       0.976
+      ],
+      [
+       753.356,
+       707.929,
+       0.962
+      ],
+      [
+       788.567,
+       784.861,
+       0.945
+      ],
+      [
+       758.618,
+       784.655,
+       0.915
+      ],
+      [
+       790.951,
+       857.779,
+       0.878
+      ],
+      [
+       767.635,
+       856.621,
+       0.834
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.783,
+     "box": [
+      1100.2,
+      591.9,
+      1429.5,
+      843.5
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": {
+    "score": 0.0,
+    "categories": {},
+    "top_category": null,
+    "hits": []
+   },
+   "report": {
+    "summary": "Two individuals are present in the scene. One person (ID #12) is standing near a parked car. A second person (ID #13) appears and walks past the first individual towards the left side of the frame.",
+    "people": [
+     {
+      "track_id": 12,
+      "description": "An adult wearing a light-colored long-sleeved top and dark pants. They are standing still near a white car.",
+      "action": "standing"
+     },
+     {
+      "track_id": 13,
+      "description": "An adult wearing a light-colored long-sleeved top and dark pants. They are walking from right to left across the frame.",
+      "action": "walking"
+     }
+    ],
+    "threat_category": "none",
+    "confidence": 0.95,
+    "evidence": "Frame 1 shows person #12 standing near a car. Frame 2 shows both person #12 and the newly appeared person #13. Person #13 is walking to the left. Frame 3 shows person #13 continuing their walk away from the center of the frame, while person #12 remains stationary.",
+    "model": "qwen3.5:4b",
+    "latency_ms": 30280.1,
+    "cached": true,
+    "error": null
+   },
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000244.jpg",
+   "latency_ms": {
+    "detect": 78.3,
+    "describe": 23.7,
+    "frame_to_decision": 118.2
+   }
+  },
+  {
+   "frame_index": 274,
+   "t": 9.133,
+   "motion": 0.0004,
+   "people": 1,
+   "detections": [
+    {
+     "track_id": 13,
+     "label": "person",
+     "confidence": 0.503,
+     "box": [
+      716.8,
+      517.0,
+      857.0,
+      876.3
+     ],
+     "keypoints": [
+      [
+       762.696,
+       560.367,
+       0.763
+      ],
+      [
+       768.949,
+       553.673,
+       0.716
+      ],
+      [
+       757.785,
+       553.39,
+       0.558
+      ],
+      [
+       781.139,
+       558.02,
+       0.583
+      ],
+      [
+       750.662,
+       558.477,
+       0.273
+      ],
+      [
+       799.777,
+       601.405,
+       0.968
+      ],
+      [
+       739.895,
+       604.115,
+       0.922
+      ],
+      [
+       829.69,
+       647.627,
+       0.893
+      ],
+      [
+       727.079,
+       661.75,
+       0.656
+      ],
+      [
+       822.952,
+       684.141,
+       0.799
+      ],
+      [
+       714.839,
+       717.996,
+       0.571
+      ],
+      [
+       789.717,
+       710.628,
+       0.973
+      ],
+      [
+       752.4,
+       710.959,
+       0.956
+      ],
+      [
+       786.038,
+       788.961,
+       0.939
+      ],
+      [
+       759.376,
+       788.399,
+       0.904
+      ],
+      [
+       789.78,
+       863.879,
+       0.865
+      ],
+      [
+       770.454,
+       862.031,
+       0.814
+      ]
+     ],
+     "source": "pose"
+    },
+    {
+     "track_id": null,
+     "label": "car",
+     "confidence": 0.756,
+     "box": [
+      1083.4,
+      591.7,
+      1429.8,
+      842.7
+     ],
+     "keypoints": null,
+     "source": "coco"
+    }
+   ],
+   "signal_score": 0.0,
+   "signals": [],
+   "threat": null,
+   "report": null,
+   "fused_score": 0.0,
+   "corroborated": false,
+   "basis": "none",
+   "flagged": false,
+   "image_path": "runs\\housekidnap_trim\\frames\\f000274.jpg",
+   "latency_ms": {
+    "detect": 59.7,
+    "describe": 2.0,
+    "frame_to_decision": 76.4
+   }
+  }
+ ],
+ "gallery": [
+  {
+   "track_id": 1,
+   "t": 0.0,
+   "frame_index": 0,
+   "path": "runs\\housekidnap_trim\\crops\\p1_f000000.jpg",
+   "description": "An adult female with light-colored hair pulled back, wearing glasses and a dark top. She is standing still.",
+   "confidence": 0.922,
+   "area": 360556,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.6002604166666666
+     ],
+     [
+      "white",
+      0.2682291666666667
+     ]
+    ],
+    "lower": [
+     [
+      "white",
+      0.7317708333333334
+     ],
+     [
+      "grey",
+      0.21875
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 1,
+   "t": 2.07,
+   "frame_index": 62,
+   "path": "runs\\housekidnap_trim\\crops\\p1_f000062.jpg",
+   "description": "An adult with long hair, wearing glasses and a light-colored long-sleeved garment.",
+   "confidence": 0.902,
+   "area": 348001,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9583333333333334
+     ],
+     [
+      "black",
+      0.0390625
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.9622395833333334
+     ],
+     [
+      "white",
+      0.0234375
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 6,
+   "t": 2.87,
+   "frame_index": 86,
+   "path": "runs\\housekidnap_trim\\crops\\p6_f000086.jpg",
+   "description": "",
+   "confidence": 0.869,
+   "area": 55499,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9674479166666666
+     ],
+     [
+      "black",
+      0.032552083333333336
+     ]
+    ],
+    "lower": [
+     [
+      "black",
+      0.8541666666666666
+     ],
+     [
+      "grey",
+      0.13671875
+     ]
+    ]
+   },
+   "person_id": 2
+  },
+  {
+   "track_id": 1,
+   "t": 3.13,
+   "frame_index": 94,
+   "path": "runs\\housekidnap_trim\\crops\\p1_f000094.jpg",
+   "description": "",
+   "confidence": 0.785,
+   "area": 308087,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.8255208333333334
+     ],
+     [
+      "white",
+      0.16666666666666666
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.7057291666666666
+     ],
+     [
+      "white",
+      0.16666666666666666
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 9,
+   "t": 4.47,
+   "frame_index": 134,
+   "path": "runs\\housekidnap_trim\\crops\\p9_f000134.jpg",
+   "description": "Adult wearing a light-colored long-sleeved top and dark pants. No distinct hair features visible due to motion blur and lighting.",
+   "confidence": 0.612,
+   "area": 423001,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.4947916666666667
+     ],
+     [
+      "white",
+      0.484375
+     ]
+    ],
+    "lower": [
+     [
+      "white",
+      0.9453125
+     ],
+     [
+      "grey",
+      0.0546875
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 9,
+   "t": 5.53,
+   "frame_index": 166,
+   "path": "runs\\housekidnap_trim\\crops\\p9_f000166.jpg",
+   "description": "",
+   "confidence": 0.725,
+   "area": 294446,
+   "colors": {
+    "upper": [
+     [
+      "white",
+      0.65625
+     ],
+     [
+      "grey",
+      0.19661458333333334
+     ]
+    ],
+    "lower": [
+     [
+      "white",
+      0.8958333333333334
+     ],
+     [
+      "grey",
+      0.10416666666666667
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 9,
+   "t": 6.07,
+   "frame_index": 182,
+   "path": "runs\\housekidnap_trim\\crops\\p9_f000182.jpg",
+   "description": "An adult with light-colored hair and glasses. They are wearing a light-colored long-sleeved top or jacket over dark pants. No specific carried items are clearly visible.",
+   "confidence": 0.511,
+   "area": 306675,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.4388020833333333
+     ],
+     [
+      "white",
+      0.3880208333333333
+     ]
+    ],
+    "lower": [
+     [
+      "white",
+      0.5364583333333334
+     ],
+     [
+      "grey",
+      0.4153645833333333
+     ]
+    ]
+   },
+   "person_id": 1
+  },
+  {
+   "track_id": 12,
+   "t": 6.87,
+   "frame_index": 206,
+   "path": "runs\\housekidnap_trim\\crops\\p12_f000206.jpg",
+   "description": "",
+   "confidence": 0.79,
+   "area": 62174,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.9713541666666666
+     ],
+     [
+      "black",
+      0.028645833333333332
+     ]
+    ],
+    "lower": [
+     [
+      "black",
+      0.90234375
+     ],
+     [
+      "grey",
+      0.0859375
+     ]
+    ]
+   },
+   "person_id": 3
+  },
+  {
+   "track_id": 13,
+   "t": 7.13,
+   "frame_index": 214,
+   "path": "runs\\housekidnap_trim\\crops\\p13_f000214.jpg",
+   "description": "",
+   "confidence": 0.358,
+   "area": 50510,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.5299479166666666
+     ],
+     [
+      "black",
+      0.4700520833333333
+     ]
+    ],
+    "lower": [
+     [
+      "grey",
+      0.5026041666666666
+     ],
+     [
+      "black",
+      0.4973958333333333
+     ]
+    ]
+   },
+   "person_id": 4
+  },
+  {
+   "track_id": 13,
+   "t": 8.13,
+   "frame_index": 244,
+   "path": "runs\\housekidnap_trim\\crops\\p13_f000244.jpg",
+   "description": "An adult wearing a light-colored long-sleeved top and dark pants. They are walking from right to left across the frame.",
+   "confidence": 0.464,
+   "area": 50488,
+   "colors": {
+    "upper": [
+     [
+      "grey",
+      0.5091145833333334
+     ],
+     [
+      "black",
+      0.4908854166666667
+     ]
+    ],
+    "lower": [
+     [
+      "black",
+      0.5611979166666666
+     ],
+     [
+      "grey",
+      0.4388020833333333
+     ]
+    ]
+   },
+   "person_id": 4
+  },
+  {
+   "track_id": 13,
+   "t": 9.13,
+   "frame_index": 274,
+   "path": "runs\\housekidnap_trim\\crops\\p13_f000274.jpg",
+   "description": "",
+   "confidence": 0.503,
+   "area": 50374,
+   "colors": {
+    "upper": [
+     [
+      "black",
+      0.5052083333333334
+     ],
+     [
+      "grey",
+      0.4947916666666667
+     ]
+    ],
+    "lower": [
+     [
+      "black",
+      0.5859375
+     ],
+     [
+      "grey",
+      0.4140625
+     ]
+    ]
+   },
+   "person_id": 4
+  }
+ ],
+ "people": [
+  {
+   "id": 1,
+   "track_ids": [
+    1,
+    9
+   ],
+   "first_t": 0.0,
+   "last_t": 6.07,
+   "best_crop": "runs\\housekidnap_trim\\crops\\p9_f000134.jpg",
+   "crops": 6
+  },
+  {
+   "id": 2,
+   "track_ids": [
+    6
+   ],
+   "first_t": 2.87,
+   "last_t": 2.87,
+   "best_crop": "runs\\housekidnap_trim\\crops\\p6_f000086.jpg",
+   "crops": 1
+  },
+  {
+   "id": 3,
+   "track_ids": [
+    12
+   ],
+   "first_t": 6.87,
+   "last_t": 6.87,
+   "best_crop": "runs\\housekidnap_trim\\crops\\p12_f000206.jpg",
+   "crops": 1
+  },
+  {
+   "id": 4,
+   "track_ids": [
+    13
+   ],
+   "first_t": 7.13,
+   "last_t": 9.13,
+   "best_crop": "runs\\housekidnap_trim\\crops\\p13_f000214.jpg",
+   "crops": 3
+  }
+ ],
+ "run_dir": "runs/housekidnap_trim"
+}
