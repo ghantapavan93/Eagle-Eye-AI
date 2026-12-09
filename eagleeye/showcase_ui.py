@@ -230,8 +230,15 @@ def _clip_payload(run: dict, stem: str, v: Verdict, url: str, origin: str = "sav
     name = str(provider.get("name", "")).lower()
     model = str(provider.get("model", "")).strip()
     has_model = bool(model) and name not in {"", "none"}
+    reports = [f.get("report") or {} for f in run.get("frames", [])]
+    model_answered = any(r.get("summary") and not r.get("error") for r in reports)
+    model_failed = any(r.get("error") for r in reports)
     if origin == "upload":
-        meta = "Analysed just now on this server's CPU · " + (model if has_model else "detectors and rules only")
+        if has_model and model_failed and not model_answered:
+            used = "detectors and rules only (the vision model was unavailable)"
+        else:
+            used = model if has_model else "detectors and rules only"
+        meta = "Analysed just now on this server's CPU · " + used
     else:
         meta = f"Recorded run · {model + ' on a laptop GPU' if has_model else 'rules only'} · faces pixelated"
     return {
