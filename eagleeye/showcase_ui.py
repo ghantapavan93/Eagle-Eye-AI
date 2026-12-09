@@ -284,8 +284,17 @@ def _frame_payload(frame: dict) -> dict:
         "f": bool(frame.get("flagged")),
         "r": [s["reason"] for s in frame.get("signals", [])][:4],
         "m": summary,
+        "e": _short_error(report.get("error")),
         "d": [_detection_payload(d) for d in frame.get("detections", [])],
     }
+
+
+def _short_error(error: str | None) -> str | None:
+    """A model error, cut to one readable line (provider messages can be long JSON)."""
+    if not error:
+        return None
+    line = " ".join(str(error).split())
+    return line if len(line) <= 220 else line[:217] + "..."
 
 
 def _detection_payload(det: dict) -> list:

@@ -149,6 +149,8 @@ button { font: inherit; }
 .ev.rule .ev-k { color: var(--amber); }
 .ev.model .ev-k { color: #93C5FD; }
 .ev.incident .ev-k { color: var(--red); }
+.ev.error .ev-k { color: #F97316; }
+.ev.error .ev-x { color: #FBD3B0; }
 .ev.incident .ev-x { color: #FBC4BF; font-weight: 600; }
 .ev-x { color: #C9D3DC; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 

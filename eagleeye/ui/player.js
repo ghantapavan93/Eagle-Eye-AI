@@ -63,6 +63,7 @@ function buildEvents(clip) {
     if (reason && reason !== lastReason) events.push({ t: f.t, kind: "rule", text: reason });
     lastReason = reason;
     if (f.m) events.push({ t: f.t, kind: "model", text: f.m });
+    else if (f.e) events.push({ t: f.t, kind: "error", text: `Vision model call failed: ${f.e}` });
   }
   for (const inc of clip.incidents) {
     events.push({
@@ -520,6 +521,10 @@ class Player {
         this.modelText.classList.add("fresh");
       }
       this.modelMeta.textContent = `Described the frame at ${clock(described.t)} · ${clip.model}${clip.where ? ", " + clip.where : ""}`;
+    } else if (clip.frames.slice(0, index + 1).some((fr) => fr.e)) {
+      const failed = clip.frames.slice(0, index + 1).filter((fr) => fr.e).pop();
+      this.modelText.textContent = "The vision model call failed, so the rules decided alone.";
+      this.modelMeta.textContent = failed.e;
     } else {
       this.modelText.textContent = clip.model === "none"
         ? "No vision model in this run: the detectors and rules decide alone."
@@ -558,7 +563,7 @@ class Player {
     }
     for (const e of shown.slice().reverse()) {
       const li = el("li", `ev ${e.kind}`);
-      li.append(el("span", "ev-t", clock(e.t)), el("span", "ev-k", { detect: "Detect", rule: "Rule", model: "Model", incident: "Alert" }[e.kind]), el("span", "ev-x", e.text));
+      li.append(el("span", "ev-t", clock(e.t)), el("span", "ev-k", { detect: "Detect", rule: "Rule", model: "Model", error: "Error", incident: "Alert" }[e.kind]), el("span", "ev-x", e.text));
       li.addEventListener("click", () => { this.video.currentTime = e.t; this.tick(true); });
       this.logEl.appendChild(li);
     }
