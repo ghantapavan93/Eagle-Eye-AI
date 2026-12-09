@@ -25,8 +25,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from eagleeye.config import (AUTHOR, AUTHOR_URL, DATA_DIR, MODELS_DIR, PROJECT_ROOT, PUBLIC_MODE, RUNS_DIR, SHOWCASE_RUNS,
-                              VIDEO_DIR, Settings)
+from eagleeye.config import (AUTHOR, AUTHOR_URL, DATA_DIR, LITE_MODE, MODELS_DIR, PROJECT_ROOT, PUBLIC_MODE, RUNS_DIR,
+                              SHOWCASE_DIR, SHOWCASE_RUNS, VIDEO_DIR, Settings)
 from eagleeye.detection import gpu_available
 from eagleeye.evaluate import CLAIMS, load_labels, score
 from eagleeye.notify import DISCLAIMER, Dispatcher, NtfyChannel, WebhookChannel, alert_from_incident, dispatcher_from_env, read_log
@@ -43,8 +43,11 @@ SEVERITY_COLORS = {"critical": "#d7263d", "high": "#f46036", "elevated": "#e2b71
 UPLOAD_DIR = DATA_DIR / "uploads"
 DISPATCH_LOG = RUNS_DIR / "dispatch_log.jsonl"
 FULL = {"width": "stretch"}
-PUBLIC_UPLOAD_MAX_S = 30
+PUBLIC_UPLOAD_MAX_S = 20 if LITE_MODE else 30
 PUBLIC_UPLOAD_MAX_MB = 25
+# Saved moment-search results for lite hosts, which cannot hold SigLIP 2
+# (written by deploy/static_search.py; image paths are relative to showcase/).
+SAVED_SEARCH = PROJECT_ROOT / "deploy" / "static_search.json"
 
 st.markdown(
     """
@@ -221,16 +224,24 @@ def sidebar() -> tuple[Settings, object]:
 
     st.sidebar.subheader("Detector")
     gpu = gpu_available()
-    detector = st.sidebar.radio(
-        "YOLOv8 size", ["Accurate (v8s)", "Fast (v8n)"], index=0 if gpu else 1, horizontal=True,
-        help="v8s finds more people in low-quality CCTV; v8n is ~3x cheaper. Weights download once if missing.",
-    )
-    weights = MODELS_DIR / ("yolov8s.pt" if detector.startswith("Accurate") else "yolov8n.pt")
-    use_pose = st.sidebar.toggle("Pose skeletons (falls, strikes, hands up)", value=True)
-    use_world = st.sidebar.toggle("Open-vocabulary weapons (gun, machete…)", value=True,
-                                  help="YOLO-World zero-shot. COCO has no gun class; this adds one, at lower trust.")
-    use_embeddings = st.sidebar.toggle("Embeddings (person + moment search)", value=True,
-                                       help="Marqo-FashionSigLIP for people, SigLIP 2 for scenes, indexed in Qdrant.")
+    if LITE_MODE:
+        # Fixed small models: a shared ~1 GB host cannot hold the full stack.
+        weights, pose = MODELS_DIR / "yolov8n.pt", MODELS_DIR / "yolov8n-pose.pt"
+        use_pose, use_world, use_embeddings = True, False, False
+        st.sidebar.caption("Lite cloud build: YOLOv8n + YOLOv8n-pose on a shared CPU. Open-vocabulary weapons, "
+                           "SigLIP embeddings and the vector index need the full app (GitHub, one command).")
+    else:
+        detector = st.sidebar.radio(
+            "YOLOv8 size", ["Accurate (v8s)", "Fast (v8n)"], index=0 if gpu else 1, horizontal=True,
+            help="v8s finds more people in low-quality CCTV; v8n is ~3x cheaper. Weights download once if missing.",
+        )
+        weights = MODELS_DIR / ("yolov8s.pt" if detector.startswith("Accurate") else "yolov8n.pt")
+        pose = MODELS_DIR / "yolov8s-pose.pt"
+        use_pose = st.sidebar.toggle("Pose skeletons (falls, strikes, hands up)", value=True)
+        use_world = st.sidebar.toggle("Open-vocabulary weapons (gun, machete…)", value=True,
+                                      help="YOLO-World zero-shot. COCO has no gun class; this adds one, at lower trust.")
+        use_embeddings = st.sidebar.toggle("Embeddings (person + moment search)", value=True,
+                                           help="Marqo-FashionSigLIP for people, SigLIP 2 for scenes, indexed in Qdrant.")
     st.sidebar.caption(f"Running on {'GPU (CUDA)' if gpu else 'CPU'}")
 
     with st.sidebar.expander("Sampling and detection", expanded=False):
@@ -247,7 +258,7 @@ def sidebar() -> tuple[Settings, object]:
         live_max = st.slider("Live: stop after (s)", 10, 300, 60, 10)
 
     settings = Settings(
-        yolo_weights=str(weights), pose_weights=str(MODELS_DIR / "yolov8s-pose.pt") if use_pose else "",
+        yolo_weights=str(weights), pose_weights=str(pose) if use_pose else "",
         open_vocab_weapons=use_world, embeddings=use_embeddings, base_interval_s=base, idle_interval_s=idle, motion_threshold=motion, detection_confidence=conf,
         vlm_provider=provider_name, vlm_model=model, vlm_risk_gate=gate, vlm_heartbeat_s=heartbeat,
         vlm_max_calls=max_calls, alert_threshold=threshold, incident_gap_s=gap, live_max_seconds=live_max,
@@ -274,6 +285,8 @@ def get_index():
 
 
 def synced_index(runs: list[dict]):
+    if LITE_MODE:
+        return None  # no embeddings on lite hosts; callers fall back to colours and words
     index = get_index()
     if index is not None:
         with st.spinner("Updating the vector index…"):
@@ -448,7 +461,7 @@ def show_results(run: dict, video_path: str | None) -> None:
             with col:
                 st.image(person["best_crop"], **FULL)
                 st.caption(f"P{person['id']} · {fmt_t(person['first_t'])}–{fmt_t(person['last_t'])} · ids {', '.join(map(str, person['track_ids']))}")
-                if st.button("Find elsewhere", key=f"find-{run['video']}-{person['id']}"):
+                if not LITE_MODE and st.button("Find elsewhere", key=f"find-{run['video']}-{person['id']}"):
                     st.session_state["photo_query"] = person["best_crop"]
                     st.toast("Open the Suspect search tab: this person is loaded as the photo query.")
 
@@ -719,8 +732,14 @@ def tab_search() -> None:
         st.info("Analyze at least one video first.")
         return
     index = synced_index(runs)
-    mode = st.radio("Query by", ["Description", "Photo"], horizontal=True,
-                    index=1 if st.session_state.get("photo_query") else 0)
+    if LITE_MODE:
+        # Photo search compares FashionSigLIP vectors, which lite hosts do not load.
+        st.caption("Lite cloud build: ranked by garment colours and the vision model's description of each person. "
+                   "The visual vote and photo search need the full app.")
+        mode = "Description"
+    else:
+        mode = st.radio("Query by", ["Description", "Photo"], horizontal=True,
+                        index=1 if st.session_state.get("photo_query") else 0)
     query, image = "", None
     if mode == "Description":
         query = st.text_area("Witness description", "A man in a white t-shirt and blue jeans", height=70)
@@ -756,11 +775,33 @@ def tab_search() -> None:
                 st.caption(f"Model: {r['description']}")
 
 
+def saved_moments() -> None:
+    """Lite hosts: results computed by the full app (SigLIP 2 + Qdrant) for fixed queries."""
+    saved = json.loads(SAVED_SEARCH.read_text(encoding="utf-8")) if SAVED_SEARCH.exists() else {}
+    queries = {q["query"]: q["results"] for q in saved.get("moments", [])}
+    if not queries:
+        st.info("No saved moment searches in this build.")
+        return
+    st.caption("Lite cloud build: SigLIP 2 does not fit on this free host, so these are saved results from the full app "
+               "for fixed queries. Run the app from GitHub to type your own.")
+    query = st.selectbox("Describe the moment", list(queries))
+    cols = st.columns(3)
+    for i, hit in enumerate(queries[query]):
+        with cols[i % 3].container(border=True):
+            st.image(str(SHOWCASE_DIR / hit["path"]), **FULL)
+            flag = " · 🚨 flagged" if hit.get("flagged") else ""
+            st.markdown(f"**{Path(hit['video']).stem}** at {fmt_t(hit['t'])}{flag}")
+            st.caption(f"similarity {hit['similarity']:.3f}")
+
+
 def tab_moments() -> None:
     runs = load_runs()
     st.markdown("Search every sampled frame of every video in plain words. SigLIP 2 embeds each frame; Qdrant finds the nearest.")
     if not runs:
         st.info("Analyze at least one video first.")
+        return
+    if LITE_MODE:
+        saved_moments()
         return
     index = synced_index(runs)
     if index is None:
@@ -887,7 +928,7 @@ def hero() -> None:
     pills = ["Open-weight models", "Held out: 30/50 fights, 1/50 false alarms", "Evidence frame on every alert",
              "Responder alerts", "No face recognition"]
     if PUBLIC_MODE:
-        pills.insert(0, "Public demo · faces pixelated")
+        pills.insert(0, "Lite cloud demo · faces pixelated" if LITE_MODE else "Public demo · faces pixelated")
     st.markdown(f"""<div class="hero"><h1>🦅 Eagle Eye AI</h1>
 <div class="tag">CCTV that tells first responders <b>what</b> happened, <b>where</b> and <b>why</b>, then lets them find the person or the moment in plain words.</div>
 <div>{''.join(f'<span class="pill{" live" if i == 0 else ""}">{p}</span>' for i, p in enumerate(pills))}</div>

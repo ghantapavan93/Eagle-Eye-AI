@@ -31,6 +31,11 @@ SHOWCASE_RUNS = SHOWCASE_DIR / "runs"
 # Public mode: read-only showcase for visitors (no keys in the sidebar, no
 # outgoing notifications, short CPU-only uploads).
 PUBLIC_MODE = os.getenv("EAGLE_EYE_PUBLIC", "").lower() in {"1", "true", "yes"}
+# Lite mode: for small free hosts (Streamlit Community Cloud, about 1 GB RAM).
+# Nano detectors only; no SigLIP / FashionSigLIP embeddings and no vector
+# index, so typed moment search shows saved results and suspect search uses
+# garment colours and the model's words. See cloud/README.md.
+LITE_MODE = os.getenv("EAGLE_EYE_LITE", "").lower() in {"1", "true", "yes"}
 # Shown in the app header and footer; set EAGLE_EYE_AUTHOR to change it.
 AUTHOR = os.getenv("EAGLE_EYE_AUTHOR", "Pavankalyan Ghanta")
 AUTHOR_URL = os.getenv("EAGLE_EYE_AUTHOR_URL", "https://github.com/ghantapavan93")

@@ -1,0 +1,14 @@
+# Streamlit Community Cloud (lite mode). CPU-only torch keeps the install small;
+# the full stack lives in ../requirements.txt.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torchvision
+ultralytics>=8.3
+lap
+sentence-transformers
+streamlit>=1.50
+plotly
+pandas
+numpy
+requests
+pillow
