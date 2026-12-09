@@ -1,0 +1,203 @@
+"""Data and media for the public "watch it work" player.
+
+The player replays a saved run over its face-pixelated video: boxes, body
+poses, risk, the vision model's words and incidents appear at the moment the
+pipeline produced them. This module turns run.json files into a compact
+payload for that player and publishes the videos where Streamlit's static file
+server can stream them (with HTTP range requests, so seeking works).
+
+Nothing here re-analyses footage: every number shown is read from the run.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+from dataclasses import dataclass
+from pathlib import Path
+
+# Display order and titles. Caught clips first, then correct silences, then the
+# misses, which are shown on purpose: an honest demo includes its failures.
+CLIPS: dict[str, str] = {
+    "assualt_trim": "Sidewalk assault",
+    "kidnap1": "Park abduction",
+    "videoplayback (3)": "Crowded plaza",
+    "normal video": "Busy street",
+    "chainsnatch_trim": "Chain snatching",
+    "housekidnap_trim": "Doorstep abduction, night",
+    "assualt1_trim": "Person down in an alley",
+    "assualt3_trim": "Market stall assault",
+    "gunshot_trim": "Parking-lot shooting, night",
+    "rob_trim": "Car robbery",
+}
+STATUS_ORDER = {"caught": 0, "quiet": 1, "false_alarm": 2, "missed": 3}
+
+# COCO body keypoints 5-16 (shoulders to ankles). Face points 0-4 are never
+# sent to the browser: drawing them over a pixelated face would point at it.
+BODY_POINTS = range(5, 17)
+MIN_KEYPOINT_CONFIDENCE = 0.35
+STATIC_URL_PREFIX = "app/static"
+
+
+@dataclass(frozen=True)
+class Verdict:
+    status: str  # caught | missed | quiet | false_alarm
+    label: str
+    note: str
+
+
+def media_slug(video_name: str) -> str:
+    """A URL-safe file name: 'videoplayback (3).mp4' -> 'videoplayback-3.mp4'."""
+    stem, _, suffix = video_name.rpartition(".")
+    slug = re.sub(r"[^a-z0-9]+", "-", (stem or video_name).lower()).strip("-") or "clip"
+    return f"{slug}.{suffix.lower() or 'mp4'}"
+
+
+def publish_media(video_dir: Path, static_dir: Path, names: list[str]) -> dict[str, str]:
+    """Copy videos into Streamlit's static folder; return name -> relative URL.
+
+    A copy is skipped when an identical-size file is already there, so this is
+    cheap on every rerun. Missing sources are left out of the mapping.
+    """
+    target_dir = static_dir / "media"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    urls: dict[str, str] = {}
+    for name in names:
+        source = video_dir / name
+        if not source.is_file():
+            continue
+        target = target_dir / media_slug(name)
+        if not target.exists() or target.stat().st_size != source.stat().st_size:
+            tmp = target.with_suffix(target.suffix + ".part")
+            shutil.copyfile(source, tmp)
+            tmp.replace(target)
+        urls[name] = f"{STATIC_URL_PREFIX}/media/{target.name}"
+    return urls
+
+
+def verdict(run: dict, label: dict | None) -> Verdict:
+    """Compare a run with its video-level label, the way the evaluation does."""
+    raised = bool(run.get("incidents"))
+    expected = bool(label and label.get("incident"))
+    peak = max((f.get("fused_score", 0) for f in run.get("frames", [])), default=0)
+    threshold = run.get("settings", {}).get("alert_threshold", 55)
+    if expected and raised:
+        first = run["incidents"][0]
+        return Verdict("caught", "Caught", f"Alert raised at {_clock(first['start_t'])}, "
+                                           f"{first.get('flag_latency_ms', 0):.0f} ms after the frame was decoded.")
+    if expected:
+        if not any(f.get("people") for f in run.get("frames", [])):
+            why = "No person was ever visible to the detectors (the theft happens inside the car), so nothing could fire."
+        elif threshold - peak <= 2:
+            why = f"Peak risk {peak:.0f}, one step under the alert line of {threshold:.0f}."
+        else:
+            why = (f"Peak risk {peak:.0f}, under the alert line of {threshold:.0f}. Most misses come from the small "
+                   "local model reading violence as ordinary.")
+        return Verdict("missed", "Missed", why + " Shown on purpose.")
+    if raised:
+        return Verdict("false_alarm", "False alarm", "An alert was raised on a clip with no incident.")
+    return Verdict("quiet", "Correctly quiet", f"No alert. Peak risk {peak:.0f} stayed under the alert line of {threshold:.0f}.")
+
+
+def player_payload(runs: list[dict], labels: dict, media_urls: dict[str, str]) -> dict:
+    """Everything the player needs, for every clip that has a video."""
+    clips = []
+    for run in runs:
+        video = run.get("video", "")
+        stem = Path(video).stem
+        if video not in media_urls:
+            continue
+        v = verdict(run, labels.get(stem))
+        clips.append(_clip_payload(run, stem, v, media_urls[video]))
+    order = list(CLIPS)
+    clips.sort(key=lambda c: (STATUS_ORDER.get(c["status"], 9), order.index(c["id"]) if c["id"] in order else 99))
+    return {"clips": clips, "default": clips[0]["id"] if clips else None}
+
+
+def publish_payload(payload: dict, static_dir: Path) -> str:
+    """Write the payload as a content-addressed JSON file; return its relative URL.
+
+    The player fetches it once, so the (large) frame data is not resent to the
+    browser on every Streamlit rerun, and a changed run gets a new URL instead
+    of a stale cached copy.
+    """
+    body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    name = f"replay-{hashlib.sha256(body).hexdigest()[:12]}.json"
+    target_dir = static_dir / "media"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target = target_dir / name
+    if not target.exists():
+        for old in target_dir.glob("replay-*.json"):
+            old.unlink(missing_ok=True)
+        tmp = target.with_suffix(".part")
+        tmp.write_bytes(body)
+        tmp.replace(target)
+    return f"{STATIC_URL_PREFIX}/media/{name}"
+
+
+def _clip_payload(run: dict, stem: str, v: Verdict, url: str) -> dict:
+    info = run.get("info", {})
+    stats = run.get("stats", {})
+    provider = run.get("provider", {})
+    return {
+        "id": stem,
+        "title": CLIPS.get(stem, stem.replace("_", " ").title()),
+        "status": v.status,
+        "verdict": v.label,
+        "note": v.note,
+        "url": url,
+        "width": info.get("width") or 1920,
+        "height": info.get("height") or 1080,
+        "duration": stats.get("duration_s") or 0,
+        "threshold": run.get("settings", {}).get("alert_threshold", 55),
+        "model": f"{provider.get('model', '')}".strip() or "none",
+        "stats": {
+            "frames": stats.get("frames_sampled", 0),
+            "modelCalls": stats.get("vlm_calls", 0),
+            "medianMs": stats.get("median_frame_to_decision_ms"),
+            "skippable": stats.get("review_reduction"),
+            "realtime": stats.get("realtime_factor"),
+            "people": stats.get("unique_people", 0),
+        },
+        "frames": [_frame_payload(f) for f in run.get("frames", [])],
+        "incidents": [
+            {
+                "id": i["id"], "start": i["start_t"], "end": i["end_t"], "peak": i["peak_t"],
+                "score": round(i["peak_score"]), "severity": i["severity"], "categories": i.get("categories", []),
+                "summary": i.get("summary", ""), "reasons": i.get("reasons", [])[:4],
+                "latencyMs": round(i.get("flag_latency_ms", 0)), "basis": i.get("basis", []),
+            }
+            for i in run.get("incidents", [])
+        ],
+    }
+
+
+def _frame_payload(frame: dict) -> dict:
+    report = frame.get("report") or {}
+    summary = report.get("summary") if not report.get("error") else None
+    return {
+        "t": round(frame["t"], 3),
+        "s": round(frame.get("fused_score", 0)),
+        "g": round(frame.get("signal_score", 0)),
+        "p": frame.get("people", 0),
+        "f": bool(frame.get("flagged")),
+        "r": [s["reason"] for s in frame.get("signals", [])][:4],
+        "m": summary,
+        "d": [_detection_payload(d) for d in frame.get("detections", [])],
+    }
+
+
+def _detection_payload(det: dict) -> list:
+    x1, y1, x2, y2 = (round(v) for v in det["box"])
+    points = None
+    if det.get("keypoints"):
+        points = []
+        for index in BODY_POINTS:
+            x, y, conf = det["keypoints"][index]
+            points.append([round(x), round(y)] if conf >= MIN_KEYPOINT_CONFIDENCE else None)
+    return [det.get("track_id"), det["label"], x1, y1, x2, y2, points]
+
+
+def _clock(seconds: float) -> str:
+    return f"{int(seconds // 60)}:{seconds % 60:04.1f}"

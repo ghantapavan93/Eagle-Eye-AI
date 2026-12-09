@@ -9,6 +9,8 @@ font = "sans serif"
 [server]
 maxUploadSize = 200
 headless = true
+# Serves the replay videos and data at app/static/ (copied there at startup).
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false

@@ -13,3 +13,6 @@ weights/
 *.pyc
 .claude/
 deploy/static_site/
+# Replay media copied in at startup by eagleeye.showcase_ui
+static/media/
+cloud/static/media/

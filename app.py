@@ -24,6 +24,7 @@ from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from streamlit.runtime.scriptrunner import get_script_run_ctx
 
 from eagleeye.config import (AUTHOR, AUTHOR_URL, DATA_DIR, LITE_MODE, MODELS_DIR, PROJECT_ROOT, PUBLIC_MODE, RUNS_DIR,
                               SHOWCASE_DIR, SHOWCASE_RUNS, VIDEO_DIR, Settings)
@@ -33,10 +34,12 @@ from eagleeye.notify import DISCLAIMER, Dispatcher, NtfyChannel, WebhookChannel,
 from eagleeye.packet import evidence_packet
 from eagleeye.pipeline import analyze, load_runs, read_run, run_dir_for
 from eagleeye.search import match_alert, search_moments, search_people
+from eagleeye.showcase_ui import player_payload, publish_media, publish_payload
 from eagleeye.threats import assess, legacy_check_crime, legacy_flag_is_negation_only
 from eagleeye.vlm import make_provider
 
 st.set_page_config(page_title=f"Eagle Eye AI · {AUTHOR}", page_icon="🦅", layout="wide",
+                   initial_sidebar_state="collapsed" if PUBLIC_MODE else "auto",
                    menu_items={"About": f"Eagle Eye AI v2 by {AUTHOR}. Open-model CCTV alerting and search for first responders."})
 
 SEVERITY_COLORS = {"critical": "#d7263d", "high": "#f46036", "elevated": "#e2b714", "normal": "#2e933c"}
@@ -48,6 +51,8 @@ PUBLIC_UPLOAD_MAX_MB = 25
 # Saved moment-search results for lite hosts, which cannot hold SigLIP 2
 # (written by deploy/static_search.py; image paths are relative to showcase/).
 SAVED_SEARCH = PROJECT_ROOT / "deploy" / "static_search.json"
+PLAYER_ASSETS = PROJECT_ROOT / "eagleeye" / "ui"
+REPO_URL = "https://github.com/ghantapavan93/Eagle-Eye-AI/tree/v2"
 
 st.markdown(
     """
@@ -924,6 +929,246 @@ def tab_changes() -> None:
         tab.markdown(path.read_text(encoding="utf-8") if path.exists() else f"docs/{name} not found.")
 
 
+# -------------------------------------------------------------- public showcase
+# The public page leads with what was built, replayed, and puts the tools
+# second. Text is kept short on purpose: the replay carries the explanation.
+SHOWCASE_CSS = """
+<style>
+[data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu, footer {display:none !important}
+header[data-testid="stHeader"] {background:transparent}
+.sc-hero [data-testid="stHeaderActionElements"], .sc-section [data-testid="stHeaderActionElements"] {display:none}
+.block-container {padding-top:2.2rem; max-width:1320px}
+.sc-hero {position:relative; padding:34px 34px 28px; border-radius:20px; overflow:hidden; margin-bottom:8px;
+  border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(900px 320px at 0% 0%, rgba(45,212,167,.16), transparent 60%),
+             radial-gradient(700px 300px at 100% 100%, rgba(96,165,250,.12), transparent 60%), #0D1218}
+.sc-eyebrow {display:flex; align-items:center; gap:10px; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+  color:#8B98A5; font-weight:600}
+.sc-live {display:inline-flex; align-items:center; gap:6px; color:#2DD4A7; letter-spacing:.08em}
+.sc-live::before {content:""; width:7px; height:7px; border-radius:50%; background:#2DD4A7; box-shadow:0 0 0 0 rgba(45,212,167,.6);
+  animation:sc-pulse 2s infinite}
+@keyframes sc-pulse {0% {box-shadow:0 0 0 0 rgba(45,212,167,.55)} 70% {box-shadow:0 0 0 9px rgba(45,212,167,0)} 100% {box-shadow:0 0 0 0 rgba(45,212,167,0)}}
+.sc-hero h1 {font-family:'Space Grotesk','Inter',sans-serif !important; font-size:clamp(2rem,4.2vw,3.1rem) !important;
+  line-height:1.05 !important; letter-spacing:-.025em !important; margin:14px 0 10px !important; padding:0 !important; font-weight:700 !important}
+.sc-hero h1 .grad {background:linear-gradient(90deg,#2DD4A7,#60A5FA); -webkit-background-clip:text; background-clip:text; color:transparent}
+.sc-sub {font-size:1.06rem; color:#B7C2CC; max-width:760px; line-height:1.55}
+.sc-kpis {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:24px}
+.sc-kpi {background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 16px}
+.sc-kpi .v {font-family:'Space Grotesk','Inter',sans-serif; font-size:1.75rem; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums}
+.sc-kpi .k {font-size:.8rem; color:#8B98A5; margin-top:2px; line-height:1.35}
+.sc-by {margin-top:18px; font-size:.86rem; color:#8B98A5}
+.sc-by a {color:#E6EDF3; font-weight:600; text-decoration:none; border-bottom:1px solid rgba(230,237,243,.3)}
+.sc-by a:hover {border-bottom-color:#2DD4A7}
+.sc-section {margin:46px 0 14px}
+.sc-section .n {font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:#2DD4A7; font-weight:700}
+.sc-section h2 {font-family:'Space Grotesk','Inter',sans-serif !important; font-size:1.65rem !important; letter-spacing:-.015em;
+  margin:6px 0 4px !important; padding:0 !important}
+.sc-section p {color:#9AA6B2; margin:0; font-size:.95rem; max-width:820px}
+.sc-steps {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; counter-reset:step}
+.sc-step {position:relative; background:#10161E; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 14px 16px}
+.sc-step::before {counter-increment:step; content:"0" counter(step); font-family:'Space Grotesk',sans-serif; font-size:.78rem;
+  color:#2DD4A7; font-weight:700}
+.sc-step b {display:block; font-size:1rem; margin:4px 0 4px}
+.sc-step span {font-size:.82rem; color:#9AA6B2; line-height:1.45}
+.sc-grid2 {display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:18px; align-items:start}
+.sc-card {background:#10161E; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:16px 18px}
+.sc-card h4 {margin:0 0 10px !important; padding:0 !important; font-size:1rem !important}
+.sc-list {margin:0; padding-left:0; list-style:none}
+.sc-list li {padding:7px 0; border-top:1px solid rgba(255,255,255,.06); font-size:.9rem; color:#C9D3DC; line-height:1.45}
+.sc-list li:first-child {border-top:none}
+.sc-list li b {color:#E6EDF3}
+.sc-try {margin-top:6px}
+.sc-try [data-baseweb="tab-list"] {gap:4px; border-bottom:1px solid rgba(255,255,255,.08)}
+.sc-try [data-baseweb="tab"] {padding:8px 14px; border-radius:8px 8px 0 0}
+.phone {margin:0 auto}
+@media (max-width: 1000px) {
+  .sc-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sc-steps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sc-grid2 {grid-template-columns:1fr}
+  .sc-hero {padding:24px 20px}
+}
+</style>
+"""
+
+
+@st.cache_resource(show_spinner=False)
+def replay_component():
+    """Register the replay player once per server process."""
+    return st.components.v2.component(
+        "eagle_eye_replay",
+        css=(PLAYER_ASSETS / "player.css").read_text(encoding="utf-8"),
+        js=(PLAYER_ASSETS / "player.js").read_text(encoding="utf-8"),
+    )
+
+
+def app_static_dir() -> Path | None:
+    """Folder Streamlit serves at app/static/ for this app, or None if serving is off."""
+    ctx = get_script_run_ctx()
+    if not ctx or not st.get_option("server.enableStaticServing"):
+        return None
+    return Path(ctx.main_script_path).parent / "static"
+
+
+@st.cache_data(show_spinner=False)
+def published_replay(static_dir: str) -> str | None:
+    """Copy the showcase videos and replay data into the static folder; return the data URL."""
+    runs = load_runs(SHOWCASE_RUNS)
+    try:
+        urls = publish_media(SHOWCASE_DIR / "videos", Path(static_dir), [r["video"] for r in runs])
+        payload = player_payload(runs, load_labels(), urls)
+        return publish_payload(payload, Path(static_dir)) if payload["clips"] else None
+    except OSError:
+        return None
+
+
+def replay_player() -> None:
+    static_dir = app_static_dir()
+    src = published_replay(str(static_dir)) if static_dir else None
+    if src:
+        replay_component()(key="replay", data={"src": src})
+        return
+    # Fallback when static serving is off or the folder is read-only: the
+    # plain recording, without the synced overlay.
+    video = SHOWCASE_DIR / "videos" / "kidnap1.mp4"
+    if video.exists():
+        st.video(str(video))
+    st.caption("The synced replay needs `server.enableStaticServing = true` in .streamlit/config.toml.")
+
+
+def heldout_summary() -> dict:
+    path = PROJECT_ROOT / "docs" / "evals" / "06_heldout_scfd_qwen35-4b.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))["summary"]
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def count(metric: dict | None, fallback: str) -> str:
+    return f"{metric['n']}/{metric['of']}" if metric and metric.get("of") else fallback
+
+
+def section(number: str, title: str, lede: str = "") -> None:
+    lede_html = f"<p>{lede}</p>" if lede else ""
+    st.markdown(f'<div class="sc-section"><div class="n">{number}</div><h2>{title}</h2>{lede_html}</div>',
+                unsafe_allow_html=True)
+
+
+def showcase_hero() -> None:
+    heldout = heldout_summary()
+    runs = load_runs(SHOWCASE_RUNS)
+    latencies = sorted(r["stats"]["median_frame_to_decision_ms"] for r in runs
+                       if r.get("stats", {}).get("median_frame_to_decision_ms"))
+    median_ms = f"{latencies[len(latencies) // 2]:.0f} ms" if latencies else "n/a"
+    kpis = [
+        (count(heldout.get("recall"), "30/50"), "fights caught on a held-out set it never saw while being built"),
+        (count(heldout.get("false_alarm_rate"), "1/50"), "false alarms on the held-out normal clips"),
+        (median_ms, "median time from a frame to its risk decision, on a laptop GPU"),
+        ("0", "paid APIs. Open-weight models only, and no face recognition"),
+    ]
+    tiles = "".join(f'<div class="sc-kpi"><div class="v">{html.escape(v)}</div><div class="k">{html.escape(k)}</div></div>'
+                    for v, k in kpis)
+    mode = "Lite cloud demo" if LITE_MODE else "Public demo"
+    st.markdown(f"""<div class="sc-hero">
+<div class="sc-eyebrow">Eagle Eye AI · v2 <span class="sc-live">{mode}</span></div>
+<h1>CCTV that tells responders <span class="grad">what happened, and why.</span></h1>
+<div class="sc-sub">It tracks people and their body pose, scores risky motion with rules that explain themselves, asks a
+local vision model to describe the scene, and raises an alert with its evidence frame. Press play below.</div>
+<div class="sc-kpis">{tiles}</div>
+<div class="sc-by">Built by <a href="{AUTHOR_URL}" target="_blank">{AUTHOR}</a> ·
+<a href="{REPO_URL}" target="_blank">Source on GitHub</a> · faces pixelated in every clip</div>
+</div>""", unsafe_allow_html=True)
+
+
+SHOWCASE_STEPS = [
+    ("Watch", "Samples 4 frames a second while the scene moves, 1 while it is still."),
+    ("Detect", "YOLOv8-pose tracks each person with 17 body points."),
+    ("Measure", "Rules score falls, strikes, raised hands, someone standing over a person down. Each with a reason."),
+    ("Describe", "A local vision model reads frames only when risk rises. No identity guesses."),
+    ("Decide", "Rules and model fuse into one risk score; crossing the line raises an incident."),
+    ("Alert", "Phone, Slack, Teams or dispatch JSON, with the evidence frame and the reasons."),
+]
+
+
+def showcase_pipeline() -> None:
+    steps = "".join(f'<div class="sc-step"><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>' for a, b in SHOWCASE_STEPS)
+    st.markdown(f'<div class="sc-steps">{steps}</div>', unsafe_allow_html=True)
+
+
+def showcase_alert() -> None:
+    run = next((r for r in load_runs(SHOWCASE_RUNS) if r["incidents"] and Path(r["video"]).stem == "assualt_trim"), None)
+    run = run or next((r for r in load_runs(SHOWCASE_RUNS) if r["incidents"]), None)
+    if not run:
+        return
+    inc = run["incidents"][0]
+    alert = alert_from_incident(run, inc, camera="Sidewalk camera 3")
+    lines = "<br>".join(html.escape(line) for line in alert.lines())
+    left, right = st.columns([5, 7], gap="large")
+    with left:
+        st.markdown(f"""<div class="phone"><div class="time">{html.escape(alert.raised_at[11:16] or '21:04')}</div>
+<div class="push"><div class="app">ntfy · Eagle Eye</div><div class="title">{html.escape(alert.title())}</div><div>{lines}</div></div></div>""",
+                    unsafe_allow_html=True)
+    with right:
+        frames = inc.get("evidence_frames") or []
+        if frames and Path(frames[0]).exists():
+            st.image(frames[0], caption="The evidence frame sent with the alert", **FULL)
+        basis = ", ".join(inc.get("basis", [])) or "rules"
+        st.markdown(f"""<div class="sc-card"><ul class="sc-list">
+<li><b>Same alert, every channel.</b> Phone push, Slack, Teams, Discord, email, or JSON for a dispatch (CAD) system.</li>
+<li><b>Says why.</b> Decided on: {html.escape(basis)}. Every reason is listed, so a person can check it in seconds.</li>
+<li><b>Never names anyone.</b> Clothing only. A trained person decides what happens next.</li>
+</ul></div>""", unsafe_allow_html=True)
+
+
+def showcase_limits() -> None:
+    st.markdown("""<div class="sc-card"><ul class="sc-list">
+<li><b>Misses are shown, not hidden.</b> The small local vision model often reads violence as ordinary; that is where most misses come from.</li>
+<li><b>It cannot see what the camera cannot.</b> A theft inside a car, with no visible person, goes unflagged.</li>
+<li><b>People counts are estimates.</b> Someone who bends or falls can get a second tracker id.</li>
+<li><b>Not for</b> mass surveillance, predictive policing or tracking protest. An alert is an aid for a trained responder, not a finding.</li>
+</ul></div>""", unsafe_allow_html=True)
+
+
+def public_page(settings: Settings, provider) -> None:
+    st.markdown(SHOWCASE_CSS, unsafe_allow_html=True)
+    showcase_hero()
+
+    section("01 · Watch it work", "Recorded runs, replayed as the pipeline saw them",
+            "Boxes, body pose, risk and the vision model's own words appear at the moment they were produced. "
+            "Pick any clip, including the ones it missed.")
+    replay_player()
+
+    section("02 · How it decides", "Six stages, every one inspectable")
+    showcase_pipeline()
+
+    section("03 · What a responder gets", "One short alert, with its evidence")
+    showcase_alert()
+
+    section("04 · Try it yourself", "Run it on a clip, search the footage, match an alert",
+            "Your own upload is cut to its first 20 seconds on this free CPU host; a run takes about a minute." if LITE_MODE
+            else "Uploads are cut to their first 30 seconds on this public host.")
+    st.markdown('<div class="sc-try"></div>', unsafe_allow_html=True)
+    names = ["Analyze", "Suspect search", "Moment search", "Alert match", "Responders", "Evaluation", "What changed"]
+    tabs = dict(zip(names, st.tabs(names)))
+    with tabs["Analyze"]:
+        st.caption("Detector settings are in the sidebar (the › at the top left).")
+        tab_analyze(settings, provider)
+    with tabs["Suspect search"]:
+        tab_search()
+    with tabs["Moment search"]:
+        tab_moments()
+    with tabs["Alert match"]:
+        tab_alerts()
+    with tabs["Responders"]:
+        tab_responders()
+    with tabs["Evaluation"]:
+        tab_evaluation(settings, provider)
+    with tabs["What changed"]:
+        tab_changes()
+
+    section("05 · Limits", "What it does not do")
+    showcase_limits()
+
+
 def hero() -> None:
     pills = ["Open-weight models", "Held out: 30/50 fights, 1/50 false alarms", "Evidence frame on every alert",
              "Responder alerts", "No face recognition"]
@@ -943,10 +1188,15 @@ See docs/RESPONSIBLE_USE.md for licences and rules of use.</div>""", unsafe_allo
 
 def main() -> None:
     settings, provider = sidebar()
+    if PUBLIC_MODE:
+        public_page(settings, provider)
+        footer()
+        return
     hero()
     names = ["Start here", "Analyze", "Responders", "Suspect search", "Moment search", "Alert match", "Evaluation", "What changed"]
     tabs = dict(zip(names, st.tabs(names)))
     with tabs["Start here"]:
+        replay_player()
         tab_overview()
     with tabs["Analyze"]:
         tab_analyze(settings, provider)
