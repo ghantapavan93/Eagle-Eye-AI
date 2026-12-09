@@ -17,9 +17,15 @@ to both.
 | Public demo cannot page anyone | With `EAGLE_EYE_PUBLIC=1` sending is switched off and replaced by a preview; reviews, re-runs and live cameras are disabled; uploads are capped at 25 MB and 30 s. |
 | Secrets stay out of code | Notification channels and API keys come from environment variables or Space secrets, never from the visitor's browser. |
 
-Redaction is automatic and depends on the pose model seeing a person. A person
-it misses, or a face partly hidden by a hand, can stay visible. Check a bundle
-before you publish it.
+Redaction is automatic and depends on the pose model seeing a person. Three
+layers reduce misses: the detections saved with the run, a fresh low-confidence
+pose pass over every frame and crop, and, in video, each frame also gets the
+head boxes of the frames 0.2 s either side, so a face does not flash up on the
+odd frame where the detector drops a person. Re-identification vectors are not
+published. A person no layer sees can still stay visible: the first bundle
+missed a victim's face in kidnap1 because two people were merged into one box.
+Check every bundle by eye before you publish it (sample the videos at several
+frames a second).
 
 ## What it must not be used for
 

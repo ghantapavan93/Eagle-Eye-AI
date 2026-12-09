@@ -18,7 +18,7 @@ find the person or the moment in plain words. Open-weight models only.
 This Space is a public showcase:
 
 - The sample clips show their saved analysis (laptop GPU, qwen3.5:4b).
-- Every video, frame and person crop has heads pixelated automatically.
+- Every video, frame and person crop has heads pixelated automatically, then checked by eye.
 - Uploads run on a shared CPU, detector-only unless the `HF_TOKEN` secret is set.
 - Responder notifications are previewed, never sent.
 

@@ -7,7 +7,11 @@ rather than a Gaussian blur, which can be partly reversed.
 
 Limits, stated where they matter: a person the pose model misses is not
 redacted. Video redaction therefore runs the pose model on every frame at a
-low confidence, and the showcase still says redaction is automatic.
+low confidence. Saved frames and crops are redacted from the detections stored
+with the run *and* from a fresh low-confidence pose pass, because the stored
+detections come from a stricter threshold and can merge two people into one
+box (seen in kidnap1, where a victim's face was missed). The showcase still
+says redaction is automatic.
 """
 
 from __future__ import annotations
@@ -39,12 +43,23 @@ def head_box(box: Sequence[float], keypoints: Sequence[Sequence[float]] | None, 
         spread = max(max(xs) - min(xs), max(ys) - min(ys))
         shoulders = [keypoints[i] for i in SHOULDERS if keypoints[i][2] >= POINT_CONF]
         shoulder_w = abs(shoulders[0][0] - shoulders[1][0]) if len(shoulders) == 2 else 0.0
-        radius = max(spread * 1.1, shoulder_w * 0.45, height * 0.09, 8.0)
-        hx1, hy1, hx2, hy2 = cx - radius, cy - radius * 1.25, cx + radius, cy + radius * 1.05
+        # Generous on purpose: a head tilted back or turned puts the chin and
+        # mouth well away from the eye/ear points (kidnap1 at 3.7 s).
+        radius = max(spread * 1.5, shoulder_w * 0.5, height * 0.1, 8.0)
+        hx1, hy1, hx2, hy2 = cx - radius * 1.15, cy - radius * 1.35, cx + radius * 1.15, cy + radius * 1.25
     else:
-        hx1, hy1, hx2, hy2 = x1 + width * 0.1, y1, x2 - width * 0.1, y1 + min(height * 0.24, width * 1.1)
+        hx1, hy1, hx2, hy2 = x1 + width * 0.05, y1, x2 - width * 0.05, y1 + min(height * 0.3, width * 1.2)
     h, w = shape[:2]
     return (max(int(hx1), 0), max(int(hy1), 0), min(int(hx2), w), min(int(hy2), h))
+
+
+Fraction = tuple[float, float, float, float]
+
+
+def mask_regions(masks: Sequence[Fraction], shape: tuple[int, ...]) -> list[tuple[int, int, int, int]]:
+    """Fixed regions given as fractions of the frame, in pixels."""
+    h, w = shape[:2]
+    return [(int(x1 * w), int(y1 * h), int(np.ceil(x2 * w)), int(np.ceil(y2 * h))) for x1, y1, x2, y2 in masks]
 
 
 def pixelate(image: np.ndarray, regions: Iterable[tuple[int, int, int, int]]) -> np.ndarray:
@@ -68,13 +83,41 @@ def _people(detections: list[dict]) -> list[dict]:
     return [d for d in detections if d.get("label") == "person"]
 
 
+class PeopleFinder:
+    """Fresh pose pass used to catch people the stored detections missed."""
+
+    def __init__(self, pose_weights: str, confidence: float = 0.1) -> None:
+        import torch
+        from ultralytics import YOLO
+
+        self.model = YOLO(pose_weights)
+        self.device = 0 if torch.cuda.is_available() else "cpu"
+        self.confidence = confidence
+
+    def __call__(self, image: np.ndarray) -> list[dict]:
+        result = self.model.predict(image, conf=self.confidence, classes=[0], device=self.device, verbose=False)[0]
+        if result.boxes is None or not len(result.boxes):
+            return []
+        kps = result.keypoints.data.tolist() if result.keypoints is not None else [None] * len(result.boxes)
+        return [{"box": box, "keypoints": kp} for box, kp in zip(result.boxes.xyxy.tolist(), kps)]
+
+
+def _fresh_heads(finder: PeopleFinder | None, image: np.ndarray) -> list[tuple[int, int, int, int]]:
+    return [head_box(p["box"], p.get("keypoints"), image.shape) for p in finder(image)] if finder else []
+
+
 # ------------------------------------------------------------------ saved runs
-def redact_run_images(run: dict) -> dict:
+def redact_run_images(run: dict, pose_weights: str | None = None, confidence: float = 0.1,
+                      masks: Sequence[Fraction] = ()) -> dict:
     """Pixelate heads in a run's saved frames and person crops, in place.
 
-    Uses the detections stored with each frame, so it needs no model and is
-    exact for every person the pipeline saw. Returns counts.
+    Always uses the detections stored with each frame. With ``pose_weights``
+    it also runs a fresh pose pass at ``confidence`` on every frame and crop
+    and pixelates those heads too (the union), which catches people the
+    stored detections merged or missed. ``masks`` (fractions of the frame)
+    are pixelated on every saved frame, not on crops. Returns counts.
     """
+    finder = PeopleFinder(pose_weights, confidence) if pose_weights else None
     by_index = {f["frame_index"]: f for f in run.get("frames", [])}
     frames = crops = 0
     for frame in run.get("frames", []):
@@ -82,7 +125,9 @@ def redact_run_images(run: dict) -> dict:
         image = cv2.imread(str(path))
         if image is None:
             continue
-        cv2.imwrite(str(path), redact_people(image, _people(frame["detections"])), [cv2.IMWRITE_JPEG_QUALITY, 82])
+        regions = [head_box(p["box"], p.get("keypoints"), image.shape) for p in _people(frame["detections"])]
+        regions += _fresh_heads(finder, image) + mask_regions(masks, image.shape)
+        cv2.imwrite(str(path), pixelate(image, regions), [cv2.IMWRITE_JPEG_QUALITY, 82])
         frames += 1
     for item in run.get("gallery", []):
         path = Path(item["path"])
@@ -90,17 +135,18 @@ def redact_run_images(run: dict) -> dict:
         image = cv2.imread(str(path))
         if image is None:
             continue
+        fresh = _fresh_heads(finder, image)
         people = _people(by_index.get(int(match.group(2)), {}).get("detections", [])) if match else []
         det = next((d for d in people if d.get("track_id") == int(match.group(1))), None) if match else None
         if det is None:
             # Fail closed: with no stored detection, pixelate where a head would be.
             h, w = image.shape[:2]
-            cv2.imwrite(str(path), pixelate(image, [(0, 0, w, max(int(h * 0.28), 2))]))
+            cv2.imwrite(str(path), pixelate(image, [(0, 0, w, max(int(h * 0.28), 2)), *fresh]))
             crops += 1
             continue
         # Every head that falls inside the crop, not only its owner's: a crop
         # of one person often shows the face of someone next to them.
-        cv2.imwrite(str(path), pixelate(image, _crop_heads(det, people, image.shape)))
+        cv2.imwrite(str(path), pixelate(image, _crop_heads(det, people, image.shape) + fresh))
         crops += 1
     return {"frames": frames, "crops": crops}
 
@@ -124,18 +170,41 @@ def _crop_heads(det: dict, people: list[dict], crop_shape: tuple[int, ...], pad:
 
 
 # ----------------------------------------------------------------------- video
-def redact_video(source: str | Path, target: str | Path, pose_weights: str, max_width: int = 960,
-                 confidence: float = 0.15) -> dict:
-    """Write a browser-playable (H.264) copy of ``source`` with every detected head pixelated."""
-    import imageio_ffmpeg
-    import torch
-    from ultralytics import YOLO
+def smear(per_frame: Sequence[list[tuple[int, int, int, int]]], window: int) -> list[list[tuple[int, int, int, int]]]:
+    """Each frame gets the head boxes of every frame within ``window`` frames of it.
 
-    model = YOLO(pose_weights)
-    device = 0 if torch.cuda.is_available() else "cpu"
+    The pose model drops a person on single frames (motion blur, occlusion);
+    without this a face flashes up unpixelated for those frames.
+    """
+    n = len(per_frame)
+    return [[b for j in range(max(0, i - window), min(n, i + window + 1)) for b in per_frame[j]] for i in range(n)]
+
+
+def redact_video(source: str | Path, target: str | Path, pose_weights: str, max_width: int = 960,
+                 confidence: float = 0.1, window_s: float = 0.2, masks: Sequence[Fraction] = ()) -> dict:
+    """Write a browser-playable (H.264) copy of ``source`` with every detected head pixelated.
+
+    Two passes: find head boxes on every frame, then pixelate each frame with
+    the boxes from ``window_s`` seconds either side of it as well as its own.
+    ``masks`` (fractions of the frame) are pixelated on every frame.
+    """
+    import imageio_ffmpeg
+
+    finder = PeopleFinder(pose_weights, confidence)
     capture = cv2.VideoCapture(str(source))
     fps = capture.get(cv2.CAP_PROP_FPS) or 25.0
     width, height = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH)), int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    per_frame: list[list[tuple[int, int, int, int]]] = []
+    try:
+        while True:
+            ok, image = capture.read()
+            if not ok:
+                break
+            per_frame.append([head_box(p["box"], p.get("keypoints"), image.shape) for p in finder(image)])
+    finally:
+        capture.release()
+    regions = smear(per_frame, int(round(window_s * fps)))
+
     scale = min(max_width / width, 1.0) if width else 1.0
     size = (int(width * scale) // 2 * 2, int(height * scale) // 2 * 2)
     Path(target).parent.mkdir(parents=True, exist_ok=True)
@@ -143,24 +212,21 @@ def redact_video(source: str | Path, target: str | Path, pose_weights: str, max_
                                          output_params=["-crf", "26", "-preset", "medium", "-movflags", "+faststart"],
                                          macro_block_size=2)
     writer.send(None)
-    frames = heads = 0
+    capture = cv2.VideoCapture(str(source))
+    frames = 0
     try:
-        while True:
+        while frames < len(regions):
             ok, image = capture.read()
             if not ok:
                 break
-            result = model.predict(image, conf=confidence, classes=[0], device=device, verbose=False)[0]
-            people = []
-            if result.boxes is not None and len(result.boxes):
-                kps = result.keypoints.data.tolist() if result.keypoints is not None else [None] * len(result.boxes)
-                people = [{"box": box, "keypoints": kp} for box, kp in zip(result.boxes.xyxy.tolist(), kps)]
-            redacted = redact_people(image, people)
+            redacted = pixelate(image, regions[frames] + mask_regions(masks, image.shape))
             if scale != 1.0 or redacted.shape[1::-1] != size:
                 redacted = cv2.resize(redacted, size, interpolation=cv2.INTER_AREA)
             writer.send(np.ascontiguousarray(cv2.cvtColor(redacted, cv2.COLOR_BGR2RGB)))
             frames += 1
-            heads += len(people)
     finally:
         capture.release()
         writer.close()
-    return {"frames": frames, "heads": heads, "size": size}
+    if frames != len(regions):
+        raise RuntimeError(f"{source}: read {len(regions)} frames on the first pass but {frames} on the second")
+    return {"frames": frames, "heads": sum(len(b) for b in per_frame), "size": size}

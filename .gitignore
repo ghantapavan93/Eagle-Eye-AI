@@ -12,3 +12,4 @@ showcase/runs/*/feedback.json
 weights/
 *.pyc
 .claude/
+deploy/static_site/

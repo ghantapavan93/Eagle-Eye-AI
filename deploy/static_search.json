@@ -1,0 +1,294 @@
+{
+ "moments": [
+  {
+   "query": "a person lying on the ground",
+   "results": [
+    {
+     "video": "assualt1_trim.mp4",
+     "t": 5.47,
+     "path": "runs/assualt1_trim/frames/f000164.jpg",
+     "similarity": 0.13,
+     "flagged": false
+    },
+    {
+     "video": "assualt_trim.mp4",
+     "t": 3.67,
+     "path": "runs/assualt_trim/frames/f000110.jpg",
+     "similarity": 0.124,
+     "flagged": false
+    },
+    {
+     "video": "assualt1_trim.mp4",
+     "t": 3.33,
+     "path": "runs/assualt1_trim/frames/f000100.jpg",
+     "similarity": 0.118,
+     "flagged": false
+    },
+    {
+     "video": "chainsnatch_trim.mp4",
+     "t": 5.13,
+     "path": "runs/chainsnatch_trim/frames/f000154.jpg",
+     "similarity": 0.115,
+     "flagged": false
+    }
+   ]
+  },
+  {
+   "query": "two people fighting",
+   "results": [
+    {
+     "video": "kidnap1.mp4",
+     "t": 9.33,
+     "path": "runs/kidnap1/frames/f000280.jpg",
+     "similarity": 0.129,
+     "flagged": false
+    },
+    {
+     "video": "kidnap1.mp4",
+     "t": 3.73,
+     "path": "runs/kidnap1/frames/f000112.jpg",
+     "similarity": 0.121,
+     "flagged": false
+    },
+    {
+     "video": "kidnap1.mp4",
+     "t": 6.93,
+     "path": "runs/kidnap1/frames/f000208.jpg",
+     "similarity": 0.119,
+     "flagged": false
+    },
+    {
+     "video": "chainsnatch_trim.mp4",
+     "t": 5.93,
+     "path": "runs/chainsnatch_trim/frames/f000178.jpg",
+     "similarity": 0.114,
+     "flagged": false
+    }
+   ]
+  },
+  {
+   "query": "a man holding a woman by the neck",
+   "results": [
+    {
+     "video": "kidnap1.mp4",
+     "t": 3.47,
+     "path": "runs/kidnap1/frames/f000104.jpg",
+     "similarity": 0.136,
+     "flagged": true
+    },
+    {
+     "video": "kidnap1.mp4",
+     "t": 1.33,
+     "path": "runs/kidnap1/frames/f000040.jpg",
+     "similarity": 0.129,
+     "flagged": false
+    },
+    {
+     "video": "kidnap1.mp4",
+     "t": 5.6,
+     "path": "runs/kidnap1/frames/f000168.jpg",
+     "similarity": 0.112,
+     "flagged": false
+    }
+   ]
+  },
+  {
+   "query": "a busy street with many people walking",
+   "results": [
+    {
+     "video": "normal video.mp4",
+     "t": 44.29,
+     "path": "runs/normal video/frames/f001062.jpg",
+     "similarity": 0.172,
+     "flagged": false
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 48.8,
+     "path": "runs/normal video/frames/f001170.jpg",
+     "similarity": 0.171,
+     "flagged": false
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 9.76,
+     "path": "runs/normal video/frames/f000234.jpg",
+     "similarity": 0.167,
+     "flagged": false
+    }
+   ]
+  }
+ ],
+ "people": [
+  {
+   "query": "woman in a blue top",
+   "results": [
+    {
+     "video": "normal video.mp4",
+     "t": 41.54,
+     "path": "runs/normal video/crops/p144_f000996.jpg",
+     "score": 0.716,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 41.29,
+     "path": "runs/normal video/crops/p198_f000990.jpg",
+     "score": 0.706,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 23.27,
+     "path": "runs/normal video/crops/p2_f000558.jpg",
+     "score": 0.693,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 15.27,
+     "path": "runs/normal video/crops/p70_f000366.jpg",
+     "score": 0.692,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    }
+   ]
+  },
+  {
+   "query": "man in a dark shirt",
+   "results": [
+    {
+     "video": "normal video.mp4",
+     "t": 28.28,
+     "path": "runs/normal video/crops/p62_f000678.jpg",
+     "score": 0.859,
+     "signals": [
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "kidnap1.mp4",
+     "t": 1.07,
+     "path": "runs/kidnap1/crops/p3_f000032.jpg",
+     "score": 0.834,
+     "signals": [
+      "visual",
+      "words"
+     ],
+     "description": "Adult male with short dark hair, wearing a dark grey button-up shirt."
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 46.05,
+     "path": "runs/normal video/crops/p230_f001104.jpg",
+     "score": 0.814,
+     "signals": [
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "kidnap1.mp4",
+     "t": 2.4,
+     "path": "runs/kidnap1/crops/p2_f000072.jpg",
+     "score": 0.735,
+     "signals": [
+      "visual",
+      "words"
+     ],
+     "description": "Adult male with short hair, wearing a dark shirt."
+    }
+   ]
+  },
+  {
+   "query": "person in a white shirt",
+   "results": [
+    {
+     "video": "normal video.mp4",
+     "t": 49.55,
+     "path": "runs/normal video/crops/p219_f001188.jpg",
+     "score": 0.94,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 40.79,
+     "path": "runs/normal video/crops/p235_f000978.jpg",
+     "score": 0.921,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 26.78,
+     "path": "runs/normal video/crops/p50_f000642.jpg",
+     "score": 0.921,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    },
+    {
+     "video": "normal video.mp4",
+     "t": 55.05,
+     "path": "runs/normal video/crops/p237_f001320.jpg",
+     "score": 0.912,
+     "signals": [
+      "colors",
+      "visual"
+     ],
+     "description": ""
+    }
+   ]
+  }
+ ],
+ "alerts": [
+  {
+   "query": "Campus alert: a man grabbed a woman from behind and pulled her away. Suspect wearing a dark shirt.",
+   "results": [
+    {
+     "video": "kidnap1.mp4",
+     "incident_id": 1,
+     "match": 0.889,
+     "shared_categories": [
+      "robbery_theft"
+     ],
+     "summary": "A man in a dark shirt is physically restraining a woman in a blue top. He has his arm around her neck and she is holding her mouth with both hands.",
+     "path": "runs/kidnap1/frames/f000104.jpg"
+    },
+    {
+     "video": "assualt_trim.mp4",
+     "incident_id": 1,
+     "match": 0.34,
+     "shared_categories": [],
+     "summary": "A person in dark clothing is seen pushing another individual on the sidewalk, causing them to fall. The aggressor then runs away from the scene.",
+     "path": "runs/assualt_trim/frames/f000094.jpg"
+    }
+   ]
+  }
+ ]
+}
