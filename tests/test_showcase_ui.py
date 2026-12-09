@@ -79,3 +79,12 @@ def test_publish_upload_plays_in_browsers_and_rejects_bad_tokens(tmp_path):
     clip = payload["clips"][0]
     assert clip["title"] == "My clip" and clip["origin"] == "upload"
     assert (tmp_path / clip["url"].removeprefix("app/static/")).stat().st_size > 1000
+
+
+def test_account_errors_are_not_shown_to_visitors():
+    from eagleeye.showcase_ui import _short_error
+
+    billing = "APIStatusError: Error code: 402 - {'error': 'Purchase pre-paid credits to continue'}"
+    assert "credit" not in _short_error(billing)
+    assert _short_error("Vision model paused: the account has no inference credit") == _short_error(billing)
+    assert "timed out" in _short_error("APITimeoutError: Request timed out.")

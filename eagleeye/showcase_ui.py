@@ -293,6 +293,10 @@ def _short_error(error: str | None) -> str | None:
     """A model error, cut to one readable line (provider messages can be long JSON)."""
     if not error:
         return None
+    # Account problems (no credit, rejected key) are the operator's business:
+    # the public replay says only that the model was unavailable.
+    if re.search(r"Error code: 40[123]|Vision model paused", str(error)):
+        return "the vision model service was unavailable for this run"
     line = " ".join(str(error).split())
     return line if len(line) <= 220 else line[:217] + "..."
 
