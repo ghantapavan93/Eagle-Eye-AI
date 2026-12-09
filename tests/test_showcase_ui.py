@@ -55,3 +55,27 @@ def test_published_payload_is_content_addressed(tmp_path):
     files = list((tmp_path / "media").glob("replay-*.json"))
     assert [f.name for f in files] == [second.rsplit("/", 1)[-1]]
     assert json.loads(files[0].read_text())["clips"][0]["id"] == "b"
+
+
+def test_upload_verdict_never_claims_a_label():
+    from eagleeye.showcase_ui import upload_verdict
+
+    assert upload_verdict(_run([{"start_t": 2.0}])).status == "alerted"
+    assert upload_verdict(_run()).status == "no_alert"
+
+
+def test_publish_upload_plays_in_browsers_and_rejects_bad_tokens(tmp_path):
+    import pytest
+
+    from eagleeye.pipeline import read_run
+    from eagleeye.showcase_ui import publish_upload
+
+    run = read_run(SHOWCASE_RUNS / "rob_trim" / "run.json")
+    video = SHOWCASE_DIR / "videos" / "rob_trim.mp4"
+    with pytest.raises(ValueError):
+        publish_upload(run, video, tmp_path, "../../etc", "x", 20)
+    url = publish_upload(run, video, tmp_path, "0" * 32, "My clip", 20)
+    payload = json.loads((tmp_path / url.removeprefix("app/static/")).read_text())
+    clip = payload["clips"][0]
+    assert clip["title"] == "My clip" and clip["origin"] == "upload"
+    assert (tmp_path / clip["url"].removeprefix("app/static/")).stat().st_size > 1000

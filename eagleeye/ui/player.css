@@ -53,6 +53,8 @@ button { font: inherit; }
 .verdict.quiet { color: var(--blue); }
 .verdict.missed { color: var(--muted); }
 .verdict.false_alarm { color: #F97316; }
+.verdict.alerted { color: var(--red); }
+.verdict.no_alert { color: var(--blue); }
 
 /* Stage */
 .stage {

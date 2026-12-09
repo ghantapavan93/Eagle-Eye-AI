@@ -16,6 +16,8 @@ const STATUS = {
   quiet: { color: "#60A5FA", group: "Correctly quiet" },
   false_alarm: { color: "#F97316", group: "False alarm" },
   missed: { color: "#8B98A5", group: "Missed (shown on purpose)" },
+  alerted: { color: "#F04438", group: "Your clip" },
+  no_alert: { color: "#60A5FA", group: "Your clip" },
 };
 const MAX_INTERPOLATION_GAP_S = 1.0;
 const HOLD_S = 0.5;
@@ -109,7 +111,7 @@ class Player {
       chip.addEventListener("click", () => this.load(clip.id, true));
       groups[clip.status].querySelector(".chips").appendChild(chip);
     }
-    wrap.appendChild(picker);
+    if (this.clips.length > 1) wrap.appendChild(picker);
 
     const main = el("div", "main");
     wrap.appendChild(main);
@@ -261,7 +263,7 @@ class Player {
     this.titleEl.textContent = clip.title;
     this.verdictEl.textContent = clip.verdict;
     this.verdictEl.className = `verdict ${clip.status}`;
-    this.metaEl.textContent = `Recorded run · ${clip.model === "none" ? "rules only" : clip.model + " on a laptop GPU"} · faces pixelated`;
+    this.metaEl.textContent = clip.meta || "";
     this.stage.style.aspectRatio = `${clip.width} / ${clip.height}`;
     this.video.src = new URL(clip.url, document.baseURI).href;
     this.video.playbackRate = 1;
@@ -517,10 +519,10 @@ class Player {
         void this.modelText.offsetWidth;
         this.modelText.classList.add("fresh");
       }
-      this.modelMeta.textContent = `Described the frame at ${clock(described.t)} · ${clip.model}, running locally`;
+      this.modelMeta.textContent = `Described the frame at ${clock(described.t)} · ${clip.model}${clip.where ? ", " + clip.where : ""}`;
     } else {
       this.modelText.textContent = clip.model === "none"
-        ? "No vision model in this run: rules only."
+        ? "No vision model in this run: the detectors and rules decide alone."
         : "The model is called only when risk rises, or every 1.5 s as a heartbeat.";
       this.modelMeta.textContent = "";
     }
@@ -569,7 +571,7 @@ class Player {
       ["Model calls", s.modelCalls],
       ["Median frame → decision", s.medianMs != null ? `${Math.round(s.medianMs)} ms` : "-"],
       ["Frames needing no review", s.skippable != null ? `${Math.round(s.skippable * 100)}%` : "-"],
-      ["People (estimate)", s.people],
+      [s.peopleLabel || "People (estimate)", s.people],
     ];
     this.statsEl.replaceChildren(...items.map(([k, v]) => {
       const box = el("div", "stat");
@@ -585,13 +587,16 @@ class Player {
     const replay = el("button", "ctl", "↺ Replay");
     replay.type = "button";
     replay.addEventListener("click", () => { this.video.currentTime = 0; this.play(); });
-    const index = this.clips.indexOf(clip);
-    const next = this.clips[(index + 1) % this.clips.length];
-    const nextBtn = el("button", "ctl primary", `Next: ${next.title} →`);
-    nextBtn.type = "button";
-    nextBtn.addEventListener("click", () => this.load(next.id, true));
     const row = el("div", "end-actions");
-    row.append(replay, nextBtn);
+    row.append(replay);
+    if (this.clips.length > 1) {
+      const index = this.clips.indexOf(clip);
+      const next = this.clips[(index + 1) % this.clips.length];
+      const nextBtn = el("button", "ctl primary", `Next: ${next.title} →`);
+      nextBtn.type = "button";
+      nextBtn.addEventListener("click", () => this.load(next.id, true));
+      row.append(nextBtn);
+    }
     this.endCard.replaceChildren(tag, note, row);
   }
 

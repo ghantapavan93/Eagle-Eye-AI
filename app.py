@@ -11,6 +11,7 @@ Evaluation, and What changed.
 from __future__ import annotations
 
 import csv
+import hashlib
 import html
 import io
 import json
@@ -34,7 +35,7 @@ from eagleeye.notify import DISCLAIMER, Dispatcher, NtfyChannel, WebhookChannel,
 from eagleeye.packet import evidence_packet
 from eagleeye.pipeline import analyze, load_runs, read_run, run_dir_for
 from eagleeye.search import match_alert, search_moments, search_people
-from eagleeye.showcase_ui import player_payload, publish_media, publish_payload
+from eagleeye.showcase_ui import CLIPS, player_payload, publish_media, publish_payload, publish_upload
 from eagleeye.threats import assess, legacy_check_crime, legacy_flag_is_negation_only
 from eagleeye.vlm import make_provider
 
@@ -440,8 +441,25 @@ def save_feedback(run: dict, incident_id: int, verdict: str) -> None:
 
 
 # ------------------------------------------------------------------ results UI
-def show_results(run: dict, video_path: str | None) -> None:
+def run_key(run: dict) -> str:
+    """Widget-key prefix unique to one run: a live re-run of a sample clip and its
+    saved run share a video name but not a folder."""
+    return hashlib.sha1(f"{run.get('run_dir', '')}|{run.get('video', '')}".encode()).hexdigest()[:12]
+
+
+def show_results(run: dict, video_path: str | None, compact: bool = False) -> None:
+    """Full results, or with ``compact`` only what the replay player does not show:
+    who was here, incident cards with the evidence packet, downloads, frame inspector."""
     s = run["stats"]
+    if compact:
+        _people_strip(run)
+        d1, d2, d3, _ = st.columns([1, 1, 1, 3])
+        d1.download_button("run.json", json.dumps(run, indent=1), file_name="eagle_eye_run.json", key=f"dj-{run_key(run)}", **FULL)
+        d2.download_button("incidents.csv", incidents_csv(run), file_name="eagle_eye_incidents.csv", key=f"dc-{run_key(run)}", **FULL)
+        d3.download_button("report.md", incident_report_md(run), file_name="eagle_eye_report.md", key=f"dm-{run_key(run)}", **FULL)
+        _incident_cards(run)
+        _frame_inspector(run)
+        return
     cols = st.columns(7)
     kpis = [
         ("Duration", f"{s['duration_s']} s"),
@@ -456,7 +474,25 @@ def show_results(run: dict, video_path: str | None) -> None:
         col.metric(label, value)
 
     st.plotly_chart(timeline(run), **FULL)
+    _people_strip(run)
 
+    left, right = st.columns([5, 6])
+    with left:
+        if video_path and Path(video_path).exists():
+            start = int(st.session_state.get(f"seek::{run['video']}", 0))
+            st.video(video_path, start_time=start)
+            st.caption(f"Playing from {fmt_t(start)}. Use “Play from here” on an incident to jump.")
+        d1, d2, d3 = st.columns(3)
+        d1.download_button("run.json", json.dumps(run, indent=1), file_name=f"{Path(run['video']).stem}_run.json", key=f"dj-{run_key(run)}", **FULL)
+        d2.download_button("incidents.csv", incidents_csv(run), file_name=f"{Path(run['video']).stem}_incidents.csv", key=f"dc-{run_key(run)}", **FULL)
+        d3.download_button("report.md", incident_report_md(run), file_name=f"{Path(run['video']).stem}_report.md", key=f"dm-{run_key(run)}", **FULL)
+    with right:
+        _incident_cards(run, seekable=True)
+    _frame_inspector(run)
+
+
+def _people_strip(run: dict) -> None:
+    s = run["stats"]
     people = run.get("people", [])
     if people:
         st.markdown(f"**Who was here** · {len(people)} unique people from {s.get('tracks', len(people))} tracker ids "
@@ -466,74 +502,66 @@ def show_results(run: dict, video_path: str | None) -> None:
             with col:
                 st.image(person["best_crop"], **FULL)
                 st.caption(f"P{person['id']} · {fmt_t(person['first_t'])}–{fmt_t(person['last_t'])} · ids {', '.join(map(str, person['track_ids']))}")
-                if not LITE_MODE and st.button("Find elsewhere", key=f"find-{run['video']}-{person['id']}"):
+                if not LITE_MODE and st.button("Find elsewhere", key=f"find-{run_key(run)}-{person['id']}"):
                     st.session_state["photo_query"] = person["best_crop"]
                     st.toast("Open the Suspect search tab: this person is loaded as the photo query.")
 
-    left, right = st.columns([5, 6])
-    with left:
-        if video_path and Path(video_path).exists():
-            start = int(st.session_state.get(f"seek::{run['video']}", 0))
-            st.video(video_path, start_time=start)
-            st.caption(f"Playing from {fmt_t(start)}. Use “Play from here” on an incident to jump.")
-        d1, d2, d3 = st.columns(3)
-        d1.download_button("run.json", json.dumps(run, indent=1), file_name=f"{Path(run['video']).stem}_run.json", **FULL)
-        d2.download_button("incidents.csv", incidents_csv(run), file_name=f"{Path(run['video']).stem}_incidents.csv", **FULL)
-        d3.download_button("report.md", incident_report_md(run), file_name=f"{Path(run['video']).stem}_report.md", **FULL)
 
-    with right:
-        if not run["incidents"]:
-            st.success("No incidents raised. Every sampled frame stayed under the alert threshold.")
-        feedback = json.loads(feedback_path(run).read_text(encoding="utf-8")) if feedback_path(run).exists() else {}
-        for inc in run["incidents"]:
-            with st.container(border=True):
-                head, img = st.columns([3, 2])
-                with head:
-                    st.markdown(f"{badge(inc['severity'])} **Incident {inc['id']}** · {fmt_t(inc['start_t'])}–{fmt_t(inc['end_t'])} · peak {inc['peak_score']:.0f}/100",
-                                unsafe_allow_html=True)
-                    st.markdown(chips(inc["categories"] + [f"basis: {b}" for b in inc.get("basis", [])]), unsafe_allow_html=True)
-                    if "model only" in inc.get("basis", []) and len(inc.get("basis", [])) == 1:
-                        st.caption("Raised from the model's description alone (detector saw people but no risky motion). Capped at elevated - verify on the footage.")
-                    if inc["summary"]:
-                        st.write(inc["summary"])
-                    if inc["reasons"]:
-                        st.markdown("<div class='muted'>Why: " + " · ".join(html.escape(r) for r in inc["reasons"][:5]) + "</div>", unsafe_allow_html=True)
-                    st.markdown(f"<div class='muted'>Flagged {inc['flag_latency_ms']:.0f} ms after the frame was decoded</div>", unsafe_allow_html=True)
-                    b1, b2, b3 = st.columns(3)
-                    if b1.button("▶ Play from here", key=f"seek-{run['video']}-{inc['id']}"):
-                        st.session_state[f"seek::{run['video']}"] = max(int(inc["start_t"]) - 1, 0)
-                        st.rerun()
-                    review_help = "Reviews are switched off in the public demo." if PUBLIC_MODE else None
-                    if b2.button("✔ Confirm", key=f"ok-{run['video']}-{inc['id']}", disabled=PUBLIC_MODE, help=review_help):
-                        save_feedback(run, inc["id"], "confirmed")
-                        st.rerun()
-                    if b3.button("✖ False alarm", key=f"no-{run['video']}-{inc['id']}", disabled=PUBLIC_MODE, help=review_help):
-                        save_feedback(run, inc["id"], "false_alarm")
-                        st.rerun()
-                    verdict = feedback.get(str(inc["id"]))
-                    if verdict:
-                        st.caption(f"Reviewer marked: {verdict['verdict'].replace('_', ' ')} ({verdict['at']})")
-                    r1, r2 = st.columns(2)
-                    dispatcher = get_dispatcher()
-                    send_help = ("Disabled in the public demo: see the Responders tab for what would be sent." if PUBLIC_MODE else
-                                 "No channel configured: see the Responders tab." if not dispatcher.enabled else
-                                 "Sends this incident to every configured channel and records it in the audit log.")
-                    if r1.button("📣 Send to responders", key=f"send-{run['video']}-{inc['id']}", disabled=not dispatcher.enabled,
-                                 help=send_help, **FULL):
-                        for result in dispatcher.send(alert_from_incident(run, inc)):
-                            (st.success if result.ok else st.error)(f"{result.channel}: {result.detail}")
-                    packet = cached_packet(json.dumps({k: run[k] for k in ("video", "source", "created", "settings", "provider", "frames", "incidents")}),
-                                           inc["id"], json.dumps(verdict), json.dumps(dispatches_for(run, inc["id"])))
-                    r2.download_button("Evidence packet", packet,
-                                       file_name=f"{Path(run['video']).stem}_incident{inc['id']}_evidence.html", mime="text/html",
-                                       key=f"pkt-{run['video']}-{inc['id']}", help="One HTML file: frames embedded, SHA-256 of every file.", **FULL)
-                with img:
-                    st.image(inc["evidence_frames"][0], caption=f"Evidence at {fmt_t(inc['peak_t'])}", **FULL)
+def _incident_cards(run: dict, seekable: bool = False) -> None:
+    if not run["incidents"]:
+        st.success("No incidents raised. Every sampled frame stayed under the alert threshold.")
+    feedback = json.loads(feedback_path(run).read_text(encoding="utf-8")) if feedback_path(run).exists() else {}
+    for inc in run["incidents"]:
+        with st.container(border=True):
+            head, img = st.columns([3, 2])
+            with head:
+                st.markdown(f"{badge(inc['severity'])} **Incident {inc['id']}** · {fmt_t(inc['start_t'])}–{fmt_t(inc['end_t'])} · peak {inc['peak_score']:.0f}/100",
+                            unsafe_allow_html=True)
+                st.markdown(chips(inc["categories"] + [f"basis: {b}" for b in inc.get("basis", [])]), unsafe_allow_html=True)
+                if "model only" in inc.get("basis", []) and len(inc.get("basis", [])) == 1:
+                    st.caption("Raised from the model's description alone (detector saw people but no risky motion). Capped at elevated - verify on the footage.")
+                if inc["summary"]:
+                    st.write(inc["summary"])
+                if inc["reasons"]:
+                    st.markdown("<div class='muted'>Why: " + " · ".join(html.escape(r) for r in inc["reasons"][:5]) + "</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='muted'>Flagged {inc['flag_latency_ms']:.0f} ms after the frame was decoded</div>", unsafe_allow_html=True)
+                b1, b2, b3 = st.columns(3)
+                if seekable and b1.button("▶ Play from here", key=f"seek-{run_key(run)}-{inc['id']}"):
+                    st.session_state[f"seek::{run['video']}"] = max(int(inc["start_t"]) - 1, 0)
+                    st.rerun()
+                review_help = "Reviews are switched off in the public demo." if PUBLIC_MODE else None
+                if b2.button("✔ Confirm", key=f"ok-{run_key(run)}-{inc['id']}", disabled=PUBLIC_MODE, help=review_help):
+                    save_feedback(run, inc["id"], "confirmed")
+                    st.rerun()
+                if b3.button("✖ False alarm", key=f"no-{run_key(run)}-{inc['id']}", disabled=PUBLIC_MODE, help=review_help):
+                    save_feedback(run, inc["id"], "false_alarm")
+                    st.rerun()
+                verdict = feedback.get(str(inc["id"]))
+                if verdict:
+                    st.caption(f"Reviewer marked: {verdict['verdict'].replace('_', ' ')} ({verdict['at']})")
+                r1, r2 = st.columns(2)
+                dispatcher = get_dispatcher()
+                send_help = ("Disabled in the public demo: see the Responders tab for what would be sent." if PUBLIC_MODE else
+                             "No channel configured: see the Responders tab." if not dispatcher.enabled else
+                             "Sends this incident to every configured channel and records it in the audit log.")
+                if r1.button("📣 Send to responders", key=f"send-{run_key(run)}-{inc['id']}", disabled=not dispatcher.enabled,
+                             help=send_help, **FULL):
+                    for result in dispatcher.send(alert_from_incident(run, inc)):
+                        (st.success if result.ok else st.error)(f"{result.channel}: {result.detail}")
+                packet = cached_packet(json.dumps({k: run[k] for k in ("video", "source", "created", "settings", "provider", "frames", "incidents")}),
+                                       inc["id"], json.dumps(verdict), json.dumps(dispatches_for(run, inc["id"])))
+                r2.download_button("Evidence packet", packet,
+                                   file_name=f"{Path(run['video']).stem}_incident{inc['id']}_evidence.html", mime="text/html",
+                                   key=f"pkt-{run_key(run)}-{inc['id']}", help="One HTML file: frames embedded, SHA-256 of every file.", **FULL)
+            with img:
+                st.image(inc["evidence_frames"][0], caption=f"Evidence at {fmt_t(inc['peak_t'])}", **FULL)
 
+
+def _frame_inspector(run: dict) -> None:
     with st.expander("Frame inspector - every sampled frame with its evidence"):
         frames = run["frames"]
         if frames:
-            idx = st.slider("Sampled frame", 0, len(frames) - 1, 0, key=f"insp-{run['video']}")
+            idx = st.slider("Sampled frame", 0, len(frames) - 1, 0, key=f"insp-{run_key(run)}")
             f = frames[idx]
             a, b = st.columns([3, 2])
             a.image(f["image_path"], caption=f"t={f['t']:.2f}s · fused {f['fused_score']} · signals {f['signal_score']}", **FULL)
@@ -977,9 +1005,10 @@ header[data-testid="stHeader"] {background:transparent}
 .sc-list li {padding:7px 0; border-top:1px solid rgba(255,255,255,.06); font-size:.9rem; color:#C9D3DC; line-height:1.45}
 .sc-list li:first-child {border-top:none}
 .sc-list li b {color:#E6EDF3}
-.sc-try {margin-top:6px}
-.sc-try [data-baseweb="tab-list"] {gap:4px; border-bottom:1px solid rgba(255,255,255,.08)}
-.sc-try [data-baseweb="tab"] {padding:8px 14px; border-radius:8px 8px 0 0}
+[data-baseweb="tab-list"] {gap:2px; border-bottom:1px solid rgba(255,255,255,.08); flex-wrap:wrap}
+[data-baseweb="tab"] {padding:8px 14px; border-radius:8px 8px 0 0}
+[data-baseweb="tab"][aria-selected="true"] {background:rgba(45,212,167,.08)}
+[data-testid="stStatusWidget"] {visibility:visible}
 .phone {margin:0 auto}
 @media (max-width: 1000px) {
   .sc-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1012,13 +1041,19 @@ def app_static_dir() -> Path | None:
 @st.cache_data(show_spinner=False)
 def published_replay(static_dir: str) -> str | None:
     """Copy the showcase videos and replay data into the static folder; return the data URL."""
-    runs = load_runs(SHOWCASE_RUNS)
+    runs = showcase_runs()
     try:
         urls = publish_media(SHOWCASE_DIR / "videos", Path(static_dir), [r["video"] for r in runs])
         payload = player_payload(runs, load_labels(), urls)
         return publish_payload(payload, Path(static_dir)) if payload["clips"] else None
     except OSError:
         return None
+
+
+@st.cache_resource(show_spinner=False)
+def showcase_runs() -> list[dict]:
+    """The saved showcase runs, loaded once per process. Treat as read-only."""
+    return load_runs(SHOWCASE_RUNS)
 
 
 def replay_player() -> None:
@@ -1055,7 +1090,7 @@ def section(number: str, title: str, lede: str = "") -> None:
 
 def showcase_hero() -> None:
     heldout = heldout_summary()
-    runs = load_runs(SHOWCASE_RUNS)
+    runs = showcase_runs()
     latencies = sorted(r["stats"]["median_frame_to_decision_ms"] for r in runs
                        if r.get("stats", {}).get("median_frame_to_decision_ms"))
     median_ms = f"{latencies[len(latencies) // 2]:.0f} ms" if latencies else "n/a"
@@ -1072,7 +1107,8 @@ def showcase_hero() -> None:
 <div class="sc-eyebrow">Eagle Eye AI · v2 <span class="sc-live">{mode}</span></div>
 <h1>CCTV that tells responders <span class="grad">what happened, and why.</span></h1>
 <div class="sc-sub">It tracks people and their body pose, scores risky motion with rules that explain themselves, asks a
-local vision model to describe the scene, and raises an alert with its evidence frame. Press play below.</div>
+local vision model to describe the scene, and raises an alert with its evidence frame. Watch a recorded run below,
+then run it yourself.</div>
 <div class="sc-kpis">{tiles}</div>
 <div class="sc-by">Built by <a href="{AUTHOR_URL}" target="_blank">{AUTHOR}</a> ·
 <a href="{REPO_URL}" target="_blank">Source on GitHub</a> · faces pixelated in every clip</div>
@@ -1095,8 +1131,8 @@ def showcase_pipeline() -> None:
 
 
 def showcase_alert() -> None:
-    run = next((r for r in load_runs(SHOWCASE_RUNS) if r["incidents"] and Path(r["video"]).stem == "assualt_trim"), None)
-    run = run or next((r for r in load_runs(SHOWCASE_RUNS) if r["incidents"]), None)
+    run = next((r for r in showcase_runs() if r["incidents"] and Path(r["video"]).stem == "assualt_trim"), None)
+    run = run or next((r for r in showcase_runs() if r["incidents"]), None)
     if not run:
         return
     inc = run["incidents"][0]
@@ -1128,6 +1164,90 @@ def showcase_limits() -> None:
 </ul></div>""", unsafe_allow_html=True)
 
 
+# ----------------------------------------------------------- public: try it
+def try_result_player(source: Path, title: str) -> None:
+    """The visitor's own run, in the same replay player as the showcase."""
+    run = load_run(str(source))
+    if not run:
+        return
+    static_dir = app_static_dir()
+    src = None
+    if static_dir:
+        try:
+            src = publish_upload(run, source, static_dir, session_dir().name, title, PUBLIC_UPLOAD_MAX_S)
+        except (OSError, RuntimeError, ValueError) as exc:
+            st.warning(f"The synced replay is unavailable for this clip ({exc}). Results are below.")
+    if src:
+        replay_component()(key=f"try-{source.name}", data={"src": src})
+    show_results(run, str(source), compact=bool(src))
+
+
+def tab_try(settings: Settings, provider) -> None:
+    """Run the full pipeline now on the visitor's own clip."""
+    upload_col, note_col = st.columns([3, 2], gap="large")
+    with upload_col:
+        upload = st.file_uploader("Your CCTV clip", type=["mp4", "avi", "mov", "mkv"], key="try_upload")
+        st.caption(f"Up to {PUBLIC_UPLOAD_MAX_MB} MB; the first {PUBLIC_UPLOAD_MAX_S} s are analysed. Upload only "
+                   "footage you have the right to share. Your clip is visible only to you and is deleted within two hours.")
+    with note_col:
+        vision = provider.enabled
+        st.markdown(f"""<div class="sc-card"><h4>What runs on this free host</h4><ul class="sc-list">
+<li><b>Detectors and body-pose tracking</b>, the risk rules and the alert logic: the same code as the recorded runs.</li>
+<li><b>{"A vision model via Hugging Face" if vision else "No vision model."}</b> {"It describes frames when risk rises." if vision else
+"The small CPU here cannot run one, and the rules alone catch few incidents (2 of 50 held-out fights). The recorded runs above used one on a laptop GPU."}</li>
+<li><b>Smaller detectors</b> (YOLOv8n): people far from the camera are missed more often.</li>
+</ul></div>""", unsafe_allow_html=True)
+
+    target: Path | None = None
+    if upload and upload.size > PUBLIC_UPLOAD_MAX_MB * 1024 * 1024:
+        st.error(f"That file is over {PUBLIC_UPLOAD_MAX_MB} MB.")
+    elif upload:
+        target = session_dir() / "uploads" / (Path(upload.name).name.strip(" .") or "upload.mp4")
+        if not target.exists() or target.stat().st_size != upload.size:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(upload.getbuffer())
+        if st.button("▶ Analyze my clip", type="primary", key="try_go"):
+            settings.max_seconds = PUBLIC_UPLOAD_MAX_S
+            if provider.enabled:
+                ok, msg = provider.available()
+                if not ok:
+                    st.warning(f"{msg}. Running with detectors and rules only.")
+                    provider = make_provider("none")
+            slot = job_slot()
+            if not slot.acquire(blocking=False):
+                st.warning("Another visitor's clip is being analysed. Try again in a minute.")
+                return
+            try:
+                with st.status("Analyzing: detect → measure → describe → decide", expanded=True) as status:
+                    run = run_live(str(target), settings, provider, out_dir=run_location(str(target)))
+                    status.update(label="Done. Your replay is below.", state="complete", expanded=False)
+            except RuntimeError as exc:
+                st.error(str(exc))
+                return
+            finally:
+                slot.release()
+            if run:
+                st.session_state["try_last"] = {"source": str(target), "title": Path(upload.name).stem[:60] or "Your clip"}
+    last = st.session_state.get("try_last")
+    if last and Path(last["source"]).exists() and load_run(last["source"]):
+        try_result_player(Path(last["source"]), last["title"])
+
+
+def tab_saved_runs() -> None:
+    """The GPU runs behind the replay, with every detail the player leaves out."""
+    runs = {Path(r["video"]).stem: r for r in showcase_runs()}
+    order = [stem for stem in CLIPS if stem in runs] + [stem for stem in runs if stem not in CLIPS]
+    if not order:
+        st.info("No saved runs are bundled with this deployment.")
+        return
+    stem = st.selectbox("Saved run", order, format_func=lambda s: CLIPS.get(s, s), key="saved_run")
+    st.caption("Incident cards with the evidence packet (one HTML file, SHA-256 of every frame), who was here, "
+               "downloads and every sampled frame. Faces pixelated.")
+    run = runs[stem]
+    video = SHOWCASE_DIR / "videos" / run["video"]
+    show_results(run, str(video) if video.exists() else None)
+
+
 def public_page(settings: Settings, provider) -> None:
     st.markdown(SHOWCASE_CSS, unsafe_allow_html=True)
     showcase_hero()
@@ -1143,15 +1263,16 @@ def public_page(settings: Settings, provider) -> None:
     section("03 · What a responder gets", "One short alert, with its evidence")
     showcase_alert()
 
-    section("04 · Try it yourself", "Run it on a clip, search the footage, match an alert",
-            "Your own upload is cut to its first 20 seconds on this free CPU host; a run takes about a minute." if LITE_MODE
-            else "Uploads are cut to their first 30 seconds on this public host.")
-    st.markdown('<div class="sc-try"></div>', unsafe_allow_html=True)
-    names = ["Analyze", "Suspect search", "Moment search", "Alert match", "Responders", "Evaluation", "What changed"]
+    section("04 · Try it yourself", "Run it live, search the footage, match an alert",
+            "Upload a clip and every stage runs again on this server; the result opens in the same replay player. "
+            "Then search the recorded footage in plain words.")
+    names = ["Analyze a clip", "Moment search", "Suspect search", "Alert match", "Saved runs in depth", "Responders",
+             "Evaluation", "What changed"]
     tabs = dict(zip(names, st.tabs(names)))
-    with tabs["Analyze"]:
-        st.caption("Detector settings are in the sidebar (the › at the top left).")
-        tab_analyze(settings, provider)
+    with tabs["Analyze a clip"]:
+        tab_try(settings, provider)
+    with tabs["Saved runs in depth"]:
+        tab_saved_runs()
     with tabs["Suspect search"]:
         tab_search()
     with tabs["Moment search"]:
@@ -1181,8 +1302,11 @@ def hero() -> None:
 
 
 def footer() -> None:
+    models = ("This host: YOLOv8n and YOLOv8n-pose (AGPL-3.0), MiniLM. Recorded runs: Qwen 3.5 4B, SigLIP 2, "
+              "Marqo-FashionSigLIP, OSNet, Qdrant" if LITE_MODE else
+              "YOLOv8 (AGPL-3.0), Qwen, SigLIP 2, Marqo-FashionSigLIP, OSNet, MiniLM, Qdrant")
     st.markdown(f"""<div class="footer">Eagle Eye AI v2 · built by <a href="{AUTHOR_URL}" target="_blank">{AUTHOR}</a> ·
-YOLOv8 (AGPL-3.0), Qwen, SigLIP 2, Marqo-FashionSigLIP, OSNet, MiniLM, Qdrant · {DISCLAIMER}
+{models} · {DISCLAIMER}
 See docs/RESPONSIBLE_USE.md for licences and rules of use.</div>""", unsafe_allow_html=True)
 
 

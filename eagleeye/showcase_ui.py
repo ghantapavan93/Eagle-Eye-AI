@@ -14,6 +14,8 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -32,6 +34,9 @@ CLIPS: dict[str, str] = {
     "rob_trim": "Car robbery",
 }
 STATUS_ORDER = {"caught": 0, "quiet": 1, "false_alarm": 2, "missed": 3}
+PROVIDER_LABELS = {"ollama": "running locally", "huggingface": "via Hugging Face", "hf": "via Hugging Face",
+                   "openai": "via OpenAI"}
+UPLOAD_TTL_S = 2 * 3600
 
 # COCO body keypoints 5-16 (shoulders to ankles). Face points 0-4 are never
 # sent to the browser: drawing them over a pixelated face would point at it.
@@ -136,10 +141,99 @@ def publish_payload(payload: dict, static_dir: Path) -> str:
     return f"{STATIC_URL_PREFIX}/media/{name}"
 
 
-def _clip_payload(run: dict, stem: str, v: Verdict, url: str) -> dict:
+def upload_verdict(run: dict) -> Verdict:
+    """A visitor's clip has no label, so say only what the run did."""
+    peak = max((f.get("fused_score", 0) for f in run.get("frames", [])), default=0)
+    threshold = run.get("settings", {}).get("alert_threshold", 55)
+    if run.get("incidents"):
+        first = run["incidents"][0]
+        count = len(run["incidents"])
+        return Verdict("alerted", "Alert raised", f"{count} incident{'s' if count > 1 else ''}; the first at "
+                                                  f"{_clock(first['start_t'])}. Check it on the footage: an alert is an aid, not a finding.")
+    return Verdict("no_alert", "No alert", f"Peak risk {peak:.0f} stayed under the alert line of {threshold:.0f}.")
+
+
+def upload_payload(run: dict, url: str, title: str) -> dict:
+    """Payload for one clip a visitor analysed in this session."""
+    clip = _clip_payload(run, "upload", upload_verdict(run), url, origin="upload")
+    clip["title"] = title
+    return {"clips": [clip], "default": "upload"}
+
+
+def browser_copy(source: Path, target: Path, max_seconds: float, max_width: int = 960) -> None:
+    """Write an H.264 copy of the analysed part of ``source`` that every browser can play.
+
+    Uploads arrive as AVI, MOV, MKV or HEVC MP4, which many browsers cannot
+    decode. Only the first ``max_seconds`` are kept: that is what was analysed.
+    """
+    import imageio_ffmpeg
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_name("tmp-" + target.name)
+    command = [
+        imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(source), "-t", f"{max_seconds:.2f}",
+        "-vf", f"scale='min({max_width},iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "27",
+        "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", str(tmp),
+    ]
+    result = subprocess.run(command, capture_output=True, text=True, timeout=180)
+    if result.returncode != 0 or not tmp.exists():
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"Could not convert the clip for playback: {result.stderr.strip()[-300:]}")
+    tmp.replace(target)
+
+
+def publish_upload(run: dict, source: Path, static_dir: Path, token: str, title: str, max_seconds: float) -> str:
+    """Publish a visitor's analysed clip for the player; return the data URL.
+
+    Files go under an unguessable per-session folder (``token``), and folders
+    older than two hours are removed, so a visitor's footage is neither listed
+    nor kept around.
+    """
+    if not re.fullmatch(r"[0-9a-f]{32}", token):
+        raise ValueError("token must be 32 hex characters")
+    root = static_dir / "media" / "u"
+    _remove_stale(root, UPLOAD_TTL_S)
+    folder = root / token
+    digest = hashlib.sha256(json.dumps(run.get("created", "")).encode() + str(source).encode()).hexdigest()[:10]
+    video = folder / f"{digest}.mp4"
+    if not video.exists():
+        for old in folder.glob("*.mp4"):
+            old.unlink(missing_ok=True)
+        browser_copy(source, video, max_seconds)
+    rel = f"{STATIC_URL_PREFIX}/media/u/{token}"
+    payload = upload_payload(run, f"{rel}/{video.name}", title)
+    body = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    name = f"{hashlib.sha256(body).hexdigest()[:12]}.json"
+    if not (folder / name).exists():
+        for old in folder.glob("*.json"):
+            old.unlink(missing_ok=True)
+        (folder / name).write_bytes(body)
+    return f"{rel}/{name}"
+
+
+def _remove_stale(root: Path, ttl_s: float) -> None:
+    if not root.is_dir():
+        return
+    cutoff = time.time() - ttl_s
+    for folder in root.iterdir():
+        try:
+            if folder.is_dir() and folder.stat().st_mtime < cutoff:
+                shutil.rmtree(folder, ignore_errors=True)
+        except OSError:
+            continue
+
+
+def _clip_payload(run: dict, stem: str, v: Verdict, url: str, origin: str = "saved") -> dict:
     info = run.get("info", {})
     stats = run.get("stats", {})
     provider = run.get("provider", {})
+    name = str(provider.get("name", "")).lower()
+    model = str(provider.get("model", "")).strip()
+    has_model = bool(model) and name not in {"", "none"}
+    if origin == "upload":
+        meta = "Analysed just now on this server's CPU · " + (model if has_model else "detectors and rules only")
+    else:
+        meta = f"Recorded run · {model + ' on a laptop GPU' if has_model else 'rules only'} · faces pixelated"
     return {
         "id": stem,
         "title": CLIPS.get(stem, stem.replace("_", " ").title()),
@@ -147,18 +241,24 @@ def _clip_payload(run: dict, stem: str, v: Verdict, url: str) -> dict:
         "verdict": v.label,
         "note": v.note,
         "url": url,
+        "origin": origin,
+        "meta": meta,
+        "where": PROVIDER_LABELS.get(name, f"via {name}" if name else ""),
         "width": info.get("width") or 1920,
         "height": info.get("height") or 1080,
         "duration": stats.get("duration_s") or 0,
         "threshold": run.get("settings", {}).get("alert_threshold", 55),
-        "model": f"{provider.get('model', '')}".strip() or "none",
+        "model": model if has_model else "none",
         "stats": {
             "frames": stats.get("frames_sampled", 0),
             "modelCalls": stats.get("vlm_calls", 0),
             "medianMs": stats.get("median_frame_to_decision_ms"),
             "skippable": stats.get("review_reduction"),
             "realtime": stats.get("realtime_factor"),
-            "people": stats.get("unique_people", 0),
+            # Unique people need re-identification embeddings (off on lite hosts);
+            # without them, report the most people seen at once instead.
+            "people": stats.get("unique_people") or max((f.get("people", 0) for f in run.get("frames", [])), default=0),
+            "peopleLabel": "People (estimate)" if stats.get("unique_people") else "Most people in view",
         },
         "frames": [_frame_payload(f) for f in run.get("frames", [])],
         "incidents": [

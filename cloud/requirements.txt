@@ -12,3 +12,4 @@ pandas
 numpy
 requests
 pillow
+imageio-ffmpeg>=0.5  # H.264 copies of visitor clips for the replay player
