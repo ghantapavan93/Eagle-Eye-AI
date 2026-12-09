@@ -1020,14 +1020,17 @@ header[data-testid="stHeader"] {background:transparent}
 """
 
 
-@st.cache_resource(show_spinner=False)
 def replay_component():
-    """Register the replay player once per server process."""
-    return st.components.v2.component(
-        "eagle_eye_replay",
-        css=(PLAYER_ASSETS / "player.css").read_text(encoding="utf-8"),
-        js=(PLAYER_ASSETS / "player.js").read_text(encoding="utf-8"),
-    )
+    """The replay player, registered again whenever its JS or CSS changes."""
+    css = (PLAYER_ASSETS / "player.css").read_text(encoding="utf-8")
+    js = (PLAYER_ASSETS / "player.js").read_text(encoding="utf-8")
+    return _register_replay(hashlib.sha1((css + js).encode()).hexdigest(), css, js)
+
+
+@st.cache_resource(show_spinner=False)
+def _register_replay(version: str, css: str, js: str):
+    # ``version`` keys the cache: a deploy that changes the player re-registers it.
+    return st.components.v2.component("eagle_eye_replay", css=css, js=js)
 
 
 def app_static_dir() -> Path | None:
