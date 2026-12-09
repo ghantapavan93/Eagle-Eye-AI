@@ -11,5 +11,6 @@ plotly
 pandas
 numpy
 requests
+openai>=1.40  # client for Hugging Face Inference Providers (OpenAI-compatible router)
 pillow
 imageio-ffmpeg>=0.5  # H.264 copies of visitor clips for the replay player

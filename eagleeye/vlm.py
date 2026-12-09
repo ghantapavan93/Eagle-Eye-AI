@@ -238,7 +238,13 @@ class OpenAIProvider(Provider):
         return bool(self.api_key)
 
     def available(self) -> tuple[bool, str]:
-        return (True, "ready") if self.api_key else (False, f"Set {self.key_env} or paste a key in the sidebar")
+        if not self.api_key:
+            return False, f"Set {self.key_env} or paste a key in the sidebar"
+        try:
+            import openai  # noqa: F401  (the client for every OpenAI-compatible server)
+        except ImportError:
+            return False, "The openai package is not installed: pip install openai"
+        return True, "ready"
 
     def request(self, prompt: str, images: list[bytes]) -> dict:
         """The chat-completions request body (separate so it can be tested offline)."""
@@ -256,13 +262,15 @@ class OpenAIProvider(Provider):
         return body
 
     def describe(self, frames: list[np.ndarray], spacing_s: float, context: str = "") -> SceneReport:
-        from openai import OpenAI
-
         images = [_encode(f) for f in frames]
         prompt = PROMPT.format(spacing=spacing_s, context=context)
-        client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=90)
 
         def call() -> str:
+            # Imported and built inside the call so a missing package or bad
+            # configuration becomes an error report, not a crashed run.
+            from openai import OpenAI
+
+            client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=90)
             response = client.chat.completions.create(**self.request(prompt, images))
             return response.choices[0].message.content or "{}"
 
