@@ -212,7 +212,7 @@ def sidebar() -> tuple[Settings, object]:
     model, api_key = "", None
     if provider_name == "hf":
         # Visitors pick from a fixed list: any other name would be billed to the server's token.
-        model = st.sidebar.selectbox("Model", ["Qwen/Qwen2.5-VL-7B-Instruct", "Qwen/Qwen2.5-VL-32B-Instruct", "google/gemma-3-27b-it"],
+        model = st.sidebar.selectbox("Model", ["Qwen/Qwen3.5-9B", "google/gemma-3-27b-it", "Qwen/Qwen3.5-35B-A3B"],
                                      accept_new_options=not PUBLIC_MODE, help="Served by Hugging Face Inference Providers. Frames leave this machine.")
         if not PUBLIC_MODE:
             api_key = st.sidebar.text_input("HF token (optional if HF_TOKEN is set)", type="password") or None

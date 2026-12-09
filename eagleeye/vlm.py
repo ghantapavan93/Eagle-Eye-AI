@@ -7,7 +7,7 @@ Providers:
 * ``ollama`` - local and free (default ``qwen3.5:4b``, which has vision).
 * ``openai`` - ``gpt-4o-mini`` as in the hackathon build; needs OPENAI_API_KEY.
 * ``hf``     - open vision models served by Hugging Face Inference Providers
-  through their OpenAI-compatible router (default ``Qwen/Qwen2.5-VL-7B-Instruct``);
+  through their OpenAI-compatible router (default ``Qwen/Qwen3.5-9B``, the family of the local default);
   needs HF_TOKEN. For hosted demos with no GPU. Frames leave the machine.
 * ``none``   - detector-only mode; no summaries.
 
@@ -293,5 +293,5 @@ def make_provider(name: str, model: str = "", api_key: str | None = None) -> Pro
     if name == "openai":
         return OpenAIProvider(model or "gpt-4o-mini", api_key=api_key)
     if name == "hf":
-        return HuggingFaceProvider(model or "Qwen/Qwen2.5-VL-7B-Instruct", api_key=api_key)
+        return HuggingFaceProvider(model or "Qwen/Qwen3.5-9B", api_key=api_key)
     return Provider()

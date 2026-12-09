@@ -50,7 +50,7 @@ and human oversight before use.
 | Ultralytics YOLOv8 (pose, detect, YOLO-World) code and weights | **AGPL-3.0** | Anyone who uses the app over a network must be able to get the source. That is why this repository is licensed AGPL-3.0 (see `LICENSE`). Closed-source commercial use needs an Ultralytics Enterprise licence. |
 | OpenAI CLIP (YOLO-World text encoder, Ultralytics fork) | MIT | Credit kept. |
 | Qwen3.5-4B (local, via Ollama) | Apache-2.0 | Free to use and host. |
-| Qwen2.5-VL-7B-Instruct (optional, Hugging Face) | Apache-2.0 | Free to use; inference billed by the provider. |
+| Qwen3.5-9B (optional, Hugging Face) | Apache-2.0 | Free to use; inference billed by the provider. |
 | SigLIP 2 base (google) | Apache-2.0 | |
 | Marqo-FashionSigLIP | Apache-2.0 | |
 | all-MiniLM-L6-v2 | Apache-2.0 | |

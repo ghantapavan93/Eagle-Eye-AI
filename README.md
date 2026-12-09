@@ -94,7 +94,7 @@ Vision model, pick one in the sidebar:
 | Provider | Setup | Notes |
 |---|---|---|
 | Local (default) | `ollama pull qwen3.5:4b` | Free, private, ~7-17 s per description on a 6 GB laptop GPU |
-| Hugging Face | `HF_TOKEN` | Open VLMs (default Qwen2.5-VL-7B) on Inference Providers; for hosts with no GPU; frames leave the machine |
+| Hugging Face | `HF_TOKEN` | Open VLMs (default Qwen3.5-9B) on Inference Providers; for hosts with no GPU; frames leave the machine |
 | OpenAI | `OPENAI_API_KEY` or paste in sidebar | `gpt-4o-mini`, as in the hackathon build |
 | None | nothing | Detectors, rules and search only |
 

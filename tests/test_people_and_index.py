@@ -96,7 +96,7 @@ def test_hf_provider_request_has_schema_in_prompt():
     assert isinstance(provider, HuggingFaceProvider) and provider.enabled
     body = provider.request("Describe.", [b"jpg"])
     assert "response_format" not in body and "threat_category" in body["messages"][0]["content"][0]["text"]
-    assert body["model"] == "Qwen/Qwen2.5-VL-7B-Instruct"
+    assert body["model"] == "Qwen/Qwen3.5-9B"
 
 
 def test_reroot_matches_whole_components_only():
