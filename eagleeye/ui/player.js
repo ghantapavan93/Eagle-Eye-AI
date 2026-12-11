@@ -238,8 +238,11 @@ class Player {
     this.resizeObserver.observe(tl);
     this.visible = false;
     this.pausedByScroll = false;
+    // isIntersecting is true for any overlap, even on the first callback, so a
+    // clip peeking in at the bottom of the page would start playing unseen.
+    // Play only once most of the stage is on screen; pause once most has left.
     this.visibilityObserver = new IntersectionObserver(([entry]) => {
-      this.visible = entry.isIntersecting;
+      this.visible = entry.intersectionRatio >= 0.6;
       if (this.visible && (this.pendingAutoplay || this.pausedByScroll)) {
         this.pendingAutoplay = false;
         this.pausedByScroll = false;
@@ -248,7 +251,7 @@ class Player {
         this.pausedByScroll = true;
         this.video.pause();
       }
-    }, { threshold: 0.35 });
+    }, { threshold: [0, 0.6] });
     this.visibilityObserver.observe(this.stage);
   }
 
@@ -265,7 +268,15 @@ class Player {
     this.verdictEl.textContent = clip.verdict;
     this.verdictEl.className = `verdict ${clip.status}`;
     this.metaEl.textContent = clip.meta || "";
-    this.stage.style.aspectRatio = `${clip.width} / ${clip.height}`;
+    // A clip with baked-in borders is zoomed to its picture: the stage takes the
+    // crop's shape and the video is scaled and shifted so the borders fall outside.
+    const [cx, cy, cw, ch] = clip.crop || [0, 0, clip.width, clip.height];
+    this.view = { x: cx, y: cy, w: cw, h: ch };
+    this.stage.style.aspectRatio = `${cw} / ${ch}`;
+    Object.assign(this.video.style, {
+      width: `${(clip.width / cw) * 100}%`, height: `${(clip.height / ch) * 100}%`,
+      left: `${(-cx / cw) * 100}%`, top: `${(-cy / ch) * 100}%`,
+    });
     this.video.src = new URL(clip.url, document.baseURI).href;
     this.video.playbackRate = 1;
     this.speedBtn.textContent = "1×";
@@ -388,8 +399,11 @@ class Player {
     const W = this.canvas.width, H = this.canvas.height;
     ctx.clearRect(0, 0, W, H);
     if (!this.showBoxes && !this.showPose) return;
-    const sx = W / clip.width, sy = H / clip.height;
+    const view = this.view || { x: 0, y: 0, w: clip.width, h: clip.height };
+    const sx = W / view.w, sy = H / view.h;
     const dpr = window.devicePixelRatio || 1;
+    ctx.save();
+    ctx.translate(-view.x * sx, -view.y * sy);
     const frame = index >= 0 ? clip.frames[index] : null;
     const personColor = riskColor(frame ? frame.s : 0, clip.threshold);
     for (const d of this.detectionsAt(t, index)) {
@@ -432,6 +446,7 @@ class Player {
       }
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
 
   drawTimeline(t, duration) {

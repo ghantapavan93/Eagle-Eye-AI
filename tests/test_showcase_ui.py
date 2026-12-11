@@ -88,3 +88,34 @@ def test_account_errors_are_not_shown_to_visitors():
     assert "credit" not in _short_error(billing)
     assert _short_error("Vision model paused: the account has no inference credit") == _short_error(billing)
     assert "timed out" in _short_error("APITimeoutError: Request timed out.")
+
+
+def test_content_box_trims_baked_in_borders(tmp_path):
+    import cv2
+    import numpy as np
+
+    from eagleeye.showcase_ui import _border_box, content_box, evidence_image
+
+    rng = np.random.default_rng(0)
+    frame = np.full((120, 200), 255, np.uint8)  # white padding
+    frame[20:100, 30:170] = 0  # black letterbox inside it
+    frame[30:90, 30:170] = rng.integers(40, 220, (60, 140))  # the picture
+    assert _border_box([frame]) == (30, 90, 30, 170)
+
+    dark = rng.integers(0, 40, (120, 200)).astype(np.uint8)  # a night scene, no borders
+    assert _border_box([dark])[0] == 0
+
+    video = tmp_path / "v.mp4"
+    writer = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), 5, (200, 120))
+    for _ in range(10):
+        writer.write(cv2.cvtColor(frame, cv2.COLOR_GRAY2BGR))
+    writer.release()
+    box = content_box(video)
+    assert box and abs(box[1] - 0.25) < 0.05 and abs(box[3] - 0.5) < 0.06
+
+    evidence = np.vstack([np.zeros((10, 200), np.uint8), frame])  # caption strip on top
+    evidence[2:8, 5:60] = 255
+    path = tmp_path / "e.jpg"
+    cv2.imwrite(str(path), evidence)
+    image = evidence_image(path)
+    assert image is not None and image.shape[0] < 70 and image.shape[1] < 150

@@ -105,7 +105,97 @@ def verdict(run: dict, label: dict | None) -> Verdict:
     return Verdict("quiet", "Correctly quiet", f"No alert. Peak risk {peak:.0f} stayed under the alert line of {threshold:.0f}.")
 
 
-def player_payload(runs: list[dict], labels: dict, media_urls: dict[str, str]) -> dict:
+def _is_border(line) -> bool:
+    """A row or column of flat white padding or a flat black letterbox bar.
+
+    Percentiles, not mean and spread: a few stray bright pixels at a bar's edge
+    (compression) should not make a black bar count as picture.
+    """
+    import numpy as np
+
+    low, high = np.percentile(line, (3, 97))
+    return low > 225 or high < 28
+
+
+def _border_box(frames: list) -> tuple[int, int, int, int]:
+    """(top, bottom, left, right) of the picture inside borders shared by every frame.
+
+    A line counts as border only when it is border in every frame, so a dark
+    night scene is not trimmed. At most 30% is taken from each side.
+    """
+    h, w = frames[0].shape
+    top, bottom, left, right = 0, h, 0, w
+
+    def flat(lines: list) -> bool:
+        return all(_is_border(line) for line in lines)
+
+    for _ in range(4):  # trimming rows changes which columns look flat, and back
+        before = (top, bottom, left, right)
+        while top < h * 0.3 and flat([f[top, left:right] for f in frames]):
+            top += 1
+        while bottom > h * 0.7 and flat([f[bottom - 1, left:right] for f in frames]):
+            bottom -= 1
+        while left < w * 0.3 and flat([f[top:bottom, left] for f in frames]):
+            left += 1
+        while right > w * 0.7 and flat([f[top:bottom, right - 1] for f in frames]):
+            right -= 1
+        if (top, bottom, left, right) == before:
+            break
+    return top, bottom, left, right
+
+
+def content_box(video: Path, samples: tuple[float, ...] = (0.2, 0.5, 0.8)) -> tuple[float, float, float, float] | None:
+    """The part of the picture inside baked-in borders, as fractions (x, y, w, h).
+
+    Some source clips carry white padding or black letterbox bars inside the
+    video itself. Returns None when the borders are too thin to matter or the
+    clip is unreadable.
+    """
+    import cv2
+
+    capture = cv2.VideoCapture(str(video))
+    total = int(capture.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    frames = []
+    for fraction in samples:
+        capture.set(cv2.CAP_PROP_POS_FRAMES, max(int(total * fraction), 0))
+        ok, frame = capture.read()
+        if ok:
+            frames.append(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
+    capture.release()
+    if not frames:
+        return None
+    h, w = frames[0].shape
+    top, bottom, left, right = _border_box(frames)
+    if (bottom - top) * (right - left) > 0.95 * h * w:
+        return None
+    return (left / w, top / h, (right - left) / w, (bottom - top) / h)
+
+
+def evidence_image(path: Path):
+    """An evidence frame as RGB, without its caption strip and baked-in borders.
+
+    Saved evidence frames carry a dark caption strip on top ("t= 3.13s risk 61
+    ALERT") above the frame. The strip is dropped (the page captions the image
+    itself) and borders inside the frame are trimmed. None if unreadable.
+    """
+    import cv2
+
+    image = cv2.imread(str(path))
+    if image is None:
+        return None
+    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    h = gray.shape[0]
+    strip = 0
+    for y in range(int(h * 0.15)):
+        if _is_border(gray[y]) and gray[y].mean() > 200:
+            strip = y
+            break
+    top, bottom, left, right = _border_box([gray[strip:]])
+    crop = image[strip + top:strip + bottom, left:right]
+    return cv2.cvtColor(crop, cv2.COLOR_BGR2RGB)
+
+
+def player_payload(runs: list[dict], labels: dict, media_urls: dict[str, str], video_dir: Path | None = None) -> dict:
     """Everything the player needs, for every clip that has a video."""
     clips = []
     for run in runs:
@@ -114,7 +204,13 @@ def player_payload(runs: list[dict], labels: dict, media_urls: dict[str, str]) -
         if video not in media_urls:
             continue
         v = verdict(run, labels.get(stem))
-        clips.append(_clip_payload(run, stem, v, media_urls[video]))
+        clip = _clip_payload(run, stem, v, media_urls[video])
+        box = content_box(video_dir / video) if video_dir and (video_dir / video).is_file() else None
+        if box:
+            # In the run's own pixel space, the one detections are recorded in.
+            clip["crop"] = [round(box[0] * clip["width"], 1), round(box[1] * clip["height"], 1),
+                            round(box[2] * clip["width"], 1), round(box[3] * clip["height"], 1)]
+        clips.append(clip)
     order = list(CLIPS)
     clips.sort(key=lambda c: (STATUS_ORDER.get(c["status"], 9), order.index(c["id"]) if c["id"] in order else 99))
     return {"clips": clips, "default": clips[0]["id"] if clips else None}

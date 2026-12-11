@@ -35,7 +35,7 @@ from eagleeye.notify import DISCLAIMER, Dispatcher, NtfyChannel, WebhookChannel,
 from eagleeye.packet import evidence_packet
 from eagleeye.pipeline import analyze, load_runs, read_run, run_dir_for
 from eagleeye.search import match_alert, search_moments, search_people
-from eagleeye.showcase_ui import CLIPS, player_payload, publish_media, publish_payload, publish_upload
+from eagleeye.showcase_ui import CLIPS, evidence_image, player_payload, publish_media, publish_payload, publish_upload
 from eagleeye.threats import assess, legacy_check_crime, legacy_flag_is_negation_only
 from eagleeye.vlm import make_provider
 
@@ -1047,7 +1047,7 @@ def published_replay(static_dir: str) -> str | None:
     runs = showcase_runs()
     try:
         urls = publish_media(SHOWCASE_DIR / "videos", Path(static_dir), [r["video"] for r in runs])
-        payload = player_payload(runs, load_labels(), urls)
+        payload = player_payload(runs, load_labels(), urls, SHOWCASE_DIR / "videos")
         return publish_payload(payload, Path(static_dir)) if payload["clips"] else None
     except OSError:
         return None
@@ -1149,7 +1149,10 @@ def showcase_alert() -> None:
     with right:
         frames = inc.get("evidence_frames") or []
         if frames and Path(frames[0]).exists():
-            st.image(frames[0], caption="The evidence frame sent with the alert", **FULL)
+            image = evidence_image(Path(frames[0]))
+            peak = inc.get("peak_t", inc.get("start_t", 0))
+            caption = f"The evidence frame sent with the alert · {peak:.1f} s · risk {round(inc.get('peak_score', 0))}"
+            st.image(image if image is not None else frames[0], caption=caption, **FULL)
         basis = ", ".join(inc.get("basis", [])) or "rules"
         st.markdown(f"""<div class="sc-card"><ul class="sc-list">
 <li><b>Same alert, every channel.</b> Phone push, Slack, Teams, Discord, email, or JSON for a dispatch (CAD) system.</li>
@@ -1193,6 +1196,8 @@ def tab_try(settings: Settings, provider) -> None:
         st.caption(f"Up to {PUBLIC_UPLOAD_MAX_MB} MB; the first {PUBLIC_UPLOAD_MAX_S} s are analysed. Upload only "
                    "footage you have the right to share. Your clip is visible only to you and is deleted within two hours.")
     with note_col:
+        if provider.enabled and hasattr(provider, "probe"):
+            provider.probe()  # finds a key with no credit before the card promises a model
         vision = provider.enabled and provider.available()[0]
         st.markdown(f"""<div class="sc-card"><h4>What runs on this free host</h4><ul class="sc-list">
 <li><b>Detectors and body-pose tracking</b>, the risk rules and the alert logic: the same code as the recorded runs.</li>
@@ -1309,7 +1314,7 @@ def footer() -> None:
               "YOLOv8 (AGPL-3.0), Qwen, SigLIP 2, Marqo-FashionSigLIP, OSNet, MiniLM, Qdrant")
     st.markdown(f"""<div class="footer">Eagle Eye AI v2 · built by <a href="{AUTHOR_URL}" target="_blank">{AUTHOR}</a> ·
 {models} · {DISCLAIMER}
-See docs/RESPONSIBLE_USE.md for licences and rules of use.</div>""", unsafe_allow_html=True)
+See <a href="{REPO_URL.replace('/tree/', '/blob/')}/docs/RESPONSIBLE_USE.md" target="_blank">licences and rules of use</a>.</div>""", unsafe_allow_html=True)
 
 
 def main() -> None:
