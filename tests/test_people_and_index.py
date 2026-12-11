@@ -133,3 +133,32 @@ def test_account_failure_pauses_the_provider(monkeypatch):
     assert report.error and "paused" in report.error
     monkeypatch.setitem(vlm._account_failures, provider._account_key(), (_time.time() - 1, "expired"))
     assert provider.paused() is None
+
+
+def test_probe_pauses_on_billing_failure(monkeypatch):
+    import httpx
+    import openai
+
+    from eagleeye import vlm
+
+    provider = vlm.make_provider("hf", api_key="hf_probe_test")
+    key = provider._account_key()
+    monkeypatch.delitem(vlm._account_failures, key, raising=False)
+    monkeypatch.delitem(vlm._probed, key, raising=False)
+    calls = []
+
+    def create(**kwargs):
+        calls.append(kwargs)
+        request = httpx.Request("POST", "https://router.huggingface.co/v1/chat/completions")
+        raise openai.APIStatusError("no credit", response=httpx.Response(402, request=request), body=None)
+
+    class Fake:
+        def __init__(self, **_):
+            self.chat = type("C", (), {"completions": type("X", (), {"create": staticmethod(create)})()})()
+
+    monkeypatch.setattr(openai, "OpenAI", Fake)
+    provider.probe()
+    provider.probe()  # cached: no second call
+    assert len(calls) == 1 and calls[0]["max_tokens"] == 1
+    ok, message = provider.available()
+    assert not ok and "credit" in message

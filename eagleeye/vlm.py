@@ -226,6 +226,7 @@ class OllamaProvider(Provider):
 ACCOUNT_FAILURE_CODES = {401, 402, 403}
 ACCOUNT_FAILURE_PAUSE_S = 600
 _account_failures: dict[tuple[str, str], tuple[float, str]] = {}
+_probed: dict[tuple[str, str], float] = {}  # last probe time per endpoint and key
 _ACCOUNT_FAILURE_TEXT = {401: "the API key was rejected", 402: "the account has no inference credit",
                          403: "the API key may not call this model"}
 
@@ -256,6 +257,27 @@ class OpenAIProvider(Provider):
         if failure and time.time() < failure[0]:
             return failure[1]
         return None
+
+    def probe(self) -> None:
+        """One one-token call, at most every ten minutes per key, to learn early
+        whether the account can call the model at all. A billing or key failure
+        pauses the provider like a failed frame would; anything else is left for
+        the real calls to report."""
+        key = self._account_key()
+        if self.paused() or time.time() - _probed.get(key, 0) < ACCOUNT_FAILURE_PAUSE_S:
+            return
+        _probed[key] = time.time()
+        try:
+            from openai import APIStatusError, OpenAI
+
+            client = OpenAI(api_key=self.api_key, base_url=self.base_url, timeout=15, max_retries=0)
+            client.chat.completions.create(model=self.model, max_tokens=1,
+                                           messages=[{"role": "user", "content": "ok"}])
+        except APIStatusError as exc:
+            if exc.status_code in ACCOUNT_FAILURE_CODES:
+                _account_failures[key] = (time.time() + ACCOUNT_FAILURE_PAUSE_S, _ACCOUNT_FAILURE_TEXT[exc.status_code])
+        except Exception:  # network trouble or a missing package: the real calls will say so
+            pass
 
     def available(self) -> tuple[bool, str]:
         if not self.api_key:
