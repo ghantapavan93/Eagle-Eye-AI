@@ -1,0 +1,25 @@
+name: Keep the public demo awake
+
+# Streamlit Community Cloud sleeps an app after a stretch with no visitors.
+# Scheduled workflows run only from the repository's default branch, so this
+# file must also exist there for the schedule to fire.
+on:
+  schedule:
+    - cron: "17 */6 * * *"  # every six hours
+  workflow_dispatch:
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v2
+          sparse-checkout: deploy/keep_awake.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "playwright>=1.45,<2" && python -m playwright install --with-deps chromium
+      - run: python deploy/keep_awake.py https://eagle-eye-ai.streamlit.app/
